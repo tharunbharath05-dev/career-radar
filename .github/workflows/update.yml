@@ -1,5 +1,10 @@
 name: Update AI jobs
 on:
+  push:
+    paths:
+      - 'scripts/update_jobs.py'
+      - 'data/boards.json'
+      - '.github/workflows/update.yml'
   schedule:
     - cron: '30 2 * * *'
   workflow_dispatch:
