@@ -7,6 +7,7 @@ import json
 import re
 import sys
 import urllib.request
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +72,26 @@ def collect(board):
         for j in data.get("jobs",[]):
             yield dict(title=j.get("title",""),location=(j.get("location") or {}).get("name",""),description=clean(j.get("content","")),url=j.get("absolute_url",""),job_id=str(j.get("id") or "Not published"),platform_id=str(j.get("id") or ""),company=company)
 
+    elif ats=="remotive":
+        data=get_json("https://remotive.com/api/remote-jobs")
+        for j in data.get("jobs",[]):
+            region=str(j.get("candidate_required_location") or "")
+            if not re.search(r"india|worldwide|anywhere|global|asia|apac",region,re.I): continue
+            yield dict(title=j.get("title",""),location="Remote - India" if re.search(r"india",region,re.I) else "Remote - Worldwide (verify India eligibility)",description=clean(j.get("description")),url=j.get("url",""),job_id=str(j.get("id") or "Not published"),platform_id=str(j.get("id") or ""),company=j.get("company_name") or "Unknown company")
+    elif ats=="himalayas":
+        seen=set()
+        for query in ("python","ai engineer","machine learning","backend","generative ai"):
+            for page in (1,2):
+                url="https://himalayas.app/jobs/api/search?"+urllib.parse.urlencode({"q":query,"country":"IN","sort":"recent","page":page})
+                data=get_json(url)
+                items=data.get("jobs",[])
+                if not items:break
+                for j in items:
+                    uid=str(j.get("guid") or j.get("applicationLink") or "")
+                    if uid in seen:continue
+                    seen.add(uid)
+                    yield dict(title=j.get("title",""),location="Remote - India",description=clean(j.get("description") or j.get("excerpt")),url=j.get("applicationLink") or "",job_id="Not published",platform_id=uid,company=j.get("companyName") or "Unknown company",source_url=j.get("guid") or "https://himalayas.app")
+
 def main():
     boards=json.loads((ROOT/"data/boards.json").read_text(encoding="utf-8"))
     target=ROOT/"data/jobs.json"
@@ -91,16 +112,16 @@ def main():
                 if normalized in urls:
                     existing_job=saved[urls[normalized]]
                     existing_job["last_seen"]=TODAY
-                    if existing_job.get("origin")!="CSV baseline":existing_job["status"]="Listed on official ATS at last sync"
+                    if existing_job.get("origin")!="CSV baseline":existing_job["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas") else "Listed on official ATS at last sync")
                     continue
                 key="ats:"+board["ats"]+":"+board["slug"]+":"+str(raw["platform_id"] or normalized)
                 if key in saved:
                     saved[key]["last_seen"]=TODAY
-                    saved[key]["status"]="Listed on official ATS at last sync"
+                    saved[key]["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas") else "Listed on official ATS at last sync")
                     continue
                 score=fit_score(title,description)
                 cat="Apply First" if score>=85 else "Good Match" if score>=70 else "Stretch"
-                saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience="Not confirmed — read role",summary=description[:620],apply_url=url,fit=score,match="Rule-based match: Python, FastAPI, LLM, RAG, agents and cloud keyword overlap. Verify the actual requirements.",gaps="Experience and degree requirements not individually verified; assessment is approximate.",category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,status="Listed on official ATS at last sync",origin="Official ATS feed",progress="Not started",saved=False)
+                saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience="Not confirmed — read role",summary=description[:620],apply_url=url,fit=score,match="Rule-based match: Python, FastAPI, LLM, RAG, agents and cloud keyword overlap. Verify the actual requirements.",gaps="Experience and degree requirements not individually verified; assessment is approximate.",category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,status=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas") else "Listed on official ATS at last sync"),origin=(board["company"]+" feed" if board["ats"] in ("remotive","himalayas") else "Official ATS feed"),source_url=raw.get("source_url",""),progress="Not started",saved=False)
                 urls[normalized]=key;added+=1
             print(f"{board['company']}: {len(found)} total board listings")
         except Exception as exc:
