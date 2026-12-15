@@ -43,5 +43,10 @@
     "ats": "himalayas",
     "slug": "india-search",
     "company": "Himalayas"
+  },
+  {
+    "ats": "jobicy",
+    "slug": "remote-engineering",
+    "company": "Jobicy"
   }
 ]
