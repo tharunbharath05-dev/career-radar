@@ -1,0 +1,37 @@
+[
+  {
+    "ats": "ashby",
+    "slug": "sarvam",
+    "company": "Sarvam AI"
+  },
+  {
+    "ats": "ashby",
+    "slug": "bolna",
+    "company": "Bolna AI"
+  },
+  {
+    "ats": "ashby",
+    "slug": "sycamore",
+    "company": "Sycamore"
+  },
+  {
+    "ats": "ashby",
+    "slug": "trailhq",
+    "company": "Trail"
+  },
+  {
+    "ats": "ashby",
+    "slug": "handshake",
+    "company": "Handshake"
+  },
+  {
+    "ats": "ashby",
+    "slug": "openai",
+    "company": "OpenAI"
+  },
+  {
+    "ats": "lever",
+    "slug": "brillio-2",
+    "company": "Brillio"
+  }
+]
