@@ -92,6 +92,20 @@ def collect(board):
                     seen.add(uid)
                     yield dict(title=j.get("title",""),location="Remote - India",description=clean(j.get("description") or j.get("excerpt")),url=j.get("applicationLink") or "",job_id="Not published",platform_id=uid,company=j.get("companyName") or "Unknown company",source_url=j.get("guid") or "https://himalayas.app")
 
+    elif ats=="jobicy":
+        seen=set()
+        # Public, keyless Jobicy feed. Only remote listings that appear eligible for India.
+        for term in ("python","artificial intelligence","machine learning","backend","generative ai"):
+            data=get_json("https://jobicy.com/api/v2/remote-jobs?"+urllib.parse.urlencode({"count":100,"tag":term}))
+            for j in data.get("jobs",[]):
+                ident=str(j.get("id") or j.get("jobSlug") or "")
+                if not ident or ident in seen: continue
+                seen.add(ident)
+                geo=str(j.get("jobGeo") or "")
+                # Exclude region-limited posts clearly outside India.
+                if not re.search(r"india|anywhere|worldwide|global|apac|asia",geo,re.I): continue
+                yield dict(title=j.get("jobTitle",""),location="Remote - India (verify employer eligibility)",description=clean(j.get("jobDescription") or j.get("jobExcerpt")),url=j.get("url") or "",job_id="Not published",platform_id=ident,company=j.get("companyName") or "Unknown company",source_url="https://jobicy.com")
+
 def main():
     boards=json.loads((ROOT/"data/boards.json").read_text(encoding="utf-8"))
     target=ROOT/"data/jobs.json"
@@ -112,7 +126,7 @@ def main():
                 if normalized in urls:
                     existing_job=saved[urls[normalized]]
                     existing_job["last_seen"]=TODAY
-                    if existing_job.get("origin")!="CSV baseline":existing_job["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas") else "Listed on official ATS at last sync")
+                    if existing_job.get("origin")!="CSV baseline":existing_job["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas","jobicy") else "Listed on official ATS at last sync")
                     continue
                 key="ats:"+board["ats"]+":"+board["slug"]+":"+str(raw["platform_id"] or normalized)
                 if key in saved:
