@@ -33,5 +33,15 @@
     "ats": "lever",
     "slug": "brillio-2",
     "company": "Brillio"
+  },
+  {
+    "ats": "remotive",
+    "slug": "all",
+    "company": "Remotive"
+  },
+  {
+    "ats": "himalayas",
+    "slug": "india-search",
+    "company": "Himalayas"
   }
 ]
