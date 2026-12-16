@@ -2,6 +2,9 @@ name: Update AI jobs
 on:
   push:
     paths:
+      - 'index.html'
+      - 'app.js'
+      - 'style.css'
       - 'scripts/update_jobs.py'
       - 'data/boards.json'
       - '.github/workflows/update.yml'
@@ -40,6 +43,9 @@ jobs:
 
   deploy:
     needs: collect
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     if: ${{ success() }}
     runs-on: ubuntu-latest
     environment:

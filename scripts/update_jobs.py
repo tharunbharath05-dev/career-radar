@@ -11,7 +11,7 @@ import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TODAY = dt.datetime.now(dt.timezone.utc).date().isoformat()
+TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
 LOCATION = re.compile(r"\b(india|bengaluru|bangalore|pune|mumbai|chennai|hyderabad|gurugram|gurgaon|delhi|noida|kolkata|kochi|coimbatore|jaipur|remote\s*[-(]?\s*india)\b", re.I)
 TARGET = re.compile(r"(ai|artificial intelligence|machine learning|ml engineer|genai|generative|llm|agent|rag|python|backend|back.end|fastapi|azure)", re.I)
 ENGINEERING = re.compile(r"(engineer|developer|scientist|software|backend|back.end|agent|machine learning|ai|ml)", re.I)
@@ -131,11 +131,11 @@ def main():
                 key="ats:"+board["ats"]+":"+board["slug"]+":"+str(raw["platform_id"] or normalized)
                 if key in saved:
                     saved[key]["last_seen"]=TODAY
-                    saved[key]["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas") else "Listed on official ATS at last sync")
+                    saved[key]["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas","jobicy") else "Listed on official ATS at last sync")
                     continue
                 score=fit_score(title,description)
                 cat="Apply First" if score>=85 else "Good Match" if score>=70 else "Stretch"
-                saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience="Not confirmed — read role",summary=description[:620],apply_url=url,fit=score,match="Rule-based match: Python, FastAPI, LLM, RAG, agents and cloud keyword overlap. Verify the actual requirements.",gaps="Experience and degree requirements not individually verified; assessment is approximate.",category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,status=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas") else "Listed on official ATS at last sync"),origin=(board["company"]+" feed" if board["ats"] in ("remotive","himalayas") else "Official ATS feed"),source_url=raw.get("source_url",""),progress="Not started",saved=False)
+                saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience="Not confirmed — read role",summary=description[:620],apply_url=url,fit=score,match="Rule-based match: Python, FastAPI, LLM, RAG, agents and cloud keyword overlap. Verify the actual requirements.",gaps="Experience and degree requirements not individually verified; assessment is approximate.",category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,status=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas","jobicy") else "Listed on official ATS at last sync"),origin=(board["company"]+" feed" if board["ats"] in ("remotive","himalayas","jobicy") else "Official ATS feed"),source_url=raw.get("source_url",""),progress="Not started",saved=False)
                 urls[normalized]=key;added+=1
             print(f"{board['company']}: {len(found)} total board listings")
         except Exception as exc:
