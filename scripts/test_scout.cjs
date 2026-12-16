@@ -34,5 +34,5 @@ assert.equal(matches('Software Engineer','Hyderabad',{requirements:'Java, option
 assert(!src.includes('Browse all official job IDs'));
 assert.equal(matches('AI Engineer','Hyderabad',{experience:'3–5 years'}),0);
 assert.equal(matches('AI Engineer','Hyderabad',{experience:'Not specified'}),0);
-assert.equal(matches('AI Engineer','Hyderabad',{experience:'1-3 years'}),1);
+assert.equal(matches('AI Engineer','Hyderabad',{experience:'1-3 years'}),0);
 console.log('Company Scout tests passed');

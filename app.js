@@ -51,7 +51,7 @@ function updateSources(){
 }
 function visible(j){
   if(view==='history')return true;
-  if(view==='review')return j.in_scope&&roleState(j)==='review';
+  if(view==='review')return (!latestKeys.size||latestKeys.has(key(j)))&&j.in_scope&&roleState(j)==='review';
   if(roleState(j)!=='match')return false;
   if(view==='scan')return latestKeys.has(key(j))&&(!$('portal').value||j.portals?.includes($('portal').value));
   if(!j.in_scope)return false;
@@ -153,19 +153,23 @@ function aiRole(j){
 }
 function level(j){
   const title=j.title||'';
-  const info=[title,j.experience,expText(j.requirements||j.summary||'')].join(' ');
-  let match=false;
-  for(const m of info.matchAll(/\b(\d{1,2}(?:\.\d+)?)\s*\+?\s*(?:(?:-|–|—|to)\s*(\d{1,2}(?:\.\d+)?)\s*\+?\s*)?(years?|yrs?|months?|mos?)\b(?!\s*(?:ago|old|of age|preferred))/gi)){
-    const before=info.slice(0,m.index);
-    if(/(?:preferred|optional)\s*:?\s*$/i.test(before))continue;
-    const min=Number(m[1])/(/^m/i.test(m[3])?12:1);
-    if(min>2&&!/(?:up to|upto|maximum|max|less than)\s*$/i.test(before))return 'excluded';
+  if(/\b(?:senior|sr|staff|principal|lead|architect|manager|director|head)\b/i.test(title))return 'excluded';
+  const info=[title,j.experience,expText(j.requirements||j.summary||'')].join(' ')
+    .replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)(?=\s*(?:to|-|years?|yrs?|months?))/gi,v=>String('zero one two three four five six seven eight nine ten'.split(' ').indexOf(v.toLowerCase())))
+    .replace(/(\d)\s*(?:years?|yrs?)\s*(?:-|–|—|to)\s*(?=\d)/gi,'$1-')
+    .replace(/(\d)\s*-\s*(?=years?|yrs?|months?)/gi,'$1 ');
+  let match=false,open=false;
+  for(const m of info.matchAll(/\b(\d{1,3}(?:\.\d+)?)\s*(\+?)\s*(?:(?:-|–|—|to|through|and)\s*(\d{1,3}(?:\.\d+)?)\s*(\+?)\s*)?(years?|yrs?|months?|mos?)\b(?!\s*(?:ago|old|of age))/gi)){
+    const scale=/^m/i.test(m[5])?12:1;
+    if(Math.max(+m[1],+(m[3]||0))>2*scale)return 'excluded';
+    if(m[2]||m[4]||/(?:minimum(?: of)?|at least|more than|over|min\.?)\s*:?\s*$/i.test(info.slice(0,m.index))||/^\s*(?:or more|and above|plus|\+)/i.test(info.slice(m.index+m[0].length)))open=true;
     match=true;
   }
-  if(/\b(?:senior|sr|staff|principal|lead|architect|manager)\b/i.test(title))return 'excluded';
-  return match||/\b(?:freshers?|entry[- ]level|intern(?:ship)?|new grad(?:uate)?|graduate trainee|no (?:prior )?experience|early career)\b/i.test(info)?'match':'review';
+  if(open)return 'review';
+  return match||/\b(?:freshers?|entry[- ]level|interns?|internship|new grad(?:uate)?|graduate trainee|no (?:prior )?experience)\b/i.test(info)?'match':'review';
 }
-function roleState(j){return aiRole(j)&&scoutLocation(j)?level(j):'excluded'}
+
+function roleState(j){return aiRole(j)&&scoutLocation(j)?(j.reviewOnly?'review':level(j)):'excluded'}
 function scoutDomain(j){return aiRole(j)}
 
 function scoutLocation(j){
@@ -379,7 +383,7 @@ feedReady.then(()=>{
 });
 
 // Public, user-initiated job search. No GitHub credentials or mailbox access.
-const scanStore='career-radar-manual-v1';
+const scanStore='career-radar-strict-v2';
 const remoteNames=['Himalayas','Jobicy','Remotive'];
 function scanCities(loc){
   const found=['Bengaluru','Chennai','Hyderabad','Coimbatore'].filter(c=>new RegExp('\\b'+c+'\\b','i').test(String(loc).replace(/bangalore/gi,'Bengaluru')));
@@ -395,18 +399,21 @@ function scanIdentity(j){
 }
 function scanRow(j,company,origin,date,portal){
   const title=plainText(j.title),location=plainText(j.location),apply_url=safeLink(j.apply_url);
-  if(!title||!apply_url||!company||roleState(j)==='excluded')return null;
+  const eligibility=roleState(j);
+  if(!title||!apply_url||!company||eligibility==='excluded')return null;
   const evidence=[title,j.requirements||j.summary||''].join(' ').slice(0,3000);
   let fit=58;
   for(const [re,points] of [[/\bpython\b/i,10],[/\bfastapi\b/i,10],[/\b(rag|retrieval.augmented)\b/i,9],[/\b(mcp|agentic|agents)\b/i,9],[/\b(azure|cosmos db)\b/i,6],[/\b(llm|genai|generative ai)\b/i,8],[/\b(api|backend)\b/i,5]])if(re.test(evidence))fit+=points;
   fit=Math.min(fit,/\b(senior|sr|principal|staff|lead|manager|director|head|architect)\b/i.test(title)?69:96);
   return {key:'manual:'+scanIdentity(j),title,location,company,apply_url,job_id:String(j.job_id||'Not published'),
-    in_scope:true,cities:scanCities(location),experience:j.experience||'See official posting',summary:plainText(j.summary).slice(0,420),
+    in_scope:true,reviewOnly:eligibility==='review',cities:scanCities(location),experience:j.experience||'See official posting',summary:plainText(j.summary).slice(0,420),
     origin,first_seen:istDate(),last_seen:date,alert:!!portal,portals:portal?[portal]:[],fit,
     category:fit>=85?'Apply First':fit>=70?'Good Match':'Stretch'};
 }
 function remoteJob(name,x){
   let url,company,title,body,area;
+  const posted=name==='Himalayas'?Number(x.pubDate)*1000:Date.parse(x.pubDate||x.publication_date||'');
+  if(posted>0&&posted<Date.now()-14*86400000)return null;
   if(name==='Himalayas'){
     if(x.expiryDate&&Number(x.expiryDate)*1000<Date.now())return null;
     if(x.locationRestrictions?.length&&!x.locationRestrictions.some(c=>/^(india|in)$/i.test(c)))return null;
@@ -419,13 +426,43 @@ function remoteJob(name,x){
   if(!/\b(india|worldwide|anywhere|global)\b/i.test(area||'')||/\b(?:except|excluding|outside)\s+india\b/i.test(area))return null;
   const desc=plainText(body);
   return scanRow({title,apply_url:url,location:/\bindia\b/i.test(area)?'Remote India':'Remote India (worldwide · verify eligibility)',
-    summary:desc.slice(0,420),requirements:desc.slice(0,16000),experience:expText(desc)},company,name+' feed',istDate(),name);
+    summary:desc.slice(0,420),requirements:desc.slice(0,16000),experience:expText(desc)},company,name+' feed',posted>0?istDate(new Date(posted)):istDate(),name);
 }
+async function himalayas(){
+  const rows=[],signal=AbortSignal.timeout(28000);
+  let pages=0;
+  const root='https://himalayas.app/jobs/api';
+  for(const mode of ['india','browse']){
+    try{
+      let cursor='';
+      for(let i=0;i<20;i++){
+        const url=mode==='india'?root+'/search?country=IN&sort=recent&page='+(i+1):
+          root+'?limit=20&'+(cursor?'cursor='+encodeURIComponent(cursor):'offset='+20*i);
+        const data=await readBoard(url,signal);
+        if(!Array.isArray(data.jobs))throw Error('feed');
+        pages++;
+        let recent=false;
+        for(const item of data.jobs){
+          if(Number(item.pubDate)>0&&Number(item.pubDate)*1000<Date.now()-14*86400000)continue;
+          recent=true;
+          const row=remoteJob('Himalayas',item);
+          if(row)rows.push(row);
+        }
+        cursor=data.nextCursor;
+        if(!recent||!data.jobs.length||(i+1)*20>=data.totalCount)break;
+      }
+      return {kind:mode==='india'?'Live':'Live · global feed filtered for India',rows,pages};
+    }catch{if(pages||signal.aborted)break}
+  }
+  return {kind:pages?'Partial live feed':'Unavailable',rows,pages};
+}
+
 async function remoteScan(name){
+  if(name==='Himalayas')return himalayas();
   const signal=AbortSignal.timeout(30000),rows=[];
-  const limit=name==='Himalayas'?20:name==='Jobicy'?5:1;
+  const limit=name==='Jobicy'?5:1;
   for(let n=0;n<limit;n++){
-    const url=name==='Himalayas'?'https://himalayas.app/jobs/api/search?country=IN&sort=recent&page='+(n+1):
+    const url=
       name==='Jobicy'?'https://jobicy.com/api/v2/remote-jobs?count=100&tag='+encodeURIComponent(['AI','artificial intelligence','machine learning','LLM','generative ai'][n]):
       'https://remotive.com/api/remote-jobs';
     try{
@@ -435,7 +472,7 @@ async function remoteScan(name){
         const row=remoteJob(name,item);
         if(row)rows.push(row);
       }
-      if(name==='Himalayas'&&(!data.jobs.length||(n+1)*(data.limit||20)>=data.totalCount))break;
+
     }catch{
       return {rows,kind:n?'Partial live feed':'Unavailable'};
     }
@@ -458,6 +495,10 @@ function scanMerge(base,arrivals){
     if(!old){
       combined.push(j);index(j);old=j;
     }else{
+      if(j.origin!=='CSV baseline'&&(!old.last_seen||j.last_seen>=old.last_seen||old.origin==='CSV baseline')){
+        const preserved={key:key(old),first_seen:old.first_seen||j.first_seen,portals:[...new Set([...(old.portals||[]),...(j.portals||[])])]};
+        Object.assign(old,j,preserved);
+      }
       if(j.first_seen&&(!old.first_seen||old.first_seen>j.first_seen))old.first_seen=j.first_seen;
       if(j.last_seen&&(!old.last_seen||old.last_seen<j.last_seen))old.last_seen=j.last_seen;
       if(j.experience&&!/not specified|see official|not confirmed/i.test(j.experience))old.experience=j.experience;
@@ -477,7 +518,7 @@ function scanReport(entries){
   }));
 }
 function scanSummary(report,count,added,stamp){
-  const live=report.filter(x=>x[1]==='Live').length;
+  const live=report.filter(x=>x[1].startsWith('Live')).length;
   $('scanMessage').textContent=count+' matches · '+added+' newly added';
   $('scanHint').textContent=stamp+' IST · '+live+' live feeds. Other sources use published records or are unavailable. See source details below.';
   $('scanTab').hidden=false;$('seeResults').hidden=false;scanNew=added;scanReport(report);
