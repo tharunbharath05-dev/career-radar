@@ -1,13 +1,5 @@
 name: Update AI jobs
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'scripts/update_jobs.py'
-      - 'data/boards.json'
-  schedule:
-    - cron: '30 */2 * * *'
   workflow_dispatch:
 permissions:
   contents: write

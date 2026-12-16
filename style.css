@@ -35,3 +35,23 @@
 #nextRoles[hidden]{display:none}
 
 
+
+#manualScan{background:linear-gradient(115deg,#132c47,#101e31);border:1px solid #365574;border-radius:15px;padding:20px;margin-top:24px;color:#bfcee1;font-size:13px;line-height:1.55}
+.scanLine{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+#runJobs{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;background:#9bd9ff;color:#071a2b;border:0;font-size:16px}
+#runJobs:hover{background:#bfe7ff}
+#runJobs:disabled{opacity:.75;cursor:progress}
+.scanText{flex:1 1 315px;min-width:0}
+#scanMessage{font-size:16px;color:#f3f8ff}
+#scanProgress{margin-top:6px;width:100%;height:8px;accent-color:#8be4c6}
+#manualScan a,#scanReport summary{color:#a7dcff;font-weight:650}
+#scanReport summary{cursor:pointer;margin-top:13px}
+#sourceReport{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:4px 24px}
+#sourceReport div{display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid #28405a;padding:6px 0}
+#sourceReport span{text-align:right}
+#sourceReport .live{color:#8de4c1}
+#sourceReport .offline{color:#ffce94}
+#scanTab[hidden],#seeResults[hidden],#scanProgress[hidden]{display:none}
+#results{scroll-margin-top:12px}
+@media(max-width:580px){#runJobs{width:100%}.scanLine{gap:12px}#manualScan{padding:16px}}
+

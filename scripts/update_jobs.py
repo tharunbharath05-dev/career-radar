@@ -111,9 +111,7 @@ def collect(board):
         # Walk recent India results without restricting to a few query terms.
         # Also retrieve older matches that surface late in keyword searches.
         now = dt.datetime.now(dt.timezone.utc).timestamp()
-        # Full catch-up once each day. Intervening scans read all recent India jobs.
-        catch_up = dt.datetime.now(dt.timezone.utc).hour in (2, 3)
-        terms = ("", "python", "ai engineer", "machine learning", "generative ai") if catch_up else ("",)
+        terms = ("", "python", "ai engineer", "machine learning", "generative ai")
         for query in terms:
             for page in range(1, 21 if not query else 3):
                 url="https://himalayas.app/jobs/api/search?"+urllib.parse.urlencode({"country":"IN","sort":"recent","page":page, **({"q":query} if query else {})})
@@ -130,7 +128,7 @@ def collect(board):
                     yield dict(title=j.get("title",""),location="Remote - India",description=clean(j.get("description") or j.get("excerpt")),url=j.get("guid") or j.get("applicationLink") or "",job_id="Not published",platform_id=uid,company=j.get("companyName") or "Unknown company",source_url=j.get("guid") or "https://himalayas.app")
 
                 if page * data.get("limit", 20) >= data.get("totalCount", 100000): break
-                if not query and max(int(j.get("pubDate") or 0) for j in items) < now - (3 if catch_up else 1)*86400: break
+                if not query and max(int(j.get("pubDate") or 0) for j in items) < now - 7*86400: break
 
     elif ats=="jobicy":
         seen=set()
