@@ -132,6 +132,16 @@ def collect(board):
                 if not india_remote(geo): continue
                 yield dict(title=j.get("jobTitle",""),location="Remote - India (verify employer eligibility)",description=clean(j.get("jobDescription") or j.get("jobExcerpt")),url=j.get("url") or "",job_id="Not published",platform_id=ident,company=j.get("companyName") or "Unknown company",source_url="https://jobicy.com")
 
+def feed_origin(job):
+    """Repair older Jobicy imports while retaining tracker keys and dates."""
+    origin = job.get("origin")
+    if origin in (None, "Official ATS feed", "Jobicy feed"):
+        link = urllib.parse.urlsplit(job.get("apply_url") or "")
+        if link.hostname in {"jobicy.com", "www.jobicy.com"} and link.path.startswith("/jobs/"):
+            return "Jobicy feed"
+    return origin
+
+
 def link_key(url):
     parts = urllib.parse.urlsplit(url)
     ids = sorted((k.lower(), v) for k, v in urllib.parse.parse_qsl(parts.query)
@@ -148,6 +158,8 @@ def main():
         if source.exists():
             jobs = json.loads(source.read_text(encoding="utf-8")).get("jobs", [])
             saved.update((job["key"], job) for job in jobs if job.get("key"))
+    for job in saved.values():
+        job["origin"] = feed_origin(job)
     # Deduplicate by canonical HTTPS URL, and avoid matching baseline URLs by URL
     urls={link_key(j["apply_url"]):j["key"] for j in saved.values() if j.get("apply_url")}
     added=0;ok=0;errors=[];scanned=0

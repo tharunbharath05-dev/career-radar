@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from update_jobs import fit_score, eligible, locations
+from update_jobs import fit_score, eligible, locations, feed_origin
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERY_FIELDS = {
@@ -94,7 +94,7 @@ def posting_keys(job):
 
 def public_job(job, *, verified=False):
     url = public_url(job.get("apply_url"))
-    origin = "Verified employer listing" if verified else job.get("origin")
+    origin = "Verified employer listing" if verified else feed_origin(job)
     if not verified and origin not in ORIGINS:
         origin = "Official ATS feed"
     if verified and (not url or not job.get("company") or not job.get("title")):
@@ -112,11 +112,11 @@ def public_job(job, *, verified=False):
         "key": key,
         "title": job["title"],
         "company": job["company"],
-        "job_id": "Not published" if origin == "Remotive feed" else (job.get("job_id") or "Not published"),
+        "job_id": "Not published" if origin in {"Jobicy feed", "Remotive feed"} else (job.get("job_id") or "Not published"),
         "location": job.get("location") or "",
         "experience": job.get("experience") or "",
         "apply_url": url,
-        "source_url": public_url(job.get("source_url")) or url,
+        "source_url": url if origin == "Jobicy feed" else public_url(job.get("source_url")) or url,
         "summary": summary,
         "first_seen": job.get("first_seen") or "",
         "last_seen": job.get("verified_on" if verified else "last_seen") or job.get("first_seen") or "",

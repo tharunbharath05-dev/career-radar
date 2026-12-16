@@ -8,6 +8,22 @@ class RadarTests(unittest.TestCase):
                location="Bangalore", first_seen="2026-12-16", last_seen="2026-12-16",
                apply_url="https://in.indeed.com/viewjob?jk=0123456789abcdef")
 
+    def test_jobicy_reclassification(self):
+        old = dict(self.row, key="ats:jobicy:remote-engineering:123",
+                   apply_url="https://jobicy.com/jobs/123-ai",
+                   origin="Official ATS feed", job_id="123")
+        feed = {"jobs": [old]}
+        for legacy, collector in [(feed, {}), ({}, feed), (feed, feed)]:
+            job, = merge_jobs(legacy, collector, {})
+            self.assertEqual(job["origin"], "Jobicy feed")
+            self.assertEqual(job["portals"], ["Jobicy"])
+            self.assertTrue(job["alert"])
+            self.assertEqual(job["key"], old["key"])
+            self.assertEqual(job["first_seen"], old["first_seen"])
+            self.assertEqual(job["job_id"], "Not published")
+        other = dict(old, apply_url="https://jobicy.com.example.org/jobs/123")
+        self.assertFalse(merge_jobs({}, {"jobs": [other]}, {})[0].get("alert"))
+
     def test_scope(self):
         self.assertEqual(len(PORTALS), 18)
         for place in ("Bengaluru", "Chennai", "Hyderabad", "Coimbatore", "Remote (India)"):
