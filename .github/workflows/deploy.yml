@@ -1,5 +1,16 @@
 name: Deploy website
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'style.css'
+      - 'data/verified-jobs.json'
+      - 'scripts/package_pages.py'
+      - '.github/workflows/deploy.yml'
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
@@ -7,7 +18,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     environment:
@@ -16,11 +27,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Package public dashboard
+        run: python3 scripts/package_pages.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

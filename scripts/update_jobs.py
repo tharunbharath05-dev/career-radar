@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Career Radar ATS collector. Python standard library only."""
-import csv
 import datetime as dt
 import html
 import json
@@ -45,14 +44,6 @@ def eligible(title, location, description):
     nums.extend(int(a) for a,b in SPAN.findall(intro))
     if nums and min(nums)>2: return False
     return True
-
-def baselines():
-    with (ROOT/"data/baseline.csv").open(encoding="utf-8-sig",newline="") as f:
-        rows=list(csv.DictReader(f))
-    jobs=[]
-    for i,r in enumerate(rows):
-        jobs.append(dict(key="baseline:"+str(i),title=r["Title"],company=r["Company"],job_id=r.get("Employer Job ID") or "Not published",location=r.get("Location"),experience=r.get("Experience"),summary=r.get("Summary"),apply_url=r.get("Apply link"),fit=int(r.get("Fit /100") or 0),match=r.get("Why I match"),gaps=r.get("Missing requirements"),category=r.get("Category"),role_focus=r.get("Role focus"),first_seen=r.get("Checked date") or "2026-12-15",last_seen=r.get("Checked date") or "2026-12-15",status="Historical baseline: application status not revalidated",origin="CSV baseline",progress=r.get("Progress") or "Not started",saved=r.get("Saved")=="Yes"))
-    return jobs
 
 def collect(board):
     ats=board["ats"];slug=board["slug"];company=board["company"]
@@ -108,10 +99,13 @@ def collect(board):
 
 def main():
     boards=json.loads((ROOT/"data/boards.json").read_text(encoding="utf-8"))
-    target=ROOT/"data/jobs.json"
-    existing=json.loads(target.read_text(encoding="utf-8")).get("jobs",[]) if target.exists() else []
-    saved={j["key"]:j for j in existing if j.get("key")}
-    for j in baselines(): saved.setdefault(j["key"],j)
+    legacy = ROOT / "data/jobs.json"
+    target = ROOT / "data/collector-jobs.json"
+    saved = {}
+    for source in (legacy, target):
+        if source.exists():
+            jobs = json.loads(source.read_text(encoding="utf-8")).get("jobs", [])
+            saved.update((job["key"], job) for job in jobs if job.get("key"))
     # Deduplicate by canonical HTTPS URL, and avoid matching baseline URLs by URL
     urls={j.get("apply_url","").split("?")[0].rstrip("/"):j["key"] for j in saved.values() if j.get("apply_url")}
     added=0;ok=0;errors=[];scanned=0
@@ -135,15 +129,19 @@ def main():
                     continue
                 score=fit_score(title,description)
                 cat="Apply First" if score>=85 else "Good Match" if score>=70 else "Stretch"
-                saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience="Not confirmed — read role",summary=description[:620],apply_url=url,fit=score,match="Rule-based match: Python, FastAPI, LLM, RAG, agents and cloud keyword overlap. Verify the actual requirements.",gaps="Experience and degree requirements not individually verified; assessment is approximate.",category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,status=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas","jobicy") else "Listed on official ATS at last sync"),origin=(board["company"]+" feed" if board["ats"] in ("remotive","himalayas","jobicy") else "Official ATS feed"),source_url=raw.get("source_url",""),progress="Not started",saved=False)
+                saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience="Not confirmed — read role",summary=description[:620],apply_url=url,fit=score,category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,origin=(board["company"]+" feed" if board["ats"] in ("remotive","himalayas","jobicy") else "Official ATS feed"),source_url=raw.get("source_url",""))
                 urls[normalized]=key;added+=1
             print(f"{board['company']}: {len(found)} total board listings")
         except Exception as exc:
             errors.append(f"{board['company']}: {type(exc).__name__}: {exc}")
             print(errors[-1],file=sys.stderr)
-    result=dict(updated_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),sources_ok=ok,sources_total=len(boards),sources_failed=errors,scanned_posts=scanned,new_jobs=added,jobs=list(saved.values()))
-    # Only publish newly generated feed if some sources were successfully checked.
-    # On first run, always publish 26-row baseline even if all sources temporarily fail.
+    public_fields = ("key", "title", "company", "job_id", "location", "experience",
+                     "summary", "apply_url", "first_seen", "last_seen", "origin", "source_url")
+    public_jobs = [
+        {field: job.get(field, "") for field in public_fields}
+        for job in saved.values() if job.get("origin") != "CSV baseline"
+    ]
+    result=dict(updated_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),sources_ok=ok,sources_total=len(boards),sources_failed=[error.partition(":")[0] for error in errors],scanned_posts=scanned,new_jobs=added,jobs=public_jobs)
     target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Total tracked {len(saved)}, new {added}, feeds OK {ok}/{len(boards)}")
     if ok==0:print("WARNING: no live employer feeds were available; only baseline/history displayed.",file=sys.stderr)
