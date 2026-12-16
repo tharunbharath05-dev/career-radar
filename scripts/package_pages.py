@@ -206,6 +206,45 @@ def package_boards(output):
         list(pool.map(snapshot, boards))
 
 
+def himalayas_snapshot(output):
+    """Keep a dated backup of public facts if browser or Worker requests fail."""
+    from datetime import datetime, timezone
+    from update_jobs import get_json, experience_text, clean
+    now = datetime.now(timezone.utc)
+    rows = []
+    pages = 0
+    for page in range(1, 21):
+        try:
+            data = get_json(f"https://himalayas.app/jobs/api/search?country=IN&sort=recent&page={page}")
+            items = data["jobs"]
+            if not isinstance(items, list):
+                break
+            pages += 1
+            for item in items:
+                countries = item.get("locationRestrictions") or []
+                if countries and not any(c in ("IN", "India") for c in countries):
+                    continue
+                published = int(item.get("pubDate") or 0)
+                if now.timestamp()-published > 14*86400 or (item.get("expiryDate") and int(item["expiryDate"]) <= now.timestamp()):
+                    continue
+                link = item.get("guid") or ""
+                if not link.startswith("https://himalayas.app/") or not item.get("title"):
+                    continue
+                text = clean(item.get("description") or item.get("excerpt") or "")
+                rows.append(dict(title=item["title"],companyName=item.get("companyName"),guid=link,
+                                 locationRestrictions=countries,pubDate=published,expiryDate=item.get("expiryDate"),
+                                 experience=experience_text(text),excerpt=text[:350]))
+            if not items or page*20 >= data.get("totalCount",100000):
+                break
+        except Exception as exc:
+            print("Himalayas backup",type(exc).__name__)
+            break
+    if pages and rows:
+        (output/"data/boards/himalayas.json").write_text(json.dumps(dict(asof=now.isoformat(),pages=pages,jobs=rows)),encoding="utf-8")
+        print("Himalayas India backup",len(rows))
+
+
+
 def main():
     legacy = read_feed(ROOT / "data/jobs.json")
     collector = read_feed(ROOT / "data/collector-jobs.json")
@@ -234,6 +273,7 @@ def main():
     (output / "release.json").write_text(json.dumps({"release":release}), encoding="utf-8")
     (output / "data/jobs.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     package_boards(output)
+    himalayas_snapshot(output)
     import company_indexes
     company_indexes.package(output / "data/boards")
     import accenture

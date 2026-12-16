@@ -406,7 +406,7 @@ function scanRow(j,company,origin,date,portal){
   for(const [re,points] of [[/\bpython\b/i,10],[/\bfastapi\b/i,10],[/\b(rag|retrieval.augmented)\b/i,9],[/\b(mcp|agentic|agents)\b/i,9],[/\b(azure|cosmos db)\b/i,6],[/\b(llm|genai|generative ai)\b/i,8],[/\b(api|backend)\b/i,5]])if(re.test(evidence))fit+=points;
   fit=Math.min(fit,/\b(senior|sr|principal|staff|lead|manager|director|head|architect)\b/i.test(title)?69:96);
   return {key:'manual:'+scanIdentity(j),title,location,company,apply_url,job_id:String(j.job_id||'Not published'),
-    in_scope:true,reviewOnly:eligibility==='review',cities:scanCities(location),experience:j.experience||'See official posting',summary:plainText(j.summary).slice(0,420),
+    in_scope:true,reviewOnly:eligibility==='review',cities:scanCities(location),experience:/\bfreshers?\b/i.test(title)&&(!j.experience||/not specified/i.test(j.experience))?'Freshers welcome':j.experience||'See official posting',summary:plainText(j.summary).slice(0,420),
     origin,first_seen:istDate(),last_seen:date,alert:!!portal,portals:portal?[portal]:[],fit,
     category:fit>=85?'Apply First':fit>=70?'Good Match':'Stretch'};
 }
@@ -426,8 +426,32 @@ function remoteJob(name,x){
   if(!/\b(india|worldwide|anywhere|global)\b/i.test(area||'')||/\b(?:except|excluding|outside)\s+india\b/i.test(area))return null;
   const desc=plainText(body);
   return scanRow({title,apply_url:url,location:/\bindia\b/i.test(area)?'Remote India':'Remote India (worldwide · verify eligibility)',
-    summary:desc.slice(0,420),requirements:desc.slice(0,16000),experience:expText(desc)},company,name+' feed',posted>0?istDate(new Date(posted)):istDate(),name);
+    summary:desc.slice(0,420),requirements:desc.slice(0,16000),experience:x.experience||expText(desc)},company,name+' feed',posted>0?istDate(new Date(posted)):istDate(),name);
 }
+async function himalayasBackup(){
+  try{
+    const r=await fetch('https://himalayas.app/jobs/rss',{signal:AbortSignal.timeout(8000),credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!r.ok)throw Error('RSS unavailable');
+    const segments=(await r.text()).split('<item>').slice(1);
+    if(!segments.length)throw Error('Invalid RSS');
+    const rows=[];
+    for(const item of segments){
+      const field=k=>(item.split('<'+k+'>')[1]||'').split('</'+k+'>')[0].replace(/^<!\[CDATA\[|\]\]>$/g,'').trim();
+      const locations=[...item.matchAll(/<himalayasJobs:locationRestriction>([^<]+)<\/himalayasJobs:locationRestriction>/g)].map(m=>m[1].trim());
+      const row=remoteJob('Himalayas',{title:field('title'),guid:field('link'),locationRestrictions:locations,
+        companyName:field('himalayasJobs:companyName'),description:field('content:encoded')||field('description'),pubDate:Date.parse(field('pubDate'))/1000});
+      if(row)rows.push(row);
+    }
+    return {kind:'Live · RSS ('+segments.length+' recent posts)',rows};
+  }catch{}
+  try{
+    const backup=await readBoard('https://tharunbharath05-dev.github.io/career-radar/data/boards/himalayas.json',AbortSignal.timeout(7000));
+    const age=Date.now()-Date.parse(backup.asof);
+    if(!Number.isFinite(age)||age>86400000||!backup.jobs.length)throw Error('Expired index');
+    return {kind:'Backup · '+new Date(backup.asof).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' IST · '+backup.jobs.length+' posts',rows:backup.jobs.map(x=>remoteJob('Himalayas',x)).filter(Boolean)};
+  }catch{return {kind:'Unavailable',rows:[]}}
+}
+
 async function himalayas(){
   const rows=[],signal=AbortSignal.timeout(28000);
   let pages=0;
@@ -454,7 +478,7 @@ async function himalayas(){
       return {kind:mode==='india'?'Live':'Live · global feed filtered for India',rows,pages};
     }catch{if(pages||signal.aborted)break}
   }
-  return {kind:pages?'Partial live feed':'Unavailable',rows,pages};
+  return pages?{kind:'Partial live feed',rows,pages}:himalayasBackup();
 }
 
 async function remoteScan(name){
@@ -519,7 +543,7 @@ function scanReport(entries){
 }
 function scanSummary(report,count,added,stamp){
   const live=report.filter(x=>x[1].startsWith('Live')).length;
-  $('scanMessage').textContent=count+' matches · '+added+' newly added';
+  $('scanMessage').textContent=count+(count===1?' match · ':' matches · ')+added+' newly added';
   $('scanHint').textContent=stamp+' IST · '+live+' live feeds. Other sources use published records or are unavailable. See source details below.';
   $('scanTab').hidden=false;$('seeResults').hidden=false;scanNew=added;scanReport(report);
 }
