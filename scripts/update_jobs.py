@@ -5,6 +5,8 @@ import html
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 import urllib.parse
 from pathlib import Path
@@ -43,8 +45,17 @@ def clean(s):
 
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "CareerRadar/1.0 (public ATS board collector)", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=23) as response:
-        return json.load(response)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=23) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 409, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (TimeoutError, urllib.error.URLError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** (attempt + 1))
 
 def fit_score(title, description):
     t = (title+" "+description[:3000]).lower()
@@ -100,7 +111,10 @@ def collect(board):
         # Walk recent India results without restricting to a few query terms.
         # Also retrieve older matches that surface late in keyword searches.
         now = dt.datetime.now(dt.timezone.utc).timestamp()
-        for query in ("", "python", "ai engineer", "machine learning", "generative ai"):
+        # Full catch-up once each day. Intervening scans read all recent India jobs.
+        catch_up = dt.datetime.now(dt.timezone.utc).hour in (2, 3)
+        terms = ("", "python", "ai engineer", "machine learning", "generative ai") if catch_up else ("",)
+        for query in terms:
             for page in range(1, 21 if not query else 3):
                 url="https://himalayas.app/jobs/api/search?"+urllib.parse.urlencode({"country":"IN","sort":"recent","page":page, **({"q":query} if query else {})})
                 data=get_json(url)
@@ -116,7 +130,7 @@ def collect(board):
                     yield dict(title=j.get("title",""),location="Remote - India",description=clean(j.get("description") or j.get("excerpt")),url=j.get("guid") or j.get("applicationLink") or "",job_id="Not published",platform_id=uid,company=j.get("companyName") or "Unknown company",source_url=j.get("guid") or "https://himalayas.app")
 
                 if page * data.get("limit", 20) >= data.get("totalCount", 100000): break
-                if not query and max(int(j.get("pubDate") or 0) for j in items) < now - 3*86400: break
+                if not query and max(int(j.get("pubDate") or 0) for j in items) < now - (3 if catch_up else 1)*86400: break
 
     elif ats=="jobicy":
         seen=set()
@@ -180,8 +194,11 @@ def main():
     added=0;ok=0;errors=[];scanned=0
     for board in boards:
         try:
-            found=list(collect(board));ok+=1;scanned+=len(found)
-            for raw in found:
+            count=0
+            # Keep valid results from earlier pages if a later request fails.
+            for raw in collect(board):
+                scanned+=1
+                count+=1
                 title=raw["title"];location=raw["location"];description=raw["description"];url=raw["url"]
                 if not eligible(title,location,description):continue
                 if not url.startswith("https://"):continue
@@ -202,7 +219,8 @@ def main():
                 cat="Apply First" if score>=85 else "Good Match" if score>=70 else "Stretch"
                 saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience=experience_text(description),summary=description[:620],apply_url=url,fit=score,category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,origin=(board["company"]+" feed" if board["ats"] in ("remotive","himalayas","jobicy") else "Official ATS feed"),source_url=raw.get("source_url",""))
                 urls[normalized]=key;added+=1
-            print(f"{board['company']}: {len(found)} total board listings")
+            ok+=1
+            print(f"{board['company']}: {count} total board listings")
         except Exception as exc:
             errors.append(f"{board['company']}: {type(exc).__name__}: {exc}")
             print(errors[-1],file=sys.stderr)
