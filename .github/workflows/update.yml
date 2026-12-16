@@ -7,7 +7,7 @@ on:
       - 'scripts/update_jobs.py'
       - 'data/boards.json'
   schedule:
-    - cron: '30 2 * * *'
+    - cron: '30 */2 * * *'
   workflow_dispatch:
 permissions:
   contents: write
