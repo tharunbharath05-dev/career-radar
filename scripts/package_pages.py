@@ -224,6 +224,14 @@ def main():
     (output / "data").mkdir(parents=True, exist_ok=True)
     for asset in ("index.html", "app.js", "style.css"):
         shutil.copyfile(ROOT / asset, output / asset)
+    # Only front-end changes need a new browser release, not each data refresh.
+    release = hashlib.sha256(b"".join((ROOT / name).read_bytes() for name in
+                                      ("index.html", "app.js", "style.css"))).hexdigest()[:16]
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    page = re.sub(r"\?v=\d+", "?v=" + release, page)
+    page = page.replace('<html lang="en"', f'<html lang="en" data-release="{release}"')
+    (output / "index.html").write_text(page, encoding="utf-8")
+    (output / "release.json").write_text(json.dumps({"release":release}), encoding="utf-8")
     (output / "data/jobs.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     package_boards(output)
     import company_indexes

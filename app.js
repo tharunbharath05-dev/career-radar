@@ -83,7 +83,7 @@ async function init() {
   updateSources();
   setView(location.hash.slice(1));
 }
-init().catch(e=>{$('notice').textContent='Unable to load job data: '+e.message;});
+const feedReady=init().catch(e=>{$('notice').textContent='Unable to load job data: '+e.message;});
 
 // Company Scout uses public postings only. Profile inputs stay in the browser.
 const boards = Object.assign(Object.create(null),{
@@ -312,6 +312,26 @@ function showCompany(name,data){
   };
   $('nextRoles').onclick=more;more();
 }
+function companyURL(name,version){
+  const url=new URL(location.href);
+  url.hash='company='+encodeURIComponent(name);
+  if(version)url.searchParams.set('v',version);
+  return url;
+}
+async function checkRelease(name,run){
+  const current=document.documentElement.dataset.release;
+  if(!current||imported)return false;
+  try{
+    const info=await readBoard('./release.json?check='+Math.floor(Date.now()/60000),AbortSignal.timeout(2200));
+    const latest=info.release;
+    if(run===scoutRun&&!imported&&/^[a-f0-9]{16}$/.test(latest)&&latest!==current&&
+        new URL(location.href).searchParams.get('v')!==latest){
+      location.replace(companyURL(name,latest));
+      return true;
+    }
+  }catch{ /* Keep the working page usable if release metadata is offline. */ }
+  return false;
+}
 let scoutRun=0;
 $('scout').oninput=()=>{scoutRun++;$('scoutResults').replaceChildren();$('scoutStatus').textContent=''};
 $('scout').onsubmit=async event=>{
@@ -320,8 +340,22 @@ $('scout').onsubmit=async event=>{
   const status=$('scoutStatus');$('scoutResults').replaceChildren();
   if(!employerId(name)){status.textContent='Enter a company name.';return}
   status.textContent='Checking official openings at '+name+' …';
-  const data=await scoutLookup(name);
+  const result=scoutLookup(name);
+  if(await checkRelease(name,run)||run!==scoutRun)return;
+  history.replaceState(null,'',companyURL(name,document.documentElement.dataset.release));
+  const data=await result;
   if(run===scoutRun)showCompany(name,data);
 };
 scoutSuggestions();
 
+
+// Keep company names in the fragment, which is not sent to the static host.
+feedReady.then(()=>{
+  if(scoutRun||!location.hash.startsWith('#company='))return;
+  let name;
+  try{name=decodeURIComponent(location.hash.slice(9)).trim()}catch{return}
+  if(!name||name.length>90||!employerId(name))return;
+  $('employerName').value=name;
+  $('company').scrollIntoView({block:'start'});
+  $('scout').requestSubmit();
+});
