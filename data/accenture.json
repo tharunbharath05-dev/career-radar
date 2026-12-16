@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-16 19:48",
- "cursor": 30,
+ "asof": "2026-12-16 20:11",
+ "cursor": 105,
  "details": {
   "R00359653": {
    "title": "S&C Global Network - AI - Hi Tech - Data Science Analyst",
@@ -369,6 +369,888 @@
    "type": "Full-time",
    "summary": "",
    "posted": "2026-11-18",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5287286-S1935966": {
+   "title": "Custom Software Engineer",
+   "location": "Pune",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "ServiceNow Hardware Asset Management",
+   "posted": "2026-11-27",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5286271-S1934202": {
+   "title": "Technology Platform Engineer",
+   "location": "Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Oracle Sales Cloud Incentive Compensation",
+   "posted": "2026-12-10",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285879-S1931269": {
+   "title": "Custom Software Engineer",
+   "location": "Indore",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": ".Net Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285850-S1931285": {
+   "title": "AI Native Software Engineer",
+   "location": "Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": ".Net Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285848-S1931287": {
+   "title": "Custom Software Engineer",
+   "location": "Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": ".Net Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285818-S1931297": {
+   "title": "Custom Software Engineer",
+   "location": "Indore",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": ".Net Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285814-S1931299": {
+   "title": "AI Native Software Engineer",
+   "location": "Jaipur",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": ".Net Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285809-S1931304": {
+   "title": "AI Native Software Engineer",
+   "location": "Jaipur",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": ".Net Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285808-S1931305": {
+   "title": "Custom Software Engineer",
+   "location": "Chennai",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": ".Net Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285798-S1931307": {
+   "title": "Custom Software Engineer",
+   "location": "Chennai",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Jakarta EE",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285796-S1931309": {
+   "title": "Custom Software Engineer",
+   "location": "Hyderabad",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Jakarta EE",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285790-S1931313": {
+   "title": "Custom Software Engineer",
+   "location": "Chennai",
+   "experience": "12-14 years",
+   "type": "Full-time",
+   "summary": "Jakarta EE",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5422318-S1971228": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Java Full Stack Development",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5422270-S1971299": {
+   "title": "Custom Software Engineer",
+   "location": "Chennai",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Java Full Stack Development",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5422245-S1971171": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Java Full Stack Development",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5422238-S1971177": {
+   "title": "Custom Software Engineer",
+   "location": "Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Java Full Stack Development",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5422202-S1971207": {
+   "title": "Application Support Engineer",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Google Cloud Vertex AI Model Development",
+   "posted": "2026-12-10",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285659-S1931349": {
+   "title": "Custom Software Engineer",
+   "location": "Jaipur",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Java Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5285110-S1931248": {
+   "title": "Custom Software Engineer",
+   "location": "Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": ".Net Full Stack Development",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5422048-S1971208": {
+   "title": "Forward Deployed Engineer",
+   "location": "Pune",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "ServiceNow IT Operations Management (ITOM)",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5454589-S2000389": {
+   "title": "Custom Software Engineer",
+   "location": "Hyderabad",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Java Full Stack Development",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5284747-S1943744": {
+   "title": "Business Process Architect",
+   "location": "Mumbai",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "SAP S/4HANA Embedded Production Planning and Detailed Scheduling (EPPDS)",
+   "posted": "2026-10-27",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5453211-S2001348": {
+   "title": "Custom Software Engineer",
+   "location": "Coimbatore",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Salesforce Data 360",
+   "posted": "2026-11-23",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5284151-S1962373": {
+   "title": "Packaged/SaaS Application Engineer",
+   "location": "Pune",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Salesforce Technical Architecture",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01657480": {
+   "title": "App Automation Eng Specialist",
+   "location": "Gurugram",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-10-28",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01638479": {
+   "title": "Delivery Lead Manager",
+   "location": "Mumbai",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-02",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01673417": {
+   "title": "Measurement and Report Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01639307": {
+   "title": "Inbound Sales Representative Associate-Messaging",
+   "location": "Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-01",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5067042-S1875013": {
+   "title": "Custom Software Engineer",
+   "location": "Bhubaneswar",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Palantir Foundry",
+   "posted": "2026-12-08",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01639381": {
+   "title": "Inbound Sales Representative Associate-Messaging",
+   "location": "Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-09-22",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5069700-S1877663": {
+   "title": "Security Architect",
+   "location": "Chennai",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Security Penetration Testing",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01640480": {
+   "title": "Inbound Sales Representative Associate-Voice",
+   "location": "Navi Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-03",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01673486": {
+   "title": "Health Admin Services New Associate",
+   "location": "Navi Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01673489": {
+   "title": "Health Admin Services New Associate",
+   "location": "Navi Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-10",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01640987": {
+   "title": "Inbound Sales Representative Associate-Voice",
+   "location": "Bengaluru",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-10-29",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01677056": {
+   "title": "Media & Graphics Design Analyst",
+   "location": "Mumbai",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5075865-S1925758": {
+   "title": "Tech Delivery Subject Matter Expert",
+   "location": "Nagpur",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "SAP Successfactors Integrations Technical",
+   "posted": "2026-11-19",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01673505": {
+   "title": "Record to Report Ops Associate",
+   "location": "Chennai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-07",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5084551-S1882600": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Azure Integration Services",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01678541": {
+   "title": "Record to Report Ops Associate",
+   "location": "Gurugram",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-08",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01677132": {
+   "title": "Business Advisory Associate - Voice",
+   "location": "Hyderabad",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01677147": {
+   "title": "Record to Report Ops Assoc Manager",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01642222": {
+   "title": "Procure to Pay Operations Associate",
+   "location": "Jaipur",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-09",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5090514-S1882782": {
+   "title": "Data Architect",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Databricks Unified Data Analytics Platform",
+   "posted": "2026-10-27",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5090520-S1882777": {
+   "title": "Data Architect",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Databricks Unified Data Analytics Platform",
+   "posted": "2026-10-19",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01678573": {
+   "title": "Record to Report Ops Senior Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-08",
+   "checked": "2026-12-16"
+  },
+  "R00374933": {
+   "title": "I&P GN-I&E- Life Science Medical Affairs",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-11",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01678581": {
+   "title": "Record to Report Ops Senior Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-08",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01659292": {
+   "title": "Procure to Pay Operations Assoc Manager",
+   "location": "Navi Mumbai",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-18",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01678589": {
+   "title": "Record to Report Ops Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-08",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01666089": {
+   "title": "Measurement and Report Specialist",
+   "location": "Mumbai",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01659365": {
+   "title": "Order to Cash Operations Assoc Manager",
+   "location": "Navi Mumbai",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-18",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01666120": {
+   "title": "Learning Exp Design & Dev Associate",
+   "location": "Bengaluru",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-10-30",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01666136": {
+   "title": "Learning Exp Design & Dev Senior Analyst",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-03",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01670251": {
+   "title": "Advertising Sales Rep Associate - Voice",
+   "location": "Gurugram",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-10-23",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01670263": {
+   "title": "Advertising Sales Rep Analyst - Voice",
+   "location": "Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-03",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01674521": {
+   "title": "Procure to Pay Operations Specialist",
+   "location": "Jaipur",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-12",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01678612": {
+   "title": "Financial Plan & Analysis Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-11",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01660173": {
+   "title": "Record to Report Ops Associate",
+   "location": "Bengaluru",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-24",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01671406": {
+   "title": "Banking Operations Associate",
+   "location": "Chennai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01675821": {
+   "title": "Advertising Sales Rep Associate - Voice",
+   "location": "Hyderabad",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-30",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01660776": {
+   "title": "Engineering Services Specialist",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-10-27",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01675849": {
+   "title": "Advertising Sales Rep Analyst - Voice",
+   "location": "Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "R00375236": {
+   "title": "AADC-Industry & Function-AI & Data-Product Engineering-Consultant 13",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-30",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5323076-S1941624": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "Java Full Stack Development, VIO OpenStack Developmen",
+   "posted": "2026-11-02",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01670655": {
+   "title": "Order to Cash Operations Associate",
+   "location": "Jaipur",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-29",
+   "checked": "2026-12-16"
+  },
+  "R00375243": {
+   "title": "AADC-Industry & Function-AI & Data-Product Engineering-Consultant 15",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-01",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01675930": {
+   "title": "HR Service Delivery Analyst",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-23",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01675946": {
+   "title": "Trust & Safety New Associate",
+   "location": "Navi Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-01",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01670890": {
+   "title": "Business Advisory New Associate",
+   "location": "Hyderabad",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-09",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01675969": {
+   "title": "Order to Cash Operations Senior Analyst",
+   "location": "Navi Mumbai",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-10",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5323412-S1941552": {
+   "title": "AI Native Software Engineer",
+   "location": "Coimbatore",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Java Full Stack Development",
+   "posted": "2026-11-23",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01676047": {
+   "title": "Procurement Practice Senior Analyst",
+   "location": "Pune",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5323482-S1941450": {
+   "title": "Custom Software Engineer",
+   "location": "Jaipur",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "SAP BusinessObjects Data Services",
+   "posted": "2026-11-19",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01674679": {
+   "title": "Order to Cash Operations Senior Analyst",
+   "location": "Navi Mumbai",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-13",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01676063": {
+   "title": "Delivery Operations Specialist",
+   "location": "Pune",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01676064": {
+   "title": "Delivery Operations Specialist",
+   "location": "Pune",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01667277": {
+   "title": "Order to Cash Operations New Associate",
+   "location": "Noida",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-16",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01674861": {
+   "title": "Client Financial Mgmt Senior Manager",
+   "location": "Bengaluru",
+   "experience": "12-14 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-17",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5323916-S2025206": {
+   "title": "Responsible AI Tech Lead",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Responsible AI",
+   "posted": "2026-12-02",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5323929-S1958560": {
+   "title": "Custom Software Engineer",
+   "location": "Hyderabad",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "Oracle Financials",
+   "posted": "2026-05-06",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5316381-S1939908": {
+   "title": "AI Native Software Engineer",
+   "location": "Hyderabad",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "SAP ABAP Development for HANA",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01671060": {
+   "title": "Order to Cash Operations Associate",
+   "location": "Bengaluru",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-24",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01674938": {
+   "title": "Customer Contact Comms New Associate - Messaging",
+   "location": "Bengaluru",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-13",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01671158": {
+   "title": "Trust & Safety New Associate",
+   "location": "Hyderabad",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-07",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5324310-S1940498": {
+   "title": "AI Native Software Engineer",
+   "location": "Pune",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "SAP ABAP Development for HANA",
+   "posted": "2026-11-09",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01674958": {
+   "title": "Total Rewards Analyst",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-01",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5324345-S1940470": {
+   "title": "Custom Software Engineer",
+   "location": "Pune",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "SAP ABAP Development for HANA",
+   "posted": "2026-11-09",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01644486": {
+   "title": "Delivery Operations Senior Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-11",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5317461-S1939822": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "SAP MM Materials Management",
+   "posted": "2026-11-10",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5317463-S1939821": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "SAP MM Materials Management",
+   "posted": "2026-11-19",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01644496": {
+   "title": "Delivery Operations Senior Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5324452-S1940429": {
+   "title": "Tech Delivery Subject Matter Expert",
+   "location": "Pune",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "SAP SuccessFactors Employee Central",
+   "posted": "2026-11-25",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01644529": {
+   "title": "Delivery Operations Senior Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01644532": {
+   "title": "Delivery Operations Senior Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-11",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5318026-S1939775": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "SAP MM Materials Management",
+   "posted": "2026-11-19",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01644560": {
+   "title": "Delivery Operations Senior Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5318037-S1939777": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "SAP MM Materials Management",
+   "posted": "2026-11-09",
    "checked": "2026-12-16"
   }
  }
