@@ -25,7 +25,7 @@
 
 
 .scoutHead{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:20px 0 12px}
-#indexFilter,#within{width:100%;background:#0b1729;border:1px solid #436184;border-radius:8px;color:white;font-size:16px;padding:12px}
+#within{width:100%;background:#0b1729;border:1px solid #436184;border-radius:8px;color:white;font-size:16px;padding:12px}
 #range{margin:14px 0;font-size:13px;color:#b5c8e1}
 #company .card{min-width:0;overflow-wrap:anywhere;gap:12px}
 #company .card h3{font-size:19px;margin:0}
@@ -35,6 +35,3 @@
 #nextRoles[hidden]{display:none}
 
 
-#indexCount{font-size:13px;color:#c3d3e7;margin:12px 0}
-#indexLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;font-size:13px;overflow-wrap:anywhere;margin-bottom:14px}
-#indexMore[hidden]{display:none}

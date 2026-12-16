@@ -63,5 +63,35 @@
     "ats": "jobicy",
     "slug": "remote-engineering",
     "company": "Jobicy"
+  },
+  {
+    "ats": "lever",
+    "slug": "aeratechnology",
+    "company": "Aera Technology"
+  },
+  {
+    "ats": "lever",
+    "slug": "mindtickle",
+    "company": "Mindtickle"
+  },
+  {
+    "ats": "lever",
+    "slug": "safe",
+    "company": "Safe Security"
+  },
+  {
+    "ats": "lever",
+    "slug": "100ms",
+    "company": "100ms"
+  },
+  {
+    "ats": "greenhouse",
+    "slug": "lynxanalytics",
+    "company": "Lynx Analytics"
+  },
+  {
+    "ats": "ashby",
+    "slug": "uptimeai",
+    "company": "UptimeAI"
   }
 ]

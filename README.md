@@ -6,7 +6,7 @@ All matches covers AI or Python roles in Bengaluru, Chennai, Hyderabad, Coimbato
 
 ## Company Scout
 
-Enter a company name to see all roles on supported official boards. The search prioritizes preferred roles without filtering by experience. It checks Greenhouse, mapped Ashby and Lever boards, and matching SmartRecruiters companies. For known boards a dated snapshot is available when live requests fail. Other employers may have only previously verified links. Experience text is extracted from the posting and may include preferred or alternative qualifications.
+Enter a company name to see AI and Python roles for the four selected cities and remote India, across all experience levels. The same title, skill and location checks apply to all Company Scout results. The Accenture India index is enriched in batches. Wipro, Capgemini, EY and Deloitte use public career indexes. Other companies may have no accessible official feed. It checks Greenhouse, mapped Ashby and Lever boards, and matching SmartRecruiters companies. For known boards a dated snapshot is available when live requests fail. Other employers may have only previously verified links. Experience text is extracted from the posting and may include preferred or alternative qualifications.
 
 ## Two-hour updates
 

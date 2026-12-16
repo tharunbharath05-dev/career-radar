@@ -87,6 +87,9 @@ init().catch(e=>{$('notice').textContent='Unable to load job data: '+e.message;}
 
 // Company Scout uses public postings only. Profile inputs stay in the browser.
 const boards = Object.assign(Object.create(null),{
+  'aera technology':['lever','aeratechnology'],mindtickle:['lever','mindtickle'],
+  'safe security':['lever','safe'],'100ms':['lever','100ms'],
+  'lynx analytics':['greenhouse','lynxanalytics'],uptimeai:['ashby','uptimeai'],
   'sarvam ai':['ashby','sarvam'], 'bolna ai':['ashby','bolna'], sycamore:['ashby','sycamore'],
   trail:['ashby','trailhq'], handshake:['ashby','handshake'], openai:['ashby','openai'],
   brillio:['lever','brillio-2'], rubrik:['greenhouse','rubrik'], okta:['greenhouse','okta'],
@@ -97,14 +100,22 @@ function companyKey(name){
     .replace(/(?: (?:private|pvt|ltd|limited|inc|llc|corp|corporation|india))+$/,'');
 }
 
-const aliases={'accenture solutions':'accenture','accenture technology':'accenture','accenture plc':'accenture',sarvam:'sarvam ai',bolna:'bolna ai','open ai':'openai'};
+const siteIndexes={wipro:'Wipro',capgemini:'Capgemini',deloitte:'Deloitte',ey:'EY'};
+const aliases={'ernst and young':'ey','ernst young':'ey','cap gemini':'capgemini','mind tickle':'mindtickle','uptime ai':'uptimeai','wipro technologies':'wipro','accenture solutions':'accenture','accenture technology':'accenture','accenture plc':'accenture',sarvam:'sarvam ai',bolna:'bolna ai','open ai':'openai'};
 function employerId(name){
   const id=companyKey(name);
   return Object.hasOwn(aliases,id)?aliases[id]:id;
 }
 function scoutSuggestions(){
   const employers=jobs.filter(j=>['Official ATS feed','Verified employer listing'].includes(j.origin)).map(j=>j.company);
-  const names=[...new Set(['Accenture',...employers,...Object.keys(boards)])].filter(Boolean).sort();
+  for(const job of jobs){
+    if(!['Official ATS feed','Verified employer listing'].includes(job.origin)||!safeLink(job.apply_url))continue;
+    const url=new URL(job.apply_url),id=employerId(job.company);
+    const provider=({'jobs.lever.co':'lever','jobs.ashbyhq.com':'ashby','job-boards.greenhouse.io':'greenhouse','boards.greenhouse.io':'greenhouse'})[url.hostname];
+    const slug=url.pathname.split('/')[1];
+    if(provider&&id&&!boards[id]&&/^[a-zA-Z0-9_-]+$/.test(slug)&&url.pathname.split('/')[2])boards[id]=[provider,slug];
+  }
+  const names=[...new Set(['Accenture',...Object.values(siteIndexes),...employers,...Object.keys(boards)])].filter(Boolean).sort();
   $('employers').replaceChildren(...names.map(n=>new Option(n,n)));
 }
 function plainText(s){
@@ -124,14 +135,40 @@ function expText(text){
   }
   return [...new Set(values)].slice(0,4).join(' · ')||(/no (?:prior )?experience (?:is )?(needed|required)/i.test(text)?'No experience required':'Not specified in available text');
 }
-function preferred(j){
-  const loc=j.location||'';
-  const near=/\b(bengaluru|bangalore|hyderabad|chennai|coimbatore)\b/i.test(loc)||
-    (/\bindia\b/i.test(loc)&&/\bremote\b/i.test(loc)&&!/\b(?:hybrid|non.remote|on.site)\b/i.test(loc));
-  const focus=/\b(ai|artificial intelligence|ml|machine learning|gen[ -]?ai|python|llms?|agentic|rag|fastapi|django|nlp)\b/i.test(j.title);
-  const relevant=focus||(j.origin==='Accenture India'&&/\b(python|machine learning|ai|genai|llms?)\b/i.test(j.summary||''));
-  return near&&relevant?3:near?2:relevant?1:0;
+// One eligibility check for live boards, snapshots and previous employer records.
+const focusTerms=/\b(?:a\.?i|artificial intelligence|gen[ -]?ai|generative ai|agentic|machine[ -]learning|deep learning|ml|mlops|llmops|llms?|large language models?|computer vision|natural language processing|nlp|rag|retrieval[ -]augmented|python[23]?|fastapi|flask|django|pytorch|tensorflow|langchain|langgraph)\b/i;
+function scoutDomain(j){
+  const title=String(j.title||'').replace(/[_/|]/g,' ');
+  if(!title||/\b(?:sales|presales|pre-sales|talent acquisition|recruiter|marketing|copywriter|account executive|customer success|data entry|business development|annotation|annotator|labeling|labelling|content moderator|recruiting|human resources|payroll|legal counsel|benefit verification|strategy|strategist|governance|accounting|audit|assurance|regulatory|financial risk|finance transformation|finance manager|it controls|procurement|product manager|program manager|product marketing|business analys(t|is)|supply chain|project manager|project management|trainer|rater|evaluator|linguist|ux designer|graphic designer|product designer|data collection)\b/i.test(title))return false;
+  if(j.origin==="Accenture India"&&focusTerms.test(title)&&/analyst/i.test(title))return true;
+  const technical=/\b(?:engineers?|engineering|developers?|development|programmer|architect|scientist|researcher|research|applied|backend|full[ -]?stack|software|technical|sde|infrastructure|platform|builder|automation|data science|mlops|llmops|modeling|models?|solutions?|programming|intern|consultant)\b/i.test(title);
+  if(focusTerms.test(title)&&(technical||/\b(?:python|django|fastapi|flask|pytorch|tensorflow|machine learning|gen[ -]?ai|agentic ai|llms?|nlp|deep learning|computer vision|ai lead)\b/i.test(title)))return true;
+  if(!/\b(?:engineers?|engineering|developers?|programmer|architect|scientist|researcher|machine intelligence|applied science|technical lead|backend|technical consultant|member of technical staff)\b/i.test(title))return false;
+  const evidence=j.requirements||j.summary||'';
+  if(j.origin==='Accenture India'&&focusTerms.test(evidence))return true;
+  return /\b(?:fastapi|django|langchain|langgraph|pytorch|tensorflow|hugging face|retrieval[ -]augmented generation|fine[- ]tun(?:e|ing) (?:llms?|large language models?))\b/i.test(evidence)||
+    /\b(?:proficien(?:t|cy) in|expertise in|written in|building with|develop(?:ing)? in|developing|using|strong|requires?|must have|mandatory skills?|experience (?:in|with)|stack)\s*[:–-]?\s*(?:advanced |strong |hands-on |production )?(?:python|generative ai|genai|ml models?|machine learning|llms?)\b/i.test(evidence)||
+    /\bpython (?:development|backend|programming|services?|developer|frameworks?|microservices|apis?)\b/i.test(evidence);
 }
+function scoutLocation(j){
+  const loc=(j.location||'').replace(/_/g,' ');
+  if(/\b(?:bangalore|bengaluru|hyderabad|chennai|coimbatore)\b/i.test(loc))return !/\bpakistan\b/i.test(loc);
+  return /\bindia\b/i.test(loc)&&/\b(remote|work from home|wfh)\b/i.test(loc)&&!/\b(hybrid|non[- ]remote|not remote|no remote|on[- ]?site)\b/i.test(loc);
+}
+function preferred(j){
+  return scoutDomain(j)&&scoutLocation(j)?3:0;
+}
+function scoutMatches(rows){
+  const unique=new Map();
+  for(const j of rows){
+    const url=safeLink(j.apply_url);
+    if(!url||!scoutLocation(j)||!scoutDomain(j))continue;
+    if(!unique.has(url))unique.set(url,j);
+  }
+  return [...unique.values()].sort((a,b)=>Number(focusTerms.test(b.title))-Number(focusTerms.test(a.title))||
+    (b.posted||'').localeCompare(a.posted||'')||a.title.localeCompare(b.title));
+}
+
 async function readBoard(url,signal){
   const res=await fetch(url,{signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
   if(!res.ok)throw Error('Unavailable');
@@ -141,7 +178,7 @@ function officialRow(x,provider){
   const description=plainText([x.descriptionPlain||x.content||x.description,...(x.lists||[]).map(l=>l.content)].join(' '));
   return {title:x.title||x.text,location:[...new Set([x.location?.name||x.location||x.categories?.location,
     ...(x.secondaryLocations||[]).map(l=>l.location),...(x.categories?.allLocations||[]),x.isRemote?'Remote':''].filter(Boolean))].join(' · '),
-    summary:description.slice(0,420),experience:expText(description),job_id:x.requisition_id||x.id,
+    requirements:description.slice(0,16000),summary:description.slice(0,420),experience:expText(description),job_id:x.requisition_id||x.id,
     apply_url:safeLink(x.absolute_url||x.jobUrl||x.hostedUrl),origin:provider,
     department:x.department||x.departments?.[0]?.name||x.categories?.team,type:x.employmentType||x.categories?.commitment};
 }
@@ -180,7 +217,7 @@ async function smartBoard(name,signal){
 }
 
 
-const officialCareers={
+const officialCareers={ey:'https://careers.ey.com/',
   infosys:'https://www.infosys.com/careers/',tcs:'https://www.tcs.com/careers',
   'tata consultancy services':'https://www.tcs.com/careers',wipro:'https://careers.wipro.com/',
   accenture:'https://www.accenture.com/in-en/careers/jobsearch',capgemini:'https://careers.capgemini.com/',
@@ -195,37 +232,27 @@ function accentureBoard(data){
     ...j,origin:'Accenture India',last_seen:j.checked,job_id:id,apply_url:accentureLink(id)
   }));
   if(!indexed.size&&!rows.length)throw Error('No snapshot');
-  const source=indexed.size?'Official India index · '+data.asof+' IST · '+indexed.size.toLocaleString('en-IN')+' job links. Details are indexed in batches. Check availability on the original posting.':
+  const source=indexed.size?'Official India index · '+data.asof+' IST · Showing matches from processed details. Indexing continues every two hours.':
     'India index unavailable. Showing earlier employer records only.';
   return {rows,indexed,source,partial:true};
 }
 function accentureLink(id){
   return 'https://www.accenture.com/in-en/careers/jobdetails?id='+encodeURIComponent(id)+'_en';
 }
-function indexBrowser(out,ids){
-  const panel=document.createElement('details');
-  panel.innerHTML='<summary>Browse all official job IDs</summary><p>Search all links by job ID, including roles still awaiting details.</p><input type="search" id="indexFilter" aria-label="Search official job IDs" placeholder="Enter a job ID"><div id="indexCount" role="status"></div><div id="indexLinks"></div><button class="button secondary" id="indexMore">Show more job IDs</button>';
-  out.append(panel);
-  let all=[...ids],items=all,n=0;
-  function more(){
-    const page=items.slice(n,n+30);
-    $('indexLinks').insertAdjacentHTML('beforeend',page.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(accentureLink(k))+'">'+escapeHTML(k)+' ↗</a>').join(''));
-    n+=page.length;
-    $('indexCount').textContent='Showing '+n+' of '+items.length+' job links';
-    $('indexMore').hidden=n>=items.length;
-  }
-  $('indexFilter').oninput=e=>{
-    const q=e.target.value.trim().toUpperCase().replace(/_EN$/,'');
-    items=all.filter(k=>k.toUpperCase().includes(q));n=0;$('indexLinks').replaceChildren();more();
-  };
-  $('indexMore').onclick=more;more();
-}
 async function scoutLookup(name){
   const id=employerId(name), signal=AbortSignal.timeout(15000);
   try{
+    if(Object.hasOwn(siteIndexes,id)){
+      const data=await readBoard('./data/boards/'+id+'.json',signal);
+      if(employerId(data.company)!==id||!Array.isArray(data.rows))throw Error('Unverified index');
+      return {rows:data.rows,source:'Official careers index · '+data.asof+' IST · Selected cities. Some requirements are available only on the job page.'};
+    }
     if(id==="accenture")return accentureBoard(await readBoard("./data/boards/accenture.json",signal));
     if(boards[id])return await publicBoard(name,signal);
-    return await Promise.any([publicBoard(name,signal),smartBoard(name,signal)]);
+    const results=await Promise.allSettled([publicBoard(name,signal),smartBoard(name,signal)]);
+    const found=results.filter(x=>x.status==='fulfilled').map(x=>x.value);
+    if(!found.length)throw Error('No supported employer board');
+    return {rows:found.flatMap(x=>x.rows),source:found.map(x=>x.source).join(' · ')};
   }catch{
     if(boards[id]){
       try{
@@ -250,16 +277,21 @@ function scoutCard(j,name){
 }
 function showCompany(name,data){
   const out=$('scoutResults'),id=employerId(name);
-  const rows=[...new Map(data.rows.filter(j=>safeLink(j.apply_url)).map(j=>[j.apply_url,j])).values()]
-    .sort((a,b)=>preferred(b)-preferred(a)||a.title.localeCompare(b.title));
+  const rows=scoutMatches(data.rows);
   $('scoutStatus').textContent=name+' · '+data.source;
   const careers=Object.hasOwn(officialCareers,id)?officialCareers[id]:'';
-  const heading=data.indexed?rows.length+' listings with details':data.partial&&!rows.length?'Coverage unavailable':rows.length+(data.partial?' previous employer listings':' openings');
+  const heading=rows.length?rows.length+' AI and Python '+(rows.length===1?'match':'matches'):
+    data.partial&&!data.indexed?.size?'Coverage unavailable':'No domain matches found';
   out.innerHTML='<div class="scoutHead"><strong>'+heading+'</strong>'+
     (careers?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(careers)+'">Open official careers site ↗</a>':'')+'</div>';
-  if(data.indexed?.size)indexBrowser(out,data.indexed);
+
   if(!rows.length){
-    if(data.partial&&!data.indexed?.size)out.insertAdjacentHTML('beforeend','<p>No listings available here. The employer may still be hiring.</p>');
+    const msg=data.partial&&!data.indexed?.size?'Scout could not verify a matching listing from this employer.':'No AI or Python openings matched your cities or remote India in the available records.';
+    out.insertAdjacentHTML('beforeend','<p>'+msg+' Other vacancies may exist.</p>');
+    if(!careers){
+      const query='"'+name+'" official careers ("Python" OR "AI Engineer" OR "machine learning") (Bengaluru OR Chennai OR Coimbatore OR Hyderabad OR "remote India")';
+      out.insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(query)+'">Search the web for matching openings ↗</a>');
+    }
     return;
   }
   out.insertAdjacentHTML('beforeend','<input type="search" id="within" aria-label="Filter company openings" placeholder="Filter by title, location, skill or job ID"><div id="range" role="status"></div><div class="cards" id="employerCards"></div><button id="nextRoles" class="button secondary">Show more openings</button>');
@@ -269,16 +301,13 @@ function showCompany(name,data){
     $('employerCards').insertAdjacentHTML('beforeend',page.map(j=>scoutCard(j,name)).join(''));
     shown+=page.length;
     $('range').textContent='Showing '+shown+' of '+list.length;
-    if(!list.length&&data.indexed)$('range').textContent='No matching details yet. Search the full index by ID or open Accenture careers.';
+    if(!list.length)$('range').textContent='No matches for this filter. Clear it to see the matching company roles.';
     $('nextRoles').hidden=shown>=list.length;
   }
   $('within').oninput=e=>{
     const query=e.target.value.toLowerCase().trim();
     const norm=s=>s.toLowerCase().replaceAll('bangalore','bengaluru');
     list=rows.filter(j=>norm([j.title,j.location,j.department,j.job_id,j.summary].join(' ')).includes(norm(query)));
-    if(!list.length&&data.indexed?.has(query.toUpperCase())){
-      list=[{title:'Accenture · '+query.toUpperCase(),location:'India',origin:'Official index',apply_url:accentureLink(query.toUpperCase())}];
-    }
     shown=0;$('employerCards').replaceChildren();more();
   };
   $('nextRoles').onclick=more;more();
