@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16T10:28:49+00:00",
+  "updated_at": "2026-12-16T11:41:26+00:00",
   "sources_ok": 13,
   "sources_total": 13,
   "sources_failed": [],
-  "scanned_posts": 2874,
-  "new_jobs": 78,
+  "scanned_posts": 2875,
+  "new_jobs": 1,
   "jobs": [
     {
       "key": "ats:ashby:sarvam:fcb15601-6440-41f7-aa79-b9992057a4b2",
@@ -367,7 +367,7 @@
       "apply_url": "https://jobicy.com/jobs/153014-binance-accelerator-program-applied-ai-application-engineer",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-16",
-      "origin": "Official ATS feed",
+      "origin": "Jobicy feed",
       "source_url": "https://jobicy.com"
     },
     {
@@ -381,7 +381,7 @@
       "apply_url": "https://jobicy.com/jobs/168891-software-engineer-ai-tooling-infrastructure",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-16",
-      "origin": "Official ATS feed",
+      "origin": "Jobicy feed",
       "source_url": "https://jobicy.com"
     },
     {
@@ -1517,6 +1517,20 @@
       "last_seen": "2026-12-16",
       "origin": "Jobicy feed",
       "source_url": "https://jobicy.com"
+    },
+    {
+      "key": "ats:ashby:bolna:9bb3cd78-9f8d-4fd9-bd83-22bbcf9c3ba6",
+      "title": "AI Deployment Strategist",
+      "company": "Bolna AI",
+      "job_id": "Not published",
+      "location": "Bengaluru",
+      "experience": "Not confirmed — read role",
+      "summary": "Team: Business\nLocation: Bengaluru, in office\nExperience: 3–6 years\nType: Full-time\n\n\nABOUT BOLNA\n\nBolna is Voice AI infrastructure built for India. We help businesses deploy intelligent voice agents that can call, converse and convert in any language, at scale. From collections to customer support to sales, our agents handle millions of conversations so humans don't have to.\n\nWe're a YC F25 company backed by General Catalyst, with 1,000+ paying customers and growing fast. Our team is based in Bengaluru, with offices in Delhi, Bombay & Chennai.\n\n\nTHE ROLE\n\nThis role sits alongside our Forward Deployed Engineers a",
+      "apply_url": "https://jobs.ashbyhq.com/bolna/9bb3cd78-9f8d-4fd9-bd83-22bbcf9c3ba6",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "origin": "Official ATS feed",
+      "source_url": ""
     }
   ]
 }
