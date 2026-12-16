@@ -1,0 +1,21 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const src=fs.readFileSync(__dirname+'/../app.js','utf8');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+assert(!html.includes('id="years"'));
+const code = src.slice(src.indexOf('function escapeHTML'),src.indexOf('function key('))+
+  src.slice(src.indexOf('const boards ='),src.indexOf('let scoutRun'));
+const {expText,officialRow,scoutCard,preferred,employerId}=Function(code+';return {expText,officialRow,scoutCard,preferred,employerId}')();
+assert.equal(employerId('Sarvam'), 'sarvam ai');
+assert.equal(expText('10 years ago we started. 3–5 years of Python experience.'),'3–5 years');
+assert.equal(expText('No prior experience required'),'No experience required');
+assert.equal(expText('Must be 18 years of age.'),'Not specified in available text');
+assert.equal(expText('Minimum 5+ years of professional software engineering experience'),'Minimum 5+ years');
+const row=officialRow({title:'Senior Developer <img>',location:{name:'Pune'},content:'&lt;li&gt;7 years of experience&lt;/li&gt;',absolute_url:'https://example.com/id',id:12},'greenhouse');
+assert.equal(row.experience,'7 years');
+assert(!scoutCard(row,'Acme').includes('<img>'));
+assert(scoutCard(row,'Acme').includes('Senior Developer'));
+assert.equal(preferred({title:'Python developer',location:'Hyderabad'}),3);
+assert.equal(preferred(row),0);
+assert(!scoutCard({...row,apply_url:'javascript:bad()'},'Acme').includes('javascript:'));
+console.log('Company Scout tests passed');

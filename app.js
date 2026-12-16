@@ -86,105 +86,172 @@ async function init() {
 init().catch(e=>{$('notice').textContent='Unable to load job data: '+e.message;});
 
 // Company Scout uses public postings only. Profile inputs stay in the browser.
-const boards = {
+const boards = Object.assign(Object.create(null),{
   'sarvam ai':['ashby','sarvam'], 'bolna ai':['ashby','bolna'], sycamore:['ashby','sycamore'],
   trail:['ashby','trailhq'], handshake:['ashby','handshake'], openai:['ashby','openai'],
   brillio:['lever','brillio-2'], rubrik:['greenhouse','rubrik'], okta:['greenhouse','okta'],
   databricks:['greenhouse','databricks']
-};
+});
 function companyKey(name){
   return String(name||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim()
     .replace(/(?: (?:private|pvt|ltd|limited|inc|llc|corp|corporation|india))+$/,'');
 }
-function screening(j,years){
-  const title=j.title||'', desc=j.summary||'', loc=j.location||'';
-  if(!j.in_scope && !j.live)return null;
-  if(j.live){
-    const city=/\b(bengaluru|bangalore|chennai|hyderabad|coimbatore)\b/i.test(loc);
-    const remote=/\bindia\b/i.test(loc)&&/\b(remote|work from home)\b/i.test(loc)&&!/\b(hybrid|non.remote|not remote|on.site)\b/i.test(loc);
-    if(!city&&!remote)return null;
-    if(!/\b(ai|gen[ -]?ai|artificial intelligence|machine learning|ml|agentic|llms?|python|rag|fastapi|django|nlp)\b/i.test(title)
-      && !(/\b(engineer|developer|scientist)\b/i.test(title)&&/\b(python|fastapi|llms?|langchain|pytorch)\b/i.test(desc.slice(0,1400))))return null;
-  }
-  if(/\b(senior|sr|staff|principal|lead|manager|director|head|architect|intern|internship|sales|recruiter)\b/i.test(title))return null;
-  const exp=[j.experience,title,desc].join(' ');
-  const limits=[...exp.matchAll(/\b(\d{1,2})(?:\s*(?:-|–|—|to)\s*(\d{1,2}))?\s*\+?\s*(?:years?|yrs?)\b/gi)]
-    .filter(m=>m.index<(j.experience||'').length+title.length+2 || /experience|minimum|at least|working|building|developing|programming/i.test(exp.slice(Math.max(0,m.index-35),m.index+65)));
-  if(limits.some(m=>Number(m[1])>years || (m[2]&&Number(m[2])<years)))return null;
-  if(/\b(?:ph\.?d|master'?s)\s+(?:degree\s+)?(?:is )?(?:required|mandatory)|\bimmediate joiners? only\b/i.test(exp))return null;
-  const skills=[...new Set((title+' '+desc).match(/\b(?:Python|FastAPI|GenAI|AI|OpenAI|LangChain|RAG|SQL|MCP|Azure|AWS|LLMs?|machine learning|agentic)\b/gi)?.map(s=>s.toUpperCase())||[])].slice(0,5);
-  const known=limits.length>0||/\b(freshers?|no experience required)\b/i.test(exp);
-  const uncertain=/\b(?:notice period|mandatory|only candidates|must have|master'?s|ph\.?d|computer science degree)\b/i.test(exp);
-  const likely=known&&skills.length&&!uncertain&&j.origin!=='CSV baseline';
-  return {j,likely,reason:[skills.join(' · ')||'Check required skills',limits[0]?.[0]||(known?'Entry level':'Experience unspecified'),uncertain?'Review additional requirements':''].filter(Boolean).join(' · ')};
+
+const aliases={sarvam:'sarvam ai',bolna:'bolna ai','open ai':'openai'};
+function employerId(name){
+  const id=companyKey(name);
+  return Object.hasOwn(aliases,id)?aliases[id]:id;
 }
-async function boardJobs(name){
-  const id=companyKey(name), [provider,slug]=boards[id]||['greenhouse',id.replaceAll(' ','')];
-  if(!slug)throw Error('Missing name');
-  const signal=AbortSignal.timeout(9500);
-  async function read(url){
-    const res=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
-    if(!res.ok)throw Error('Board unavailable');
-    return res.json();
+function scoutSuggestions(){
+  const employers=jobs.filter(j=>['Official ATS feed','Verified employer listing'].includes(j.origin)).map(j=>j.company);
+  const names=[...new Set([...employers,...Object.keys(boards)])].filter(Boolean).sort();
+  $('employers').replaceChildren(...names.map(n=>new Option(n,n)));
+}
+function plainText(s){
+  return String(s||'').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/<[^>]+>/g,' ')
+    .replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/g,'&').replace(/&ndash;|&#8211;/g,'–').replace(/\s+/g,' ').trim();
+}
+function expText(text){
+  const values=[];
+  for(const m of text.matchAll(/\b(?:(?:at least|minimum(?: of)?|up to|preferred)\s+)?\d{1,2}(?:\.\d)?\+?(?:\s*(?:-|–|—|to)\s*\d{1,2}\+?)?\s*(?:years?|yrs?|months?)\b/gi)){
+    const before=text.slice(Math.max(0,m.index-48),m.index);
+    const after=text.slice(m.index+m[0].length,m.index+m[0].length+78);
+    if(/^\s*(?:of age|old|ago|of (?:growth|history|service)|parental|paid leave)/i.test(after))continue;
+    if(/(?:experience|exp\.?|qualifications|requirements|minimum|must have)\W{0,12}$/i.test(before)||
+       /^(?:['’]s?)?\s*(?:of\s+)?(?:(?:\S+\s+){0,6}experience\b|working|developing|building|in\s+(?:a |an |the )?(?:similar|related|software|engineering|technical))/i.test(after)){
+      values.push(m[0]+(/preferred\s*[:：]?\s*$/i.test(before)||/^\s*(?:of )?experience (?:is )?preferred/i.test(after)?' (preferred)':''));
+    }
   }
+  return [...new Set(values)].slice(0,4).join(' · ')||(/no (?:prior )?experience (?:is )?(needed|required)/i.test(text)?'No experience required':'Not specified in available text');
+}
+function preferred(j){
+  const loc=j.location||'';
+  const near=/\b(bengaluru|bangalore|hyderabad|chennai|coimbatore)\b/i.test(loc)||
+    (/\bindia\b/i.test(loc)&&/\bremote\b/i.test(loc)&&!/\b(?:hybrid|non.remote|on.site)\b/i.test(loc));
+  const focus=/\b(ai|artificial intelligence|ml|machine learning|gen[ -]?ai|python|llms?|agentic|rag|fastapi|django|nlp)\b/i.test(j.title);
+  return near&&focus?3:near?2:focus?1:0;
+}
+async function readBoard(url,signal){
+  const res=await fetch(url,{signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Error('Unavailable');
+  return res.json();
+}
+function officialRow(x,provider){
+  const description=plainText([x.descriptionPlain||x.content||x.description,...(x.lists||[]).map(l=>l.content)].join(' '));
+  return {title:x.title||x.text,location:[...new Set([x.location?.name||x.location||x.categories?.location,
+    ...(x.secondaryLocations||[]).map(l=>l.location),...(x.categories?.allLocations||[]),x.isRemote?'Remote':''].filter(Boolean))].join(' · '),
+    summary:description.slice(0,420),experience:expText(description),job_id:x.requisition_id||x.id,
+    apply_url:safeLink(x.absolute_url||x.jobUrl||x.hostedUrl),origin:provider,
+    department:x.department||x.departments?.[0]?.name||x.categories?.team,type:x.employmentType||x.categories?.commitment};
+}
+async function publicBoard(name,signal){
+  const id=employerId(name), [provider,slug]=boards[id]||['greenhouse',id.replaceAll(' ','')];
   const gh='https://boards-api.greenhouse.io/v1/boards/'+slug;
   if(!boards[id]){
-    const meta=await read(gh);
-    if(!meta.name||companyKey(meta.name)!==id)throw Error('Unverified board');
+    const meta=await readBoard(gh,signal);
+    if(!meta.name||employerId(meta.name)!==id)throw Error('Unverified employer');
   }
-  const data=await read(provider==='greenhouse'?gh+'/jobs?content=true':provider==='ashby'?
-    'https://api.ashbyhq.com/posting-api/job-board/'+slug:'https://api.lever.co/v0/postings/'+slug+'?mode=json');
-  return (data.jobs||data).filter(x=>x.isListed!==false).map(x=>({
-    live:true,company:name,title:x.title||x.text,
-    location:[x.location?.name||x.location||x.categories?.location,...(x.secondaryLocations||[]).map(l=>l.location)].filter(Boolean).join(', '),
-    summary:String(x.descriptionPlain||x.content||'').replace(/&lt;.*?&gt;|<[^>]+>|&nbsp;/gi,' '),
-    apply_url:x.absolute_url||x.jobUrl||x.hostedUrl,origin:provider
-  })).filter(j=>j.title&&safeLink(j.apply_url));
+  const url=provider==='greenhouse'?gh+'/jobs?content=true':provider==='ashby'?
+    'https://api.ashbyhq.com/posting-api/job-board/'+slug:'https://api.lever.co/v0/postings/'+slug+'?mode=json';
+  const data=await readBoard(url,signal);
+  const rows=(data.jobs||data).filter(x=>x.isListed!==false).map(x=>officialRow(x,provider)).filter(j=>j.title&&j.apply_url);
+  return {rows,source:'Live employer board · '+provider};
+}
+async function smartBoard(name,signal){
+  const id=employerId(name),slug=id.replaceAll(' ','');
+  const base='https://api.smartrecruiters.com/v1/companies/'+slug+'/postings';
+  const rows=[];
+  let total=0;
+  do{
+    const data=await readBoard(base+'?limit=100&offset='+rows.length,signal);
+    total=data.totalFound;
+    if(!data.content?.length||data.offset!==undefined&&Number(data.offset)!==rows.length)throw Error('Incomplete');
+    for(const x of data.content){
+      if(employerId(x.company?.name)!==id||!x.id||!x.name)throw Error('Unverified employer');
+      const place=x.location||{};
+      rows.push({title:x.name,location:[place.city,place.region,place.country==='in'?'India':place.country,place.remote?'Remote':''].filter(Boolean).join(' · '),
+        job_id:x.refNumber||x.id,department:x.department?.label,type:x.typeOfEmployment?.label,
+        experience:x.experienceLevel?.label||'Not specified in feed',origin:'SmartRecruiters',
+        apply_url:'https://jobs.smartrecruiters.com/'+encodeURIComponent(x.company.identifier||slug)+'/'+encodeURIComponent(x.id)});
+    }
+  }while(rows.length<total);
+  return {rows,source:'Live employer board · SmartRecruiters'};
 }
 
-function scoutSuggestions(){
-  const names=[...new Set([...jobs.filter(j=>j.in_scope).map(j=>j.company),...Object.keys(boards)])].filter(Boolean).sort();
-  $('employers').replaceChildren(...names.map(name=>new Option(name,name)));
-}
-function scoutCard({j,reason}){
-  const link=safeLink(j.apply_url);
-  const origin=j.live?'Live board · '+j.origin:j.origin+' · '+(j.last_seen||'date unknown');
-  return '<article><b>'+escapeHTML(j.title)+'</b><small>'+escapeHTML(j.company+' · '+j.location)+'</small><small>'+escapeHTML(reason)+'</small><small>'+escapeHTML(origin)+'</small>'+
-    (link?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(link)+'">Review opening ↗</a>':'')+'</article>';
-}
-function findMatches(name,years,feed,live){
-  const company=companyKey(name);
-  const entries=feed.filter(j=>companyKey(j.company)===company);
-  const skip=new Set(entries.filter(j=>!['Not started','',undefined,null].includes(state(j,'progress'))).map(j=>j.apply_url));
-  const seen=new Set(), result=[];
-  for(const j of [...(live||[]),...entries]){
-    if(skip.has(j.apply_url)||seen.has(key(j))||seen.has(j.apply_url))continue;
-    if(live&&j.origin==='Official ATS feed')continue;
-    seen.add(key(j));if(j.apply_url)seen.add(j.apply_url);
-    const match=screening(j,years);
-    if(match)result.push(match);
+
+const officialCareers={
+  infosys:'https://www.infosys.com/careers/',tcs:'https://www.tcs.com/careers',
+  'tata consultancy services':'https://www.tcs.com/careers',wipro:'https://careers.wipro.com/',
+  accenture:'https://www.accenture.com/in-en/careers/jobsearch',capgemini:'https://careers.capgemini.com/',
+  cognizant:'https://careers.cognizant.com/',qualcomm:'https://careers.qualcomm.com/',
+  amazon:'https://www.amazon.jobs/',microsoft:'https://careers.microsoft.com/',google:'https://www.google.com/about/careers/applications/jobs/results/',
+  ibm:'https://www.ibm.com/careers/search',deloitte:'https://southasiacareers.deloitte.com/'
+};
+async function scoutLookup(name){
+  const id=employerId(name), signal=AbortSignal.timeout(15000);
+  try{
+    if(boards[id])return await publicBoard(name,signal);
+    return await Promise.any([publicBoard(name,signal),smartBoard(name,signal)]);
+  }catch{
+    if(boards[id]){
+      try{
+        const data=await readBoard('./data/boards/'+boards[id][1]+'.json',AbortSignal.timeout(4500));
+        if(employerId(data.company)===id)return {rows:data.rows,source:'Official board snapshot · '+data.asof+' IST · Live lookup unavailable'};
+      }catch{}
+    }
+    const rows=jobs.filter(j=>['Verified employer listing','Official ATS feed'].includes(j.origin)&&employerId(j.company)===id&&safeLink(j.apply_url));
+    return {rows,source:'Live board unavailable or unsupported. Showing previously checked employer links only. These may have expired.',partial:true};
   }
-  return result;
+}
+function scoutCard(j,name){
+  const h=escapeHTML, link=safeLink(j.apply_url);
+  const meta=[j.department,j.type,j.job_id&&j.job_id!=='Not published'?'ID '+j.job_id:'',j.last_seen?'Last seen '+j.last_seen:''].filter(Boolean);
+  const text=j.experience&&!/^Not confirmed/i.test(j.experience)?j.experience:expText(j.summary||'');
+  return '<article class="card"><div class="cardtop"><div class="company">'+h(name)+'</div>'+
+    (preferred(j)===3?'<span class="badge good">Preferred role & location</span>':'')+'</div><h3>'+h(j.title)+'</h3>'+
+    '<div class="meta">'+h(j.location||'Location not listed')+'</div><b>Experience · '+h(text)+'</b>'+
+    (meta.length?'<small>'+h(meta.join(' · '))+'</small>':'')+
+    (j.summary?'<details><summary>Role overview</summary><p>'+h(j.summary)+'</p></details>':'')+
+    '<div class="cardfoot"><small>'+h(j.origin)+'</small>'+(link?'<a class="apply" href="'+h(link)+'" target="_blank" rel="noopener noreferrer">View opening ↗</a>':'')+'</div></article>';
+}
+function showCompany(name,data){
+  const out=$('scoutResults'),id=employerId(name);
+  const rows=[...new Map(data.rows.filter(j=>safeLink(j.apply_url)).map(j=>[j.apply_url,j])).values()]
+    .sort((a,b)=>preferred(b)-preferred(a)||a.title.localeCompare(b.title));
+  $('scoutStatus').textContent=name+' · '+data.source;
+  const careers=Object.hasOwn(officialCareers,id)?officialCareers[id]:'';
+  out.innerHTML='<div class="scoutHead"><strong>'+rows.length+(data.partial?' previous employer listings':' openings')+'</strong>'+
+    (careers?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(careers)+'">Open official careers site ↗</a>':'')+'</div>';
+  if(!rows.length){
+    if(data.partial)out.insertAdjacentHTML('beforeend','<p>No listings available here. The employer may still be hiring.</p>');
+    return;
+  }
+  out.insertAdjacentHTML('beforeend','<input type="search" id="within" aria-label="Filter company openings" placeholder="Filter by title, location, skill or job ID"><div id="range" role="status"></div><div class="cards" id="employerCards"></div><button id="nextRoles" class="button secondary">Show more openings</button>');
+  let list=rows,shown=0;
+  function more(){
+    const page=list.slice(shown,shown+24);
+    $('employerCards').insertAdjacentHTML('beforeend',page.map(j=>scoutCard(j,name)).join(''));
+    shown+=page.length;
+    $('range').textContent='Showing '+shown+' of '+list.length;
+    $('nextRoles').hidden=shown>=list.length;
+  }
+  $('within').oninput=e=>{
+    const query=e.target.value.toLowerCase().trim();
+    list=rows.filter(j=>[j.title,j.location,j.department,j.job_id,j.summary].join(' ').toLowerCase().includes(query));
+    shown=0;$('employerCards').replaceChildren();more();
+  };
+  $('nextRoles').onclick=more;more();
 }
 let scoutRun=0;
 $('scout').oninput=()=>{scoutRun++;$('scoutResults').replaceChildren();$('scoutStatus').textContent=''};
 $('scout').onsubmit=async event=>{
   event.preventDefault();
-  const name=$('employerName').value.trim(), years=Number($('years').value),run=++scoutRun;
-  const status=$('scoutStatus'),out=$('scoutResults');
-  out.replaceChildren();
-  if(!companyKey(name)){status.textContent='Enter a company name.';return}
-  status.textContent='Checking '+name+' …';
-  let live=null;
-  try{live=await boardJobs(name)}catch{ /* Keep the local results available. */ }
-  if(run!==scoutRun)return;
-  const results=findMatches(name,years,jobs,live);
-  const likely=results.filter(r=>r.likely),review=results.filter(r=>!r.likely);
-  status.textContent=name+' · '+(live?'Checked '+live.length+' live postings and Career Radar.':'Live board unavailable or unsupported. Searched Career Radar only.')+
-    ' '+(results.length?'Check the original listing for availability, degree, notice period and pay.':'No matching roles found in these sources. Other openings may exist.');
-  const query='"'+name+'" careers ("Python" OR "AI engineer") (Bengaluru OR Chennai OR Hyderabad OR Coimbatore OR "remote India")';
-  out.innerHTML='<h3>Likely matches · '+likely.length+'</h3>'+likely.map(scoutCard).join('')+
-    (review.length?'<details '+(likely.length?'':'open')+'><summary>Check eligibility · '+review.length+'</summary>'+review.map(scoutCard).join('')+'</details>':'')+
-    '<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(query)+'">Search the web for more openings ↗</a>';
+  const name=$('employerName').value.trim(),run=++scoutRun;
+  const status=$('scoutStatus');$('scoutResults').replaceChildren();
+  if(!employerId(name)){status.textContent='Enter a company name.';return}
+  status.textContent='Checking official openings at '+name+' …';
+  const data=await scoutLookup(name);
+  if(run===scoutRun)showCompany(name,data);
 };
 scoutSuggestions();
+

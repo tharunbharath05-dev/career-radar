@@ -20,9 +20,17 @@
 #scoutStatus:empty{display:none}
 #company a,#company summary{color:#a5d8ff;cursor:pointer}
 #company summary,#company h3{margin:18px 0 10px;font-weight:650;font-size:16px}
-#scoutResults article{display:grid;gap:6px;border-top:1px solid #345473;padding:15px 0;overflow-wrap:anywhere}
 #scoutResults article small{margin:0}
-#scoutResults article a{font-weight:650}
-#scoutResults h3{color:#8de4c1}
 #scoutResults details{margin-bottom:16px}
+
+
+.scoutHead{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:20px 0 12px}
+#within{width:100%;background:#0b1729;border:1px solid #436184;border-radius:8px;color:white;font-size:16px;padding:12px}
+#range{margin:14px 0;font-size:13px;color:#b5c8e1}
+#company .card{min-width:0;overflow-wrap:anywhere;gap:12px}
+#company .card h3{font-size:19px;margin:0}
+#company .card summary{font-size:14px;margin:0}
+#company .card .apply{color:#07172c}
+#nextRoles{margin:18px auto 0}
+#nextRoles[hidden]{display:none}
 

@@ -173,6 +173,39 @@ def merge_jobs(legacy, collector, verified):
     return list(by_key.values())
 
 
+def package_boards(output):
+    """Export only job facts. A board outage must not block the dashboard."""
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import datetime, timezone, timedelta
+    from update_jobs import collect, experience_text
+
+    dest = output / "data/boards"
+    dest.mkdir(exist_ok=True)
+    boards = [b for b in read_feed(ROOT / "data/boards.json")
+              if b["ats"] in ("ashby", "greenhouse", "lever") and re.fullmatch(r"[a-zA-Z0-9_-]+", b["slug"])]
+
+    def snapshot(board):
+        path = dest / (board["slug"] + ".json")
+        try:
+            rows = []
+            for job in collect(board):
+                link = public_url(job["url"])
+                if not link or not job["title"]:
+                    continue
+                rows.append(dict(title=job["title"], location=job["location"],
+                                 job_id=job["platform_id"], apply_url=link, origin=board["ats"],
+                                 experience=experience_text(job["description"])))
+            stamp = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d %H:%M")
+            path.write_text(json.dumps(dict(company=board["company"], asof=stamp, rows=rows),
+                                       ensure_ascii=False), encoding="utf-8")
+            print("Scout", board["company"], len(rows))
+        except Exception as exc:
+            print("Board unavailable", board["company"], type(exc).__name__)
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(snapshot, boards))
+
+
 def main():
     legacy = read_feed(ROOT / "data/jobs.json")
     collector = read_feed(ROOT / "data/collector-jobs.json")
@@ -192,6 +225,7 @@ def main():
     for asset in ("index.html", "app.js", "style.css"):
         shutil.copyfile(ROOT / asset, output / asset)
     (output / "data/jobs.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    package_boards(output)
     print(f"Packaged {len(metadata['jobs'])} public job listings")
 
 

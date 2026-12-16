@@ -83,7 +83,7 @@ def collect(board):
         items=get_json("https://api.lever.co/v0/postings/"+slug+"?mode=json")
         for j in items:
             cat=j.get("categories") or {}
-            yield dict(title=j.get("text",""),location=", ".join(cat.get("allLocations") or [cat.get("location","")]),description=clean(j.get("descriptionPlain") or j.get("description")),url=j.get("hostedUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company)
+            yield dict(title=j.get("text",""),location=", ".join(cat.get("allLocations") or [cat.get("location","")]),description=clean(j.get("descriptionPlain") or j.get("description"))+" "+" ".join(clean(item.get("content")) for item in j.get("lists") or []),url=j.get("hostedUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company)
     elif ats=="greenhouse":
         data=get_json("https://boards-api.greenhouse.io/v1/boards/"+slug+"/jobs?content=true")
         for j in data.get("jobs",[]):
@@ -149,6 +149,21 @@ def link_key(url):
     return (parts.hostname, parts.path.rstrip("/"), tuple(ids))
 
 
+def experience_text(text):
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]*>", " ", html.unescape(text or "")))
+    values = []
+    for m in re.finditer(r"\b(?:(?:at least|minimum(?: of)?|up to)\s+)?\d{1,2}(?:\.\d)?\+?(?:\s*(?:-|–|—|to)\s*\d{1,2}\+?)?\s*(?:years?|yrs?|months?)\b", text, re.I):
+        before, after = text[max(0, m.start()-45):m.start()], text[m.end():m.end()+90]
+        if re.match(r"\s*(?:of age|old|ago|of (?:growth|history|service)|parental|paid leave)", after, re.I):
+            continue
+        if (re.search(r"(experience|exp|qualifications|requirements|minimum|must have)\W{0,12}$", before, re.I)
+                or re.match(r"(?:['’]s?)?\s*(?:of\s+)?(?:(?:\S+\s+){0,6}experience\b|working|developing|building|in\s+(?:a |an |the )?(?:similar|related|software|engineering|technical))", after, re.I)):
+            values.append(m.group() + (" (preferred)" if re.search(r"preferred\s*:?\s*$", before, re.I) or re.match(r"\s*(?:of )?experience (?:is )?preferred",after,re.I) else ""))
+    if values:
+        return " · ".join(list(dict.fromkeys(values))[:4])
+    return "No experience required" if re.search(r"no (prior )?experience (is )?(needed|required)", text,re.I) else "Not specified in available text"
+
+
 def main():
     boards=json.loads((ROOT/"data/boards.json").read_text(encoding="utf-8"))
     legacy = ROOT / "data/jobs.json"
@@ -174,6 +189,8 @@ def main():
                 if normalized in urls:
                     existing_job=saved[urls[normalized]]
                     existing_job["last_seen"]=TODAY
+                    if existing_job.get("origin") != "CSV baseline" and description:
+                        existing_job["experience"] = experience_text(description)
                     if existing_job.get("origin")!="CSV baseline":existing_job["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas","jobicy") else "Listed on official ATS at last sync")
                     continue
                 key="ats:"+board["ats"]+":"+board["slug"]+":"+str(raw["platform_id"] or url.split("?")[0])
@@ -183,7 +200,7 @@ def main():
                     continue
                 score=fit_score(title,description)
                 cat="Apply First" if score>=85 else "Good Match" if score>=70 else "Stretch"
-                saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience="Not confirmed — read role",summary=description[:620],apply_url=url,fit=score,category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,origin=(board["company"]+" feed" if board["ats"] in ("remotive","himalayas","jobicy") else "Official ATS feed"),source_url=raw.get("source_url",""))
+                saved[key]=dict(key=key,title=title,company=raw["company"],job_id=raw["job_id"],platform_id=str(raw["platform_id"]),location=location,experience=experience_text(description),summary=description[:620],apply_url=url,fit=score,category=cat,role_focus="AI / Python Engineering",first_seen=TODAY,last_seen=TODAY,origin=(board["company"]+" feed" if board["ats"] in ("remotive","himalayas","jobicy") else "Official ATS feed"),source_url=raw.get("source_url",""))
                 urls[normalized]=key;added+=1
             print(f"{board['company']}: {len(found)} total board listings")
         except Exception as exc:
