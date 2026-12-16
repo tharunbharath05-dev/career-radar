@@ -97,14 +97,14 @@ function companyKey(name){
     .replace(/(?: (?:private|pvt|ltd|limited|inc|llc|corp|corporation|india))+$/,'');
 }
 
-const aliases={sarvam:'sarvam ai',bolna:'bolna ai','open ai':'openai'};
+const aliases={'accenture solutions':'accenture','accenture technology':'accenture','accenture plc':'accenture',sarvam:'sarvam ai',bolna:'bolna ai','open ai':'openai'};
 function employerId(name){
   const id=companyKey(name);
   return Object.hasOwn(aliases,id)?aliases[id]:id;
 }
 function scoutSuggestions(){
   const employers=jobs.filter(j=>['Official ATS feed','Verified employer listing'].includes(j.origin)).map(j=>j.company);
-  const names=[...new Set([...employers,...Object.keys(boards)])].filter(Boolean).sort();
+  const names=[...new Set(['Accenture',...employers,...Object.keys(boards)])].filter(Boolean).sort();
   $('employers').replaceChildren(...names.map(n=>new Option(n,n)));
 }
 function plainText(s){
@@ -129,7 +129,8 @@ function preferred(j){
   const near=/\b(bengaluru|bangalore|hyderabad|chennai|coimbatore)\b/i.test(loc)||
     (/\bindia\b/i.test(loc)&&/\bremote\b/i.test(loc)&&!/\b(?:hybrid|non.remote|on.site)\b/i.test(loc));
   const focus=/\b(ai|artificial intelligence|ml|machine learning|gen[ -]?ai|python|llms?|agentic|rag|fastapi|django|nlp)\b/i.test(j.title);
-  return near&&focus?3:near?2:focus?1:0;
+  const relevant=focus||(j.origin==='Accenture India'&&/\b(python|machine learning|ai|genai|llms?)\b/i.test(j.summary||''));
+  return near&&relevant?3:near?2:relevant?1:0;
 }
 async function readBoard(url,signal){
   const res=await fetch(url,{signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
@@ -187,9 +188,42 @@ const officialCareers={
   amazon:'https://www.amazon.jobs/',microsoft:'https://careers.microsoft.com/',google:'https://www.google.com/about/careers/applications/jobs/results/',
   ibm:'https://www.ibm.com/careers/search',deloitte:'https://southasiacareers.deloitte.com/'
 };
+function accentureBoard(data){
+  const valid=k=>/^[A-Za-z0-9_-]{3,90}$/.test(k);
+  const indexed=new Set(data.ids.filter(valid));
+  const rows=Object.entries(data.details).filter(([id,j])=>valid(id)&&j.title&&(!indexed.size||indexed.has(id))).map(([id,j])=>({
+    ...j,origin:'Accenture India',last_seen:j.checked,job_id:id,apply_url:accentureLink(id)
+  }));
+  if(!indexed.size&&!rows.length)throw Error('No snapshot');
+  const source=indexed.size?'Official India index · '+data.asof+' IST · '+indexed.size.toLocaleString('en-IN')+' job links. Details are indexed in batches. Check availability on the original posting.':
+    'India index unavailable. Showing earlier employer records only.';
+  return {rows,indexed,source,partial:true};
+}
+function accentureLink(id){
+  return 'https://www.accenture.com/in-en/careers/jobdetails?id='+encodeURIComponent(id)+'_en';
+}
+function indexBrowser(out,ids){
+  const panel=document.createElement('details');
+  panel.innerHTML='<summary>Browse all official job IDs</summary><p>Search all links by job ID, including roles still awaiting details.</p><input type="search" id="indexFilter" aria-label="Search official job IDs" placeholder="Enter a job ID"><div id="indexCount" role="status"></div><div id="indexLinks"></div><button class="button secondary" id="indexMore">Show more job IDs</button>';
+  out.append(panel);
+  let all=[...ids],items=all,n=0;
+  function more(){
+    const page=items.slice(n,n+30);
+    $('indexLinks').insertAdjacentHTML('beforeend',page.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(accentureLink(k))+'">'+escapeHTML(k)+' ↗</a>').join(''));
+    n+=page.length;
+    $('indexCount').textContent='Showing '+n+' of '+items.length+' job links';
+    $('indexMore').hidden=n>=items.length;
+  }
+  $('indexFilter').oninput=e=>{
+    const q=e.target.value.trim().toUpperCase().replace(/_EN$/,'');
+    items=all.filter(k=>k.toUpperCase().includes(q));n=0;$('indexLinks').replaceChildren();more();
+  };
+  $('indexMore').onclick=more;more();
+}
 async function scoutLookup(name){
   const id=employerId(name), signal=AbortSignal.timeout(15000);
   try{
+    if(id==="accenture")return accentureBoard(await readBoard("./data/boards/accenture.json",signal));
     if(boards[id])return await publicBoard(name,signal);
     return await Promise.any([publicBoard(name,signal),smartBoard(name,signal)]);
   }catch{
@@ -220,10 +254,12 @@ function showCompany(name,data){
     .sort((a,b)=>preferred(b)-preferred(a)||a.title.localeCompare(b.title));
   $('scoutStatus').textContent=name+' · '+data.source;
   const careers=Object.hasOwn(officialCareers,id)?officialCareers[id]:'';
-  out.innerHTML='<div class="scoutHead"><strong>'+rows.length+(data.partial?' previous employer listings':' openings')+'</strong>'+
+  const heading=data.indexed?rows.length+' listings with details':data.partial&&!rows.length?'Coverage unavailable':rows.length+(data.partial?' previous employer listings':' openings');
+  out.innerHTML='<div class="scoutHead"><strong>'+heading+'</strong>'+
     (careers?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(careers)+'">Open official careers site ↗</a>':'')+'</div>';
+  if(data.indexed?.size)indexBrowser(out,data.indexed);
   if(!rows.length){
-    if(data.partial)out.insertAdjacentHTML('beforeend','<p>No listings available here. The employer may still be hiring.</p>');
+    if(data.partial&&!data.indexed?.size)out.insertAdjacentHTML('beforeend','<p>No listings available here. The employer may still be hiring.</p>');
     return;
   }
   out.insertAdjacentHTML('beforeend','<input type="search" id="within" aria-label="Filter company openings" placeholder="Filter by title, location, skill or job ID"><div id="range" role="status"></div><div class="cards" id="employerCards"></div><button id="nextRoles" class="button secondary">Show more openings</button>');
@@ -233,11 +269,16 @@ function showCompany(name,data){
     $('employerCards').insertAdjacentHTML('beforeend',page.map(j=>scoutCard(j,name)).join(''));
     shown+=page.length;
     $('range').textContent='Showing '+shown+' of '+list.length;
+    if(!list.length&&data.indexed)$('range').textContent='No matching details yet. Search the full index by ID or open Accenture careers.';
     $('nextRoles').hidden=shown>=list.length;
   }
   $('within').oninput=e=>{
     const query=e.target.value.toLowerCase().trim();
-    list=rows.filter(j=>[j.title,j.location,j.department,j.job_id,j.summary].join(' ').toLowerCase().includes(query));
+    const norm=s=>s.toLowerCase().replaceAll('bangalore','bengaluru');
+    list=rows.filter(j=>norm([j.title,j.location,j.department,j.job_id,j.summary].join(' ')).includes(norm(query)));
+    if(!list.length&&data.indexed?.has(query.toUpperCase())){
+      list=[{title:'Accenture · '+query.toUpperCase(),location:'India',origin:'Official index',apply_url:accentureLink(query.toUpperCase())}];
+    }
     shown=0;$('employerCards').replaceChildren();more();
   };
   $('nextRoles').onclick=more;more();

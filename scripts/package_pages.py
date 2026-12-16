@@ -226,6 +226,8 @@ def main():
         shutil.copyfile(ROOT / asset, output / asset)
     (output / "data/jobs.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     package_boards(output)
+    import accenture
+    accenture.package(output / "data/boards/accenture.json")
     print(f"Packaged {len(metadata['jobs'])} public job listings")
 
 

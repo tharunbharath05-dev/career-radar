@@ -1,0 +1,375 @@
+{
+ "asof": "2026-12-16 19:48",
+ "cursor": 30,
+ "details": {
+  "R00359653": {
+   "title": "S&C Global Network - AI - Hi Tech - Data Science Analyst",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Python, SQL, GenAI/LLMs, Agentic AI fundamentals, RAG and API integration",
+   "posted": "2026-12-02",
+   "checked": "2026-12-16"
+  },
+  "R00378122": {
+   "title": "AADC-Industry & Function-AI & Data-Life Sciences-Analyst",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-07",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5305806-S1943837": {
+   "title": "Custom Software Engineer",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Python (Programming Language)",
+   "posted": "2026-12-08",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5305794-S1943836": {
+   "title": "Custom Software Engineer",
+   "location": "Hyderabad",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Python (Programming Language)",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5302952-S1935466": {
+   "title": "AI / ML Engineer",
+   "location": "Indore",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Machine Learning (ML)",
+   "posted": "2026-11-19",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5302942-S1935465": {
+   "title": "AI / ML Engineer",
+   "location": "Indore",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Machine Learning (ML)",
+   "posted": "2026-12-01",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5302551-S1935974": {
+   "title": "Enterprise Platform Advisor",
+   "location": "Bengaluru",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "SAP S/4HANA Group Reporting",
+   "posted": "2026-12-07",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5302459-S1935973": {
+   "title": "Enterprise Platform Advisor",
+   "location": "Bengaluru",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "SAP CO Management Accounting",
+   "posted": "2026-12-07",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5302278-S1936589": {
+   "title": "Enterprise Platform Advisor",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "SAP FI S/4HANA Accounting",
+   "posted": "2026-12-09",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5302217-S2070186": {
+   "title": "Custom Software Engineer",
+   "location": "Pune",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "Workday Core Integrations",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5291814-S1934535": {
+   "title": "AI / ML Engineer",
+   "location": "Indore",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Machine Learning (ML)",
+   "posted": "2026-11-26",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5291812-S1934540": {
+   "title": "AI / ML Engineer",
+   "location": "Indore",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "Machine Learning (ML)",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "14021913": {
+   "title": "68590-811066_Application Support Engineer",
+   "location": "Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-13",
+   "checked": "2026-12-16"
+  },
+  "14022687": {
+   "title": "Software Development Lead",
+   "location": "Hyderabad",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "14089236": {
+   "title": "ISSRRN000393 - Application Tech Support Practitioner",
+   "location": "Gurugram",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-27",
+   "checked": "2026-12-16"
+  },
+  "14098341": {
+   "title": "RRN00086 - Application Tech Support Practitioner",
+   "location": "Bengaluru",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-02",
+   "checked": "2026-12-16"
+  },
+  "14150009": {
+   "title": "Service Delivery Senior Analyst",
+   "location": "Coimbatore, Hyderabad",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-08",
+   "checked": "2026-12-16"
+  },
+  "14191464": {
+   "title": "AGBG Full Stack Engineer Senior Analyst",
+   "location": "Bengaluru, Hyderabad, Mumbai, Pune",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-08",
+   "checked": "2026-12-16"
+  },
+  "14250609": {
+   "title": "ISSRRN000706 - Infra Tech Support Practitioner Copy 04",
+   "location": "Gurugram",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-13",
+   "checked": "2026-12-16"
+  },
+  "14267062": {
+   "title": "RRN00016352 - Infra Tech Support Practitioner",
+   "location": "Gurugram",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-10-05",
+   "checked": "2026-12-16"
+  },
+  "14273257": {
+   "title": "Solution Architect Senior Manager",
+   "location": "Bengaluru",
+   "experience": "12-14 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-09",
+   "checked": "2026-12-16"
+  },
+  "14314624": {
+   "title": "Infra Tech Support Practitioner",
+   "location": "Bengaluru",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-10-22",
+   "checked": "2026-12-16"
+  },
+  "14318734": {
+   "title": "Analyst- Program Management",
+   "location": "Hyderabad, Bengaluru, Mumbai, New Delhi",
+   "experience": "2+ years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "14361455": {
+   "title": "RRN00016063 - Application Tech Support Practitioner",
+   "location": "Jaipur",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-16",
+   "checked": "2026-12-16"
+  },
+  "14376580": {
+   "title": "Data Modernization Solution Architect Manager",
+   "location": "Noida",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "14376798": {
+   "title": "RRN00016508 - Application Tech Support Practitioner",
+   "location": "Gurugram",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-13",
+   "checked": "2026-12-16"
+  },
+  "14392381": {
+   "title": "Specialist - Alumni Relations",
+   "location": "Hyderabad, Bengaluru, Chennai, New Delhi",
+   "experience": "6+ years",
+   "type": "Full-time",
+   "summary": "Communication & Interpersonal Skills, Database Management, Alumni Relations, Problem Solving Skills",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "14418171": {
+   "title": "AGBG Mid-market Offering Lead - Customer Service & Commerce",
+   "location": "Bengaluru",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-07",
+   "checked": "2026-12-16"
+  },
+  "14850681": {
+   "title": "Oracle Transportation Management - Arkema Backfill",
+   "location": "Bengaluru",
+   "experience": "5 – 7 year",
+   "type": "Full-time",
+   "summary": "Oracle Transportation Management, Fleet Management, Logistics Network Modelling",
+   "posted": "2026-11-23",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01627238": {
+   "title": "Order to Cash Operations Analyst",
+   "location": "Gurugram",
+   "experience": "2-5 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01627265": {
+   "title": "Order to Cash Operations New Associate",
+   "location": "Noida",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-14",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01627295": {
+   "title": "Order to Cash Operations Associate",
+   "location": "Gurugram",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01676769": {
+   "title": "Trust & Safety Associate",
+   "location": "Navi Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01654589": {
+   "title": "Delivery Operations Associate Manager",
+   "location": "Mumbai",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-10-22",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5027023-S1866992": {
+   "title": "Technology Delivery Lead",
+   "location": "Chennai",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "SAP SuccessFactors Employee Central Payroll",
+   "posted": "2026-01-13",
+   "checked": "2026-12-16"
+  },
+  "ATCI-5041135-S1866847": {
+   "title": "AI / ML Engineer",
+   "location": "Pune",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "Computer Vision",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01634361": {
+   "title": "Record to Report Ops Associate",
+   "location": "Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-07",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01676777": {
+   "title": "Trust & Safety Associate",
+   "location": "Navi Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01676778": {
+   "title": "Trust & Safety Associate",
+   "location": "Navi Mumbai",
+   "experience": "0-2 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "AIOC-S01635627": {
+   "title": "Risk and Compliance Associate Manager",
+   "location": "Gurugram",
+   "experience": "5-10 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-12-15",
+   "checked": "2026-12-16"
+  },
+  "14875196": {
+   "title": "ISSRRN0001647 - Infra Tech Support Practitioner",
+   "location": "Bengaluru",
+   "experience": "10-12 years",
+   "type": "Full-time",
+   "summary": "",
+   "posted": "2026-11-18",
+   "checked": "2026-12-16"
+  }
+ }
+}

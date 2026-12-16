@@ -5,7 +5,7 @@ const html=fs.readFileSync(__dirname+'/../index.html','utf8');
 assert(!html.includes('id="years"'));
 const code = src.slice(src.indexOf('function escapeHTML'),src.indexOf('function key('))+
   src.slice(src.indexOf('const boards ='),src.indexOf('let scoutRun'));
-const {expText,officialRow,scoutCard,preferred,employerId}=Function(code+';return {expText,officialRow,scoutCard,preferred,employerId}')();
+const {expText,officialRow,scoutCard,preferred,employerId,accentureBoard}=Function(code+';return {expText,officialRow,scoutCard,preferred,employerId,accentureBoard}')();
 assert.equal(employerId('Sarvam'), 'sarvam ai');
 assert.equal(expText('10 years ago we started. 3–5 years of Python experience.'),'3–5 years');
 assert.equal(expText('No prior experience required'),'No experience required');
@@ -19,3 +19,8 @@ assert.equal(preferred({title:'Python developer',location:'Hyderabad'}),3);
 assert.equal(preferred(row),0);
 assert(!scoutCard({...row,apply_url:'javascript:bad()'},'Acme').includes('javascript:'));
 console.log('Company Scout tests passed');
+assert.equal(employerId('Accenture India Pvt Ltd'),'accenture');
+const acc=accentureBoard({ids:['R123','R456','../bad'],details:{R123:{title:'Python'},R789:{title:'Archived'}}});
+assert.equal(acc.indexed.size,2);
+assert.equal(acc.rows.length,1);
+assert.equal(acc.rows[0].apply_url,'https://www.accenture.com/in-en/careers/jobdetails?id=R123_en');
