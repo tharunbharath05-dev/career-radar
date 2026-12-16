@@ -4,12 +4,12 @@ const html=fs.readFileSync(__dirname+'/../index.html','utf8');
 const flow=fs.readFileSync(__dirname+'/../.github/workflows/update.yml','utf8');
 assert(!/^\s*(?:schedule|push|cron):/m.test(flow));
 assert(flow.includes('workflow_dispatch:'));
-assert(html.includes('id="runJobs"'));
+assert(html.includes('id="runJobs"'));assert(html.includes('id="privateSearch"'));
 const code=src.slice(0,src.indexOf('const views'))+src.slice(src.indexOf('function istDate'),src.indexOf('function render'))+
  src.slice(src.indexOf('const boards ='),src.indexOf('let scoutRun'))+
  src.slice(src.indexOf('const scanStore'),src.indexOf('function scanReport'));
 const {scanMerge,scanRow,remoteJob,scanIdentity}=Function(code+';return {scanMerge,scanRow,remoteJob,scanIdentity}')();
-const job={title:'Python developer',location:'Bangalore',apply_url:'https://example.com/jobs/1',job_id:'1'};
+const job={title:'AI developer',location:'Bangalore',apply_url:'https://example.com/jobs/1',job_id:'1'};
 const row=scanRow(job,'Example','Official ATS feed','2026-12-16');
 assert.deepEqual(row.cities,['Bengaluru']);
 assert.equal(scanRow({...job,location:'Pune'},'Example'),null);

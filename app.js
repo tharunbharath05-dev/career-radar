@@ -8,14 +8,15 @@ function overrides(){try{return JSON.parse(localStorage.getItem('career-radar-tr
 function change(j,field,value){let all=overrides(),k=key(j);all[k]={...(all[k]||{}),[field]:value};localStorage.setItem('career-radar-tracker-v1',JSON.stringify(all));render();}
 function state(j,field){return overrides()[key(j)]?.[field]??j[field]}
 const views = {
+  review: 'AI listings with unclear experience requirements. Confirm them in the original listing.',
   scan: 'Matches from the last search in this browser. Check the source date and availability before applying.',
-  matches: 'AI and Python openings in the four selected cities and remote India. Dates show when a listing was first added.',
+  matches: 'AI · 0–2 years · openings in the four selected cities and remote India. Dates show when a listing was first added.',
   alerts: 'Portal listings may have expired. Check the vacancy and India eligibility on the original site.',
   employer: 'Official job board feeds and employer listings. Check the last seen date before applying.',
   history: 'All tracked roles, including older entries outside the current search.'
 };
 let view = 'matches', latestKeys=new Set();
-const scoped = () => jobs.filter(j => j.in_scope === true);
+const scoped = () => jobs.filter(j => j.in_scope === true && roleState(j)==="match");
 const cityOptions = j => view === 'history' ? [j.location] : j.cities || [];
 function updateLocation(){
   const selected=$('city').value;
@@ -50,6 +51,8 @@ function updateSources(){
 }
 function visible(j){
   if(view==='history')return true;
+  if(view==='review')return j.in_scope&&roleState(j)==='review';
+  if(roleState(j)!=='match')return false;
   if(view==='scan')return latestKeys.has(key(j))&&(!$('portal').value||j.portals?.includes($('portal').value));
   if(!j.in_scope)return false;
   if(view==='employer')return ['Verified employer listing','Official ATS feed','Employer index'].includes(j.origin);
@@ -62,7 +65,7 @@ function dateMatches(j,filter,today=istDate()){if(!filter)return true;let day=ad
 function render(){let q=$('search').value.trim().toLowerCase(),cat=$('category').value,city=$('city').value;let filtered=jobs.filter(j=>visible(j)&&(!q||[j.title,j.company,j.location,j.job_id,j.role_focus].join(' ').toLowerCase().includes(q))&&(!cat||j.category===cat)&&(!city||cityOptions(j).includes(city))&&dateMatches(j,$('dateFilter').value)&&(!$('savedOnly').checked||state(j,'saved')));let sort=$('sort').value;filtered.sort((a,b)=>sort==='company'?a.company.localeCompare(b.company):sort==='new'?(b.first_seen||'').localeCompare(a.first_seen||''):b.fit-a.fit);const pool=view==='history'?jobs:scoped();$('total').textContent=pool.length;$('priority').textContent=pool.filter(j=>j.category==='Apply First').length;let discovered=pool.filter(j=>j.origin!=='CSV baseline');$('new').textContent=discovered.filter(j=>dateMatches(j,'today')).length;$('newCaption').textContent='Added '+istDate()+' (India time)';$('allNew').textContent=pool.filter(j=>j.portals?.length).length;$('scanNew').textContent=scanNew??'—';$('feedCoverage').textContent=feedCoverage;$('saved').textContent=pool.filter(j=>state(j,'saved')).length;$('showing').textContent='('+filtered.length+')';$('empty').hidden=filtered.length>0;
 $('cards').innerHTML=filtered.map(j=>{let k=encodeURIComponent(key(j)),url=safeLink(j.apply_url),status=j.origin==='CSV baseline'?'Baseline · needs recheck':(j.origin==='Official ATS feed'?'Official ATS feed':j.origin)+' · last seen '+(j.last_seen||j.first_seen||'');let steps=['Not started','Applied','Interview','Offer','Rejected'];return '<article class="card"><div class="cardtop"><div><div class="company">'+escapeHTML(j.company)+'</div><h3>'+escapeHTML(j.title)+'</h3></div><div class="fit"><b>'+escapeHTML(j.fit)+'</b><small>FIT / 100</small></div></div><div class="badges"><span class="badge '+(j.category==='Apply First'?'good':'')+'">'+escapeHTML(j.category)+'</span><span class="badge '+(!j.alert&&j.origin!=='CSV baseline'?'good':'warn')+'">'+escapeHTML(status)+'</span></div><div class="meta">⌖ '+escapeHTML(j.location||'India')+'　•　'+escapeHTML(j.experience||'Experience not specified')+'</div><div class="id"><b>Job ID:</b> '+escapeHTML(j.job_id||'Not published')+'</div><div class="meta">Added on: '+escapeHTML(addedDate(j)||'Unknown')+'</div><p class="description">'+escapeHTML(j.summary||(j.alert?'Portal alert · Check availability and eligibility on the listing.':'See the original job posting for requirements.'))+'</p><button class="expand" data-key="'+k+'">Show match analysis + gaps ▾</button><div class="details" id="details-'+k+'" hidden><b>Why it matches:</b><br>'+escapeHTML(j.match||'The fit score uses public role keywords. Check the full requirements.')+'<br><br><b>Gaps / limitations:</b><br>'+escapeHTML(j.gaps||'Not individually assessed. Review experience and required technologies.')+'</div>'+Object.entries(j.portal_links||{}).map(([name,link])=>'<div class="meta"><a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(safeLink(link))+'">'+escapeHTML(name)+' listing ↗</a></div>').join('')+(j.source_url?'<div class="meta">Source: <a href="'+escapeHTML(safeLink(j.source_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(j.origin)+'</a></div>':'')+'<div class="cardfoot"><div><button class="save" data-save="'+k+'">'+(state(j,'saved')?'♥ Saved':'♡ Save')+'</button> <select class="track" data-track="'+k+'">'+steps.map(x=>'<option '+(state(j,'progress')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+(url?'<a class="apply" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+(j.alert?'View listing':'Apply')+' ↗</a>':'<span class="badge warn">No verified link</span>')+'</div></article>';}).join('');
 document.querySelectorAll('[data-save]').forEach(el=>el.addEventListener('click',()=>{let j=jobs.find(j=>key(j)===decodeURIComponent(el.dataset.save));if(j)change(j,'saved',!state(j,'saved'))}));document.querySelectorAll('[data-track]').forEach(el=>el.addEventListener('change',()=>{let j=jobs.find(j=>key(j)===decodeURIComponent(el.dataset.track));if(j)change(j,'progress',el.value)}));document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('click',()=>{let id='details-'+el.dataset.key;let box=document.getElementById(id);if(box)box.hidden=!box.hidden;}));}
-function toCSV(rows){let hdr=['Rank','Title','Company','Employer Job ID','Location','Experience','Summary','Apply link','Fit /100','Why I match','Missing requirements','Category','Role focus','Checked date','Verification','Progress','Saved'];let vals=rows.map((j,i)=>[i+1,j.title,j.company,j.job_id,j.location,j.experience,j.summary,j.apply_url,j.fit,j.match,j.gaps,j.category,j.role_focus,j.first_seen,j.status,state(j,'progress'),state(j,'saved')?'Yes':'No']);return [hdr,...vals].map(row=>row.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');}
+function toCSV(rows){let hdr=['Rank','Title','Company','Employer Job ID','Location','Experience','Summary','Apply link','Fit /100','Why I match','Missing requirements','Category','Role focus','Checked date','Verification','Progress','Saved'];let vals=rows.map((j,i)=>[i+1,j.title,j.company,j.job_id,j.location,j.experience,j.summary,j.apply_url,j.fit,j.match,j.gaps,j.category,j.role_focus,j.first_seen,j.status,state(j,'progress'),state(j,'saved')?'Yes':'No']);return [hdr,...vals].map(row=>row.map(x=>'"'+String(x??'').replace(/^(?=[=+@\-\t\r])/,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');}
 $('export').onclick=()=>{let blob=new Blob(['\ufeff'+toCSV(jobs)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Career_Radar_Backup_'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href)};
 $('import').onchange=async e=>{let f=e.target.files[0];if(!f)return;let r=parseCSV(await f.text());if(!r.length){alert('No jobs found in file');return;}jobs=baseline(r);$('scanTab').hidden=true;$('seeResults').hidden=true;scanNew=null;feedCoverage='Imported CSV; no automatic scan metadata';imported=true;lastSync='Imported CSV locally · not uploaded to GitHub';$('notice').textContent=lastSync;updateSources();setView('history');};
 ['portal','search','category','city','sort','savedOnly','dateFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
@@ -140,19 +143,31 @@ function expText(text){
 }
 // One eligibility check for live boards, snapshots and previous employer records.
 const focusTerms=/\b(?:a\.?i|artificial intelligence|gen[ -]?ai|generative ai|agentic|machine[ -]learning|deep learning|ml|mlops|llmops|llms?|large language models?|computer vision|natural language processing|nlp|rag|retrieval[ -]augmented|python[23]?|fastapi|flask|django|pytorch|tensorflow|langchain|langgraph)\b/i;
-function scoutDomain(j){
-  const title=String(j.title||'').replace(/[_/|]/g,' ');
-  if(!title||/\b(?:sales|presales|pre-sales|talent acquisition|recruiter|marketing|copywriter|account executive|customer success|data entry|business development|annotation|annotator|labeling|labelling|content moderator|recruiting|human resources|payroll|legal counsel|benefit verification|strategy|strategist|governance|accounting|audit|assurance|regulatory|financial risk|finance transformation|finance manager|it controls|procurement|product manager|program manager|product marketing|business analys(t|is)|supply chain|project manager|project management|trainer|rater|evaluator|linguist|ux designer|graphic designer|product designer|data collection)\b/i.test(title))return false;
-  if(j.origin==="Accenture India"&&focusTerms.test(title)&&/analyst/i.test(title))return true;
-  const technical=/\b(?:engineers?|engineering|developers?|development|programmer|architect|scientist|researcher|research|applied|backend|full[ -]?stack|software|technical|sde|infrastructure|platform|builder|automation|data science|mlops|llmops|modeling|models?|solutions?|programming|intern|consultant)\b/i.test(title);
-  if(focusTerms.test(title)&&(technical||/\b(?:python|django|fastapi|flask|pytorch|tensorflow|machine learning|gen[ -]?ai|agentic ai|llms?|nlp|deep learning|computer vision|ai lead)\b/i.test(title)))return true;
-  if(!/\b(?:engineers?|engineering|developers?|programmer|architect|scientist|researcher|machine intelligence|applied science|technical lead|backend|technical consultant|member of technical staff)\b/i.test(title))return false;
-  const evidence=j.requirements||j.summary||'';
-  if(j.origin==='Accenture India'&&focusTerms.test(evidence))return true;
-  return /\b(?:fastapi|django|langchain|langgraph|pytorch|tensorflow|hugging face|retrieval[ -]augmented generation|fine[- ]tun(?:e|ing) (?:llms?|large language models?))\b/i.test(evidence)||
-    /\b(?:proficien(?:t|cy) in|expertise in|written in|building with|develop(?:ing)? in|developing|using|strong|requires?|must have|mandatory skills?|experience (?:in|with)|stack)\s*[:–-]?\s*(?:advanced |strong |hands-on |production )?(?:python|generative ai|genai|ml models?|machine learning|llms?)\b/i.test(evidence)||
-    /\bpython (?:development|backend|programming|services?|developer|frameworks?|microservices|apis?)\b/i.test(evidence);
+
+function aiRole(j){
+  const title=String(j.title||'').replace(/[_\/|]/g,' ');
+  if(/\b(?:benefit verification|sales|recruiter|marketing|annotation|annotator|trainer|rater|evaluator|labeling|labelling|writer|manager|director|head|designer|legal|finance|auditor|human resources|strategist|governance|data entry|operations associate|business development)\b/i.test(title))return false;
+  const topic=/\b(?:a\.?i|artificial intelligence|gen[ -]?ai|generative ai|agentic|machine[ -]learning|deep learning|ml|aiml|mlops|llmops|llms?|nlp|natural language processing|computer vision|neural networks?|rag|large language models?|langchain|pytorch|tensorflow|conversational ai)\b/i;
+  if(topic.test(title))return true;
+  return /\b(?:engineer|developer|scientist|researcher|intern|programmer)\b/i.test(title)&&/\b(?:develop(?:ing)?|build(?:ing)?|train(?:ing)?|deploy(?:ing)?|implement(?:ing)?|fine[- ]tun(?:e|ing)|mandatory skills?|must have skills?)\s*[:–-]?\s*(?:production |scalable |custom |end-to-end |advanced )?(?:ai\b|ml\b|generative ai|machine learning|large language models?|llms?|deep learning|rag\b|genai|nlp\b)/i.test(j.requirements||j.summary||'');
 }
+function level(j){
+  const title=j.title||'';
+  const info=[title,j.experience,expText(j.requirements||j.summary||'')].join(' ');
+  let match=false;
+  for(const m of info.matchAll(/\b(\d{1,2}(?:\.\d+)?)\s*\+?\s*(?:(?:-|–|—|to)\s*(\d{1,2}(?:\.\d+)?)\s*\+?\s*)?(years?|yrs?|months?|mos?)\b(?!\s*(?:ago|old|of age|preferred))/gi)){
+    const before=info.slice(0,m.index);
+    if(/(?:preferred|optional)\s*:?\s*$/i.test(before))continue;
+    const min=Number(m[1])/(/^m/i.test(m[3])?12:1);
+    if(min>2&&!/(?:up to|upto|maximum|max|less than)\s*$/i.test(before))return 'excluded';
+    match=true;
+  }
+  if(/\b(?:senior|sr|staff|principal|lead|architect|manager)\b/i.test(title))return 'excluded';
+  return match||/\b(?:freshers?|entry[- ]level|intern(?:ship)?|new grad(?:uate)?|graduate trainee|no (?:prior )?experience|early career)\b/i.test(info)?'match':'review';
+}
+function roleState(j){return aiRole(j)&&scoutLocation(j)?level(j):'excluded'}
+function scoutDomain(j){return aiRole(j)}
+
 function scoutLocation(j){
   const loc=(j.location||'').replace(/_/g,' ');
   if(/\b(?:bangalore|bengaluru|hyderabad|chennai|coimbatore)\b/i.test(loc))return !/\bpakistan\b/i.test(loc);
@@ -165,7 +180,7 @@ function scoutMatches(rows){
   const unique=new Map();
   for(const j of rows){
     const url=safeLink(j.apply_url);
-    if(!url||!scoutLocation(j)||!scoutDomain(j))continue;
+    if(!url||roleState(j)!=='match')continue;
     if(!unique.has(url))unique.set(url,j);
   }
   return [...unique.values()].sort((a,b)=>Number(focusTerms.test(b.title))-Number(focusTerms.test(a.title))||
@@ -283,16 +298,16 @@ function showCompany(name,data){
   const rows=scoutMatches(data.rows);
   $('scoutStatus').textContent=name+' · '+data.source;
   const careers=Object.hasOwn(officialCareers,id)?officialCareers[id]:'';
-  const heading=rows.length?rows.length+' AI and Python '+(rows.length===1?'match':'matches'):
+  const heading=rows.length?rows.length+' AI · 0–2 years · '+(rows.length===1?'match':'matches'):
     data.partial&&!data.indexed?.size?'Coverage unavailable':'No domain matches found';
   out.innerHTML='<div class="scoutHead"><strong>'+heading+'</strong>'+
     (careers?'<a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(careers)+'">Open official careers site ↗</a>':'')+'</div>';
 
   if(!rows.length){
-    const msg=data.partial&&!data.indexed?.size?'Scout could not verify a matching listing from this employer.':'No AI or Python openings matched your cities or remote India in the available records.';
+    const msg=data.partial&&!data.indexed?.size?'Scout could not verify a matching listing from this employer.':'No early-career AI openings matched your cities or remote India in the available records.';
     out.insertAdjacentHTML('beforeend','<p>'+msg+' Other vacancies may exist.</p>');
     if(!careers){
-      const query='"'+name+'" official careers ("Python" OR "AI Engineer" OR "machine learning") (Bengaluru OR Chennai OR Coimbatore OR Hyderabad OR "remote India")';
+      const query='"'+name+'" official careers ("AI Engineer" OR "machine learning") (Bengaluru OR Chennai OR Coimbatore OR Hyderabad OR "remote India")';
       out.insertAdjacentHTML('beforeend','<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(query)+'">Search the web for matching openings ↗</a>');
     }
     return;
@@ -380,7 +395,7 @@ function scanIdentity(j){
 }
 function scanRow(j,company,origin,date,portal){
   const title=plainText(j.title),location=plainText(j.location),apply_url=safeLink(j.apply_url);
-  if(!title||!apply_url||!company||!scoutLocation(j)||!scoutDomain(j))return null;
+  if(!title||!apply_url||!company||roleState(j)==='excluded')return null;
   const evidence=[title,j.requirements||j.summary||''].join(' ').slice(0,3000);
   let fit=58;
   for(const [re,points] of [[/\bpython\b/i,10],[/\bfastapi\b/i,10],[/\b(rag|retrieval.augmented)\b/i,9],[/\b(mcp|agentic|agents)\b/i,9],[/\b(azure|cosmos db)\b/i,6],[/\b(llm|genai|generative ai)\b/i,8],[/\b(api|backend)\b/i,5]])if(re.test(evidence))fit+=points;
@@ -411,7 +426,7 @@ async function remoteScan(name){
   const limit=name==='Himalayas'?20:name==='Jobicy'?5:1;
   for(let n=0;n<limit;n++){
     const url=name==='Himalayas'?'https://himalayas.app/jobs/api/search?country=IN&sort=recent&page='+(n+1):
-      name==='Jobicy'?'https://jobicy.com/api/v2/remote-jobs?count=100&tag='+encodeURIComponent(['python','artificial intelligence','machine learning','backend','generative ai'][n]):
+      name==='Jobicy'?'https://jobicy.com/api/v2/remote-jobs?count=100&tag='+encodeURIComponent(['AI','artificial intelligence','machine learning','LLM','generative ai'][n]):
       'https://remotive.com/api/remote-jobs';
     try{
       const data=await readBoard(url,signal);
@@ -446,7 +461,7 @@ function scanMerge(base,arrivals){
       if(j.first_seen&&(!old.first_seen||old.first_seen>j.first_seen))old.first_seen=j.first_seen;
       if(j.last_seen&&(!old.last_seen||old.last_seen<j.last_seen))old.last_seen=j.last_seen;
       if(j.experience&&!/not specified|see official|not confirmed/i.test(j.experience))old.experience=j.experience;
-      if(j.portals?.length)old.portals=[...new Set([...(old.portals||[]),...j.portals])];
+      if(!aiRole(old)&&aiRole(j)){old.title=j.title;old.summary=j.summary} if(j.portals?.length)old.portals=[...new Set([...(old.portals||[]),...j.portals])];
       if(!old.in_scope){old.in_scope=true;old.cities=j.cities}
     }
     keys.add(key(old));
@@ -473,7 +488,7 @@ function restoreScan(){
     if(!saved||!Array.isArray(saved.rows)||!Array.isArray(saved.report))return;
     const merged=scanMerge(jobs,saved.rows);
     jobs=merged.combined;latestKeys=merged.keys;
-    scanSummary(saved.report,latestKeys.size,saved.added,saved.stamp);
+    scanSummary(saved.report,saved.rows.filter(j=>roleState(j)==="match").length,saved.added,saved.stamp);
   }catch{ /* No usable local search yet. */ }
 }
 
@@ -504,11 +519,11 @@ async function searchLinked(){
       'Aera Technology','Mindtickle','Safe Security','100ms','Lynx Analytics','UptimeAI'];
     const employers=[...new Set([...labels,...Object.values(siteIndexes),'Accenture'])];
     const tasks=[...remoteNames,...employers],report=[],matches=[];
-    const cached=j=>j.in_scope&&scoutLocation(j)&&scoutDomain(j)&&safeLink(j.apply_url);
+    const cached=j=>j.in_scope&&roleState(j)!=="excluded"&&safeLink(j.apply_url);
     const previousRoles=archive.filter(cached);
     for(const name of names.filter(n=>!remoteNames.includes(n))){
       const rows=previousRoles.filter(j=>j.portals?.includes(name));
-      report.push([name,rows.length?(feed?'Published alerts':'Local records'):'No records',rows.length]);
+      report.push([name,rows.length?(feed?'Published alerts':'Local records'):'No records',rows.filter(j=>roleState(j)==='match').length]);
       matches.push(...rows);
     }
     matches.push(...previousRoles.filter(j=>j.origin==='Verified employer listing'&&!employers.some(n=>employerId(n)===employerId(j.company))));
@@ -525,23 +540,24 @@ async function searchLinked(){
           if(fallback.length){result.rows.push(...fallback);result.kind+=' · prior records'}
         }
         const unique=new Map(result.rows.map(j=>[scanIdentity(j),j]));
-        report.push([name,result.kind,unique.size]);matches.push(...unique.values());
+        report.push([name,result.kind,[...unique.values()].filter(j=>roleState(j)==='match').length]);matches.push(...unique.values());
         progress.value++;
         message.textContent='Checked '+progress.value+' of '+tasks.length+' feeds and indexes';
-        hint.textContent=name+' · '+result.kind+' · '+unique.size+' matches';
+        hint.textContent=name+' · '+result.kind+' · '+report.at(-1)[2]+' matches';
         scanReport(report);
       }
     }
     await Promise.all(Array.from({length:4},worker));
     const merged=scanMerge(jobs,matches);
     jobs=merged.combined;latestKeys=merged.keys;
-    const rows=jobs.filter(j=>latestKeys.has(key(j)));
+    const allRows=jobs.filter(j=>latestKeys.has(key(j)));
+    const rows=allRows.filter(j=>roleState(j)==='match');
     const added=rows.filter(j=>!previous.has(scanIdentity(j))).length;
     const stamp=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
     report.sort((a,b)=>a[0].localeCompare(b[0]));
     scanSummary(report,rows.length,added,stamp);
     if(!imported){
-      try{localStorage.setItem(scanStore,JSON.stringify({rows,report,added,stamp}))}
+      try{localStorage.setItem(scanStore,JSON.stringify({rows:allRows,report,added,stamp}))}
       catch{hint.textContent+=' Storage full. Export CSV to keep these results.'}
     }else{hint.textContent+=' Export CSV to keep the combined results.'}
     updateSources();scoutSuggestions();
@@ -552,7 +568,7 @@ async function searchLinked(){
     message.textContent='Search interrupted';hint.textContent='Your existing records are still available. Try Search jobs again.';
   }finally{
     progress.hidden=true;button.disabled=false;$('import').disabled=false;
-    button.querySelector('span').textContent='Search jobs';
+    button.querySelector('span').textContent='Public feeds only';
   }
 }
 $('runJobs').onclick=searchLinked;

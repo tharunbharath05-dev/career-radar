@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1220"><title>Bharath | Career Radar</title><link rel="stylesheet" href="./style.css?v=9"></head>
-<body><header><div class="top"><div class="brand"><span class="logo">✦</span> BHARATH / <b>CAREER RADAR</b></div><span class="pill">INDIA AI OPPORTUNITIES</span></div><section class="hero"><div><div class="eyebrow">PERSONALIZED JOB INTELLIGENCE</div><h1>Your next career move,<br><em>in focus.</em></h1><p>AI and Python openings in Bengaluru, Chennai, Hyderabad and Coimbatore, plus remote roles open to applicants in India.</p></div><div class="orb"><span>AI</span><small>JOB RADAR</small></div></section></header>
+<body><header><div class="top"><div class="brand"><span class="logo">✦</span> BHARATH / <b>CAREER RADAR</b></div><span class="pill">INDIA AI OPPORTUNITIES</span></div><section class="hero"><div><div class="eyebrow">PERSONALIZED JOB INTELLIGENCE</div><h1>Your next career move,<br><em>in focus.</em></h1><p>AI roles for 0–2 years of experience in Bengaluru, Chennai, Hyderabad and Coimbatore, plus remote roles open to applicants in India.</p></div><div class="orb"><span>AI</span><small>JOB RADAR</small></div></section></header>
 <main>
 <section id="manualScan" aria-label="Search linked job sources">
-<div class="scanLine"><button type="button" class="button" id="runJobs"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search jobs</span></button>
+<div class="scanLine"><a class="button" id="privateSearch" href="https://career-radar-inbox-b05.bharath-thar-6974.chatgpt.site/?search=1" target="_blank" rel="noopener noreferrer">Search jobs</a><button type="button" class="button" id="runJobs"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Public feeds only</span></button>
 <div class="scanText"><strong id="scanMessage" role="status">Search on demand</strong>
-<div id="scanHint">Check public feeds now and include the latest published employer indexes and portal alerts.</div>
+<div id="scanHint">Search jobs opens your private dashboard with Gmail alerts. Public feeds only keeps you here.</div>
 <progress id="scanProgress" hidden aria-label="Sources checked"></progress></div>
 <a href="#results" id="seeResults" hidden>View results ↓</a></div>
 <details id="scanReport"><summary>Sources and publishing</summary>
-<p>Live feeds are checked from this browser. Sites requiring sign-in use previously published records. This button cannot read private email. New results stay in this browser.</p>
+<p>Live feeds are checked from this browser. Sites requiring sign-in use previously published records. Gmail results and tracking stay in the separate private dashboard. New results stay in this browser.</p>
 <div id="sourceReport"></div>
 <p>To update the shared site, open <a href="https://github.com/tharunbharath05-dev/career-radar/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">GitHub Actions ↗</a> and choose <b>Run workflow</b> on main. Refresh this page when deployment finishes.</p></details>
 </section><div id="notice"  class="notice">Loading job data…</div><section class="stats"><div class="metric"><small>TOTAL ROLES</small><strong id="total">—</strong><span>In your radar</span></div><div class="metric"><small>APPLY FIRST</small><strong id="priority">—</strong><span>High-priority matches</span></div><div class="metric"><small>SAVED</small><strong id="saved">—</strong><span>Bookmarked roles</span></div><div class="metric"><small>DAILY ADDED (IST)</small><strong id="new">—</strong><span id="newCaption">New jobs today</span></div><div class="metric"><small>LAST SCAN ADDED</small><strong id="scanNew">—</strong><span>Latest search</span></div><div class="metric"><small>PORTAL ALERTS</small><strong id="allNew">—</strong><span>Check availability</span></div></section>
@@ -21,7 +21,7 @@
 <datalist id="employers"></datalist>
 <button class="button" id="findRoles">Find openings ↗</button>
 </form>
-<p>Only AI and Python roles in Bengaluru, Chennai, Hyderabad, Coimbatore or remote India. All experience levels included.</p>
+<p>Only AI roles in Bengaluru, Chennai, Hyderabad, Coimbatore or remote India. For freshers and candidates with up to two years of experience.</p>
 <div role="status" id="scoutStatus"></div><div id="scoutResults"></div>
 </section>
 <section class="sectionhead" id="results"><div><div class="eyebrow">DISCOVER OPPORTUNITIES</div><h2>Job matches <span id="showing"></span></h2></div><div class="actions"><button id="export" class="button secondary">↓ Export CSV</button><label class="button secondary">↑ Import CSV<input id="import" type="file" accept=".csv,text/csv" hidden></label></div></section>
@@ -30,6 +30,7 @@
 <button id="scanTab" data-view="scan" hidden aria-pressed="false">Search results</button>
 <button data-view="alerts" aria-pressed="false">Portal alerts</button>
 <button data-view="employer" aria-pressed="false">Employer listings</button>
+<button data-view="review" aria-pressed="false">Check experience</button>
 <button data-view="history" aria-pressed="false">Full history</button>
 </nav>
 <div class="filters"><select id="portal" aria-label="Filter by portal"><option value="">All portals</option></select><input id="search" type="search" placeholder="Search job titles, companies, cities, job IDs…"><select id="category"><option value="">All priorities</option><option>Apply First</option><option>Good Match</option><option>Stretch</option></select><select id="city"><option value="">All locations</option></select><select id="dateFilter" aria-label="Filter by date added (IST)"><option value="">All added dates</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="5">Last 5 days</option><option value="10">Last 10 days</option></select><select id="sort"><option value="new">Newly discovered</option><option value="fit">Best fit first</option><option value="company">Company A–Z</option></select><label class="check"><input type="checkbox" id="savedOnly"> Saved only</label></div>
