@@ -11,14 +11,32 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
-LOCATION = re.compile(r"\b(india|bengaluru|bangalore|pune|mumbai|chennai|hyderabad|gurugram|gurgaon|delhi|noida|kolkata|kochi|coimbatore|jaipur|remote\s*[-(]?\s*india)\b", re.I)
-TARGET = re.compile(r"(ai|artificial intelligence|machine learning|ml engineer|genai|generative|llm|agent|rag|python|backend|back.end|fastapi|azure)", re.I)
-ENGINEERING = re.compile(r"(engineer|developer|scientist|software|backend|back.end|agent|machine learning|ai|ml)", re.I)
-SENIOR = re.compile(r"\b(principal|staff|lead|director|head|architect|manager|senior|sr\.?|internship)\b", re.I)
-# Reject explicit minimum experience greater than ~2 years, including "4+ years".
-EXPERIENCE = re.compile(r"(?:minimum|min\.?|at least|requires?|experience of|with)\s*(?:of\s*)?(\d{1,2})\s*\+?\s*(?:years|yrs)", re.I)
-PLUS = re.compile(r"\b(\d{1,2})\s*\+\s*(?:years|yrs)\b", re.I)
-SPAN = re.compile(r"\b(\d{1,2})\s*[-–]\s*(\d{1,2})\s*(?:years|yrs)\b", re.I)
+CITY = re.compile(r"\b(bengaluru|bangalore|hyderabad|chennai|coimbatore)\b", re.I)
+REMOTE = re.compile(r"\b(remote|work from home|wfh)\b", re.I)
+INDIA = re.compile(r"\bindia\b", re.I)
+TARGET = re.compile(
+    r"\b(ai|a\.i|gen[ -]?ai|artificial intelligence|machine[ -]learning|ml|mlops|"
+    r"llms?|large language models?|nlp|deep learning|computer vision|agentic|"
+    r"rag|retrieval[ -]augmented|python(?:[23])?|fastapi|django|flask|pytorch)\b", re.I
+)
+ENGINEERING = re.compile(r"\b(engineer|developer|programmer|scientist|backend|software)\b", re.I)
+CORE_SKILL = re.compile(r"\b(python|fastapi|django|pytorch|genai|llms?|machine learning)\b", re.I)
+
+
+def locations(value):
+    cities = {"bangalore": "Bengaluru", "bengaluru": "Bengaluru",
+              "hyderabad": "Hyderabad", "chennai": "Chennai", "coimbatore": "Coimbatore"}
+    result = {cities[m.lower()] for m in CITY.findall(value)}
+    if REMOTE.search(value) and (INDIA.search(value) or result) and not re.search(
+        r"\b(hybrid|non[- ]remote|no remote|not remote|on[- ]?site)\b", value, re.I
+    ):
+        result.add("Remote India")
+    return sorted(result)
+
+
+def india_remote(region):
+    return bool(re.search(r"\b(india|worldwide|anywhere|global)\b", region, re.I))
+
 
 def clean(s):
     return html.unescape(re.sub(r"<[^>]+>", " ", str(s or ""))).strip()
@@ -33,17 +51,25 @@ def fit_score(title, description):
     score = 58
     for pattern, points in [(r"\bpython\b",10),(r"\bfastapi\b",10),(r"\b(rag|retrieval.augmented)\b",9),(r"\b(mcp|agentic|agents)\b",9),(r"\b(azure|cosmos db)\b",6),(r"\b(llm|genai|generative ai)\b",8),(r"\b(api|backend)\b",5)]:
         if re.search(pattern,t): score+=points
+    if re.search(r"\b(senior|sr|staff|principal|manager|architect|director|lead|head)\b", title, re.I):
+        return min(69,score)
     return min(96,score)
 
 def eligible(title, location, description):
-    if not LOCATION.search(location): return False
-    if not TARGET.search(title) or not ENGINEERING.search(title): return False
-    if SENIOR.search(title): return False
-    intro=description[:2300]
-    nums = [int(n) for n in EXPERIENCE.findall(intro)+PLUS.findall(intro)]
-    nums.extend(int(a) for a,b in SPAN.findall(intro))
-    if nums and min(nums)>2: return False
-    return True
+    if not locations(location):
+        return False
+    if re.search(r"\b(ukraine|europe|us|usa|uk|canada|emea|eu|latam)[ -]+only\b", title, re.I):
+        return False
+    if TARGET.search(title):
+        return True
+    if not ENGINEERING.search(title):
+        return False
+    intro = description[:620]
+    return bool(CORE_SKILL.search(intro) and (
+        re.search(r"\b(?:using|in|with|stack:|requires?|skills?|fluent in)\s+(?:strong\s+)?python\b", intro, re.I)
+        or re.search(r"\b(?:fastapi|django|pytorch|genai|fine.tune llms?|llm / genai)\b", intro, re.I)
+    ))
+
 
 def collect(board):
     ats=board["ats"];slug=board["slug"];company=board["company"]
@@ -52,12 +78,12 @@ def collect(board):
         items=data.get("jobs",[])
         for j in items:
             if j.get("isListed") is False: continue
-            yield dict(title=j.get("title",""),location=j.get("location",""),description=clean(j.get("descriptionPlain") or j.get("descriptionHtml")),url=j.get("jobUrl") or j.get("applyUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company)
+            yield dict(title=j.get("title",""),location=", ".join(dict.fromkeys(filter(None, [j.get("location")] + [x.get("location") for x in j.get("secondaryLocations") or []]))),description=clean(j.get("descriptionPlain") or j.get("descriptionHtml")),url=j.get("jobUrl") or j.get("applyUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company)
     elif ats=="lever":
         items=get_json("https://api.lever.co/v0/postings/"+slug+"?mode=json")
         for j in items:
             cat=j.get("categories") or {}
-            yield dict(title=j.get("text",""),location=cat.get("location",""),description=clean(j.get("descriptionPlain") or j.get("description")),url=j.get("hostedUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company)
+            yield dict(title=j.get("text",""),location=", ".join(cat.get("allLocations") or [cat.get("location","")]),description=clean(j.get("descriptionPlain") or j.get("description")),url=j.get("hostedUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company)
     elif ats=="greenhouse":
         data=get_json("https://boards-api.greenhouse.io/v1/boards/"+slug+"/jobs?content=true")
         for j in data.get("jobs",[]):
@@ -67,21 +93,30 @@ def collect(board):
         data=get_json("https://remotive.com/api/remote-jobs")
         for j in data.get("jobs",[]):
             region=str(j.get("candidate_required_location") or "")
-            if not re.search(r"india|worldwide|anywhere|global|asia|apac",region,re.I): continue
-            yield dict(title=j.get("title",""),location="Remote - India" if re.search(r"india",region,re.I) else "Remote - Worldwide (verify India eligibility)",description=clean(j.get("description")),url=j.get("url",""),job_id=str(j.get("id") or "Not published"),platform_id=str(j.get("id") or ""),company=j.get("company_name") or "Unknown company")
+            if not india_remote(region): continue
+            yield dict(title=j.get("title",""),location="Remote - India" if re.search(r"india",region,re.I) else "Remote - India (worldwide feed, confirm eligibility)",description=clean(j.get("description")),url=j.get("url",""),job_id=str(j.get("id") or "Not published"),platform_id=str(j.get("id") or ""),company=j.get("company_name") or "Unknown company")
     elif ats=="himalayas":
         seen=set()
-        for query in ("python","ai engineer","machine learning","backend","generative ai"):
-            for page in (1,2):
-                url="https://himalayas.app/jobs/api/search?"+urllib.parse.urlencode({"q":query,"country":"IN","sort":"recent","page":page})
+        # Walk recent India results without restricting to a few query terms.
+        # Also retrieve older matches that surface late in keyword searches.
+        now = dt.datetime.now(dt.timezone.utc).timestamp()
+        for query in ("", "python", "ai engineer", "machine learning", "generative ai"):
+            for page in range(1, 21 if not query else 3):
+                url="https://himalayas.app/jobs/api/search?"+urllib.parse.urlencode({"country":"IN","sort":"recent","page":page, **({"q":query} if query else {})})
                 data=get_json(url)
                 items=data.get("jobs",[])
                 if not items:break
                 for j in items:
+                    countries = j.get("locationRestrictions") or []
+                    if countries and not any(c in ("IN", "India") for c in countries): continue
+                    if j.get("expiryDate") and int(j["expiryDate"]) < now: continue
                     uid=str(j.get("guid") or j.get("applicationLink") or "")
                     if uid in seen:continue
                     seen.add(uid)
-                    yield dict(title=j.get("title",""),location="Remote - India",description=clean(j.get("description") or j.get("excerpt")),url=j.get("applicationLink") or "",job_id="Not published",platform_id=uid,company=j.get("companyName") or "Unknown company",source_url=j.get("guid") or "https://himalayas.app")
+                    yield dict(title=j.get("title",""),location="Remote - India",description=clean(j.get("description") or j.get("excerpt")),url=j.get("guid") or j.get("applicationLink") or "",job_id="Not published",platform_id=uid,company=j.get("companyName") or "Unknown company",source_url=j.get("guid") or "https://himalayas.app")
+
+                if page * data.get("limit", 20) >= data.get("totalCount", 100000): break
+                if not query and max(int(j.get("pubDate") or 0) for j in items) < now - 3*86400: break
 
     elif ats=="jobicy":
         seen=set()
@@ -94,8 +129,15 @@ def collect(board):
                 seen.add(ident)
                 geo=str(j.get("jobGeo") or "")
                 # Exclude region-limited posts clearly outside India.
-                if not re.search(r"india|anywhere|worldwide|global|apac|asia",geo,re.I): continue
+                if not india_remote(geo): continue
                 yield dict(title=j.get("jobTitle",""),location="Remote - India (verify employer eligibility)",description=clean(j.get("jobDescription") or j.get("jobExcerpt")),url=j.get("url") or "",job_id="Not published",platform_id=ident,company=j.get("companyName") or "Unknown company",source_url="https://jobicy.com")
+
+def link_key(url):
+    parts = urllib.parse.urlsplit(url)
+    ids = sorted((k.lower(), v) for k, v in urllib.parse.parse_qsl(parts.query)
+                 if k.lower() in {"gh_jid", "jobid", "job_id", "jid", "jk"})
+    return (parts.hostname, parts.path.rstrip("/"), tuple(ids))
+
 
 def main():
     boards=json.loads((ROOT/"data/boards.json").read_text(encoding="utf-8"))
@@ -107,7 +149,7 @@ def main():
             jobs = json.loads(source.read_text(encoding="utf-8")).get("jobs", [])
             saved.update((job["key"], job) for job in jobs if job.get("key"))
     # Deduplicate by canonical HTTPS URL, and avoid matching baseline URLs by URL
-    urls={j.get("apply_url","").split("?")[0].rstrip("/"):j["key"] for j in saved.values() if j.get("apply_url")}
+    urls={link_key(j["apply_url"]):j["key"] for j in saved.values() if j.get("apply_url")}
     added=0;ok=0;errors=[];scanned=0
     for board in boards:
         try:
@@ -116,13 +158,13 @@ def main():
                 title=raw["title"];location=raw["location"];description=raw["description"];url=raw["url"]
                 if not eligible(title,location,description):continue
                 if not url.startswith("https://"):continue
-                normalized=url.split("?")[0].rstrip("/")
+                normalized=link_key(url)
                 if normalized in urls:
                     existing_job=saved[urls[normalized]]
                     existing_job["last_seen"]=TODAY
                     if existing_job.get("origin")!="CSV baseline":existing_job["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas","jobicy") else "Listed on official ATS at last sync")
                     continue
-                key="ats:"+board["ats"]+":"+board["slug"]+":"+str(raw["platform_id"] or normalized)
+                key="ats:"+board["ats"]+":"+board["slug"]+":"+str(raw["platform_id"] or url.split("?")[0])
                 if key in saved:
                     saved[key]["last_seen"]=TODAY
                     saved[key]["status"]=("Listed on "+board["company"]+" at last sync" if board["ats"] in ("remotive","himalayas","jobicy") else "Listed on official ATS at last sync")

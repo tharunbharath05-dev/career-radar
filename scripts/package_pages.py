@@ -3,14 +3,16 @@
 import hashlib
 import json
 import shutil
+import re
+from datetime import date
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from update_jobs import fit_score
+from update_jobs import fit_score, eligible, locations
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERY_FIELDS = {
-    "gh_jid", "in_iframe", "jid", "jobid", "job_id", "jobseqno",
+    "jk", "jl", "gh_jid", "in_iframe", "jid", "jobid", "job_id", "jobseqno",
     "jrid", "mode", "pid", "rrid", "stid", "tenantid",
 }
 ORIGINS = {"CSV baseline", "Official ATS feed", "Himalayas feed", "Jobicy feed", "Remotive feed"}
@@ -35,6 +37,43 @@ def public_url(value):
     return urlunsplit(("https", parts.netloc, parts.path, query, ""))
 
 
+PORTALS = read_feed(ROOT / "data/portals.json")
+
+
+def portal_job(row):
+    name = row["portal"]
+    url = public_url(row["apply_url"])
+    link = urlsplit(url)
+    host = (link.hostname or "").removeprefix("www.").removeprefix("in.")
+    if host not in PORTALS.get(name, []) or link.netloc != link.hostname:
+        raise ValueError("Expected a direct portal host")
+    if url != row["apply_url"] or re.search(
+        r"(?i)(?:%40|@|/(?:track|click|redirect|unsubscribe|email|login|alerts?)(?:/|$))", url
+    ) or link.path.rstrip("/") in {"", "/jobs", "/jobs/search", "/search"}:
+        raise ValueError("Expected a clean public job permalink")
+    if name == "Indeed":
+        if link.path != "/viewjob" or not re.fullmatch(r"jk=[0-9a-f]{16}",link.query):
+            raise ValueError("Expected a public Indeed job key")
+    elif name == "LinkedIn":
+        if not re.fullmatch(r"/jobs/view/(?:[\w-]+-)?\d+/?", link.path) or link.query:
+            raise ValueError("Expected a LinkedIn job ID")
+    elif name == "Naukri":
+        if not re.fullmatch(r"/(?:jd/)?job-listings-[\w-]+-\d+/?", link.path) or link.query:
+            raise ValueError("Expected a Naukri listing")
+    elif link.query and not re.fullmatch(r"(jl|jid|jobid|job_id)=[\w-]+", link.query, re.I):
+        raise ValueError("Unexpected portal query")
+    if not row["company"].strip() or not eligible(row["title"], row["location"], ""):
+        raise ValueError("Missing employer or out-of-scope portal listing")
+    for field in ("first_seen", "last_seen"):
+        date.fromisoformat(row[field])
+    job = public_job({k: row.get(k,"") for k in (
+        "title","location","company","experience","apply_url","first_seen","last_seen"
+    )})
+    job.update(key="portal:"+hashlib.sha256(url.encode()).hexdigest()[:20],
+               origin=name+" alert", portals=[name], alert=True)
+    return job
+
+
 def posting_keys(job):
     company = " ".join(job["company"].casefold().split())
     job_id = job["job_id"].casefold()
@@ -49,7 +88,7 @@ def posting_keys(job):
     if link.hostname and (job_query or path not in {"", "/careers", "/jobs"}):
         yield ("url", link.hostname.removeprefix("www."), path, job_query)
     title = " ".join(job["title"].casefold().split())
-    location = " ".join(job["location"].casefold().split())
+    location = tuple(locations(job["location"])) or job["location"].casefold()
     yield ("role", company, title, location)
 
 
@@ -109,6 +148,28 @@ def merge_jobs(legacy, collector, verified):
                 break
         by_key[job["key"]] = job
         by_posting.update((posting, job["key"]) for posting in postings)
+    for job in by_key.values():
+        origin = job["origin"].removesuffix(" feed")
+        if origin in PORTALS:
+            job["portals"] = [origin]
+            job["alert"] = True
+        job["in_scope"] = eligible(job["title"], job["location"], job["summary"])
+        job["cities"] = locations(job["location"])
+    for row in verified.get("portal_jobs", []):
+        job = portal_job(row)
+        postings = list(posting_keys(job))
+        previous = next((by_key[by_posting[p]] for p in postings if p in by_posting), None)
+        if previous:
+            previous.setdefault("portals", [])
+            if row["portal"] not in previous["portals"]:
+                previous["portals"].append(row["portal"])
+            previous.setdefault("portal_links", {})[row["portal"]] = job["apply_url"]
+            if previous.get("alert"):
+                previous["last_seen"] = max(previous["last_seen"],job["last_seen"])
+            continue
+        job.update(in_scope=True, cities=locations(job["location"]))
+        by_key[job["key"]] = job
+        by_posting.update((posting, job["key"]) for posting in postings)
     return list(by_key.values())
 
 
@@ -123,6 +184,8 @@ def main():
         if name in scan
     }
     metadata["sources_failed"] = [source.partition(":")[0] for source in scan.get("sources_failed", [])]
+    if verified.get("portal_scan"):
+        metadata["portal_scan"] = date.fromisoformat(verified["portal_scan"]).isoformat()
     metadata["jobs"] = merge_jobs(legacy, collector, verified)
     output = ROOT / "_site"
     (output / "data").mkdir(parents=True, exist_ok=True)

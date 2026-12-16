@@ -35,6 +35,21 @@
     "company": "Brillio"
   },
   {
+    "ats": "greenhouse",
+    "slug": "rubrik",
+    "company": "Rubrik"
+  },
+  {
+    "ats": "greenhouse",
+    "slug": "okta",
+    "company": "Okta"
+  },
+  {
+    "ats": "greenhouse",
+    "slug": "databricks",
+    "company": "Databricks"
+  },
+  {
     "ats": "remotive",
     "slug": "all",
     "company": "Remotive"

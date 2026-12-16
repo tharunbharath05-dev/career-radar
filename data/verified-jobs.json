@@ -30,5 +30,148 @@
       "first_seen": "2026-12-16",
       "verified_on": "2026-12-16"
     }
-  ]
+  ],
+  "portal_jobs": [
+    {
+      "portal": "Naukri",
+      "company": "Calpion Software Technologies",
+      "title": "Python with Agentic AI",
+      "location": "Coimbatore, Bengaluru",
+      "experience": "2–8 years",
+      "apply_url": "https://www.naukri.com/jd/job-listings-python-with-agentic-ai-calpion-software-technologies-coimbatore-bengaluru-2-to-8-years-091226030548",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Naukri",
+      "company": "Aspire Talent Innovations",
+      "title": "ML Engineer - ML Must with AI",
+      "location": "Hyderabad",
+      "experience": "2–6 years",
+      "apply_url": "https://www.naukri.com/jd/job-listings-ml-engineer-ml-must-with-ai-aspire-talent-innovations-hyderabad-2-to-6-years-101226011757",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Naukri",
+      "company": "Talentstream",
+      "title": "Applied AI Engineer",
+      "location": "Bengaluru (Remote)",
+      "experience": "1–5 years",
+      "apply_url": "https://www.naukri.com/jd/job-listings-applied-ai-engineer-talentstream-bengaluru-1-to-5-years-081226055984",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Naukri",
+      "company": "Digilogic Systems",
+      "title": "Applied AI Engineer",
+      "location": "Hyderabad",
+      "experience": "2–3 years",
+      "apply_url": "https://www.naukri.com/jd/job-listings-applied-ai-engineer-digilogic-systems-hyderabad-2-to-3-years-101226020991",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Naukri",
+      "company": "ModMed Technologies India Private Limited",
+      "title": "AI Engineer 2",
+      "location": "Hyderabad (Hybrid)",
+      "experience": "2–5 years",
+      "apply_url": "https://www.naukri.com/jd/job-listings-ai-engineer-2-modmed-technologies-india-private-limited-hyderabad-2-to-5-years-091126004786",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Naukri",
+      "company": "Luxoft India LLP",
+      "title": "Junior AI Engineer",
+      "location": "Bengaluru",
+      "experience": "1–6 years",
+      "apply_url": "https://www.naukri.com/jd/job-listings-junior-ai-engineer-luxoft-india-llp-bengaluru-1-to-6-years-111226911366",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Naukri",
+      "company": "Straive",
+      "title": "Forward Deployed AI Engineer",
+      "location": "Chennai (Remote)",
+      "experience": "2–4 years",
+      "apply_url": "https://www.naukri.com/jd/job-listings-forward-deployed-ai-engineer-straive-chennai-2-to-4-years-101026012304",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Naukri",
+      "company": "Techolution",
+      "title": "AI Python Engineer / AI Engineer - Immediate Joiners are required",
+      "location": "Hyderabad (Hybrid)",
+      "experience": "2–5 years",
+      "apply_url": "https://www.naukri.com/jd/job-listings-ai-python-engineer-ai-engineer-immediate-joiners-are-required-techolution-hyderabad-2-to-5-years-101226040736",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Indeed",
+      "company": "Nio Digital",
+      "title": "Junior AI Developer",
+      "location": "Coimbatore",
+      "experience": "",
+      "apply_url": "https://in.indeed.com/viewjob?jk=f07e187d5f21583f",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Indeed",
+      "company": "Foss Infotech Private Limited",
+      "title": "Odoo Developer (AI Coder)",
+      "location": "Coimbatore",
+      "experience": "",
+      "apply_url": "https://in.indeed.com/viewjob?jk=ec81f91c7cf41dc2",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Indeed",
+      "company": "IPCS Global",
+      "title": "Python & Java Full Stack Developer Trainer",
+      "location": "Coimbatore",
+      "experience": "",
+      "apply_url": "https://in.indeed.com/viewjob?jk=055b2e158e6989da",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Indeed",
+      "company": "BAS Consulting Service",
+      "title": "Full Stack Developer AI",
+      "location": "Coimbatore",
+      "experience": "",
+      "apply_url": "https://in.indeed.com/viewjob?jk=6f657eef25b5748c",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Indeed",
+      "company": "Bosch Group",
+      "title": "Senior Front End Developer - React and AI Augmentation",
+      "location": "Coimbatore",
+      "experience": "",
+      "apply_url": "https://in.indeed.com/viewjob?jk=23760512b0339e32",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    },
+    {
+      "portal": "Indeed",
+      "company": "Lynky AI",
+      "title": "AI Forward Deployed Engineer",
+      "location": "Coimbatore",
+      "experience": "",
+      "apply_url": "https://in.indeed.com/viewjob?jk=ced8894e97798c65",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16"
+    }
+  ],
+  "portal_scan": "2026-12-16"
 }

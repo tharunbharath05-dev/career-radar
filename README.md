@@ -1,17 +1,14 @@
-# Bharath's Career Radar
+# Career Radar
 
-India AI / GenAI / LLM / RAG / FastAPI job dashboard, independent of ChatGPT subscriptions.
+[Open Career Radar](https://tharunbharath05-dev.github.io/career-radar/) · [Portal alerts](https://tharunbharath05-dev.github.io/career-radar/#alerts)
 
-## What this does
-- Displays the 26-job baseline exported 2026-12-15, including published job IDs, official apply URLs, suitability scores and skill gaps.
-- Every day at **08:00 IST**, GitHub Actions polls configured public company job board feeds from Greenhouse, Lever and Ashby, plus India-oriented remote searches through Remotive and Himalayas; new relevant India jobs are appended and deduplicated.
-- **Important:** the export is a historical snapshot, *not* proof that those roles are still open. New jobs are identified as listed by official ATS at last sync (not guaranteed live forever). Missing employer requisition IDs are displayed as "Not published".
-- Progress and Saved changes are stored in your browser (localStorage) and are not synced across devices. Export a CSV to back them up.
+All matches covers AI or Python roles in Bengaluru, Chennai, Hyderabad, Coimbatore and remote roles available in India. All experience levels can appear. The score estimates keyword overlap. Always check eligibility and whether the opening is still active. Full history retains older jobs, including roles outside these filters. Progress stays in the browser. Export CSV to keep a backup.
 
-## Setup
-1. In the repo Settings > Pages > Build and deployment > Source, choose GitHub Actions.
-2. In Settings > Actions > General > Workflow permissions, allow Read and write permissions so the collector can commit data/jobs.json.
-3. In Actions, run Update AI jobs manually once to initialize data/jobs.json. Subsequent runs are scheduled for 02:30 UTC (08:00 IST). GitHub schedules can run late and may be paused after extended inactivity.
-4. Visit https://tharunbharath05-dev.github.io/career-radar/ after the Deploy website run succeeds.
+## Daily updates
 
-The automated search covers the configured company boards plus public remote-job feeds. It cannot guarantee every vacancy across LinkedIn, Naukri, MNCs, startups, and private company career sites. Remote roles may not accept applicants based in India; verify the employer listing. More verified company ATS boards can be added in data/boards.json. No paid API required. It neither applies to jobs nor claims jobs are individually revalidated beyond official board-feed presence. data/jobs.json is canonical once generated. Jobs are kept in history even if absent from later scans; this does not make them active.
+* GitHub Actions schedules the collector at 02:30 UTC (08:00 IST). It reads the boards in data/boards.json, including Himalayas, Jobicy and Remotive. It updates data/collector-jobs.json and deploys Pages. The scheduler can run late.
+* A separate scheduled task checks available public results and job alerts from the 18 sources in data/portals.json. It writes public vacancy facts to data/verified-jobs.json. This step depends on task and connector availability. The public website has no access to accounts. A source count measures matching listings in the dashboard, regardless of age. It does not guarantee a subscription or a complete scan.
+* The jobs array holds employer-verified records. The portal_jobs array holds unverified portal records with portal, company, title, location, experience, apply_url, first_seen and last_seen. Use clean, direct HTTPS vacancy URLs only. The portal_scan field is the latest scan date in India. Check for personal details and redirects before committing. The repository itself is public.
+* scripts/package_pages.py merges these records with data/jobs.json (legacy history), preserves existing tracker keys and writes the public site under _site. Portal listings can also appear under employer listings when the same job has an official posting. Dates measure discovery, not publication by an employer.
+
+Run python3 scripts/test_radar.py and python3 scripts/package_pages.py before deploying. Pages uses GitHub Actions and the collector requires repository contents write access.

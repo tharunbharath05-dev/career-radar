@@ -7,17 +7,63 @@ function key(j){return j.key||j.apply_url||j.company+':'+j.job_id}
 function overrides(){try{return JSON.parse(localStorage.getItem('career-radar-tracker-v1'))||{}}catch{return {}}}
 function change(j,field,value){let all=overrides(),k=key(j);all[k]={...(all[k]||{}),[field]:value};localStorage.setItem('career-radar-tracker-v1',JSON.stringify(all));render();}
 function state(j,field){return overrides()[key(j)]?.[field]??j[field]}
-function updateLocation(){let selected=$('city').value;let cities=[...new Set(jobs.map(j=>j.location).filter(Boolean))].sort();$('city').innerHTML='<option value="">All locations</option>'+cities.map(c=>'<option value="'+escapeHTML(c)+'">'+escapeHTML(c)+'</option>').join('');$('city').value=cities.includes(selected)?selected:'';}
+const views = {
+  matches: 'AI and Python openings in the four selected cities and remote India. Dates show when a listing was first added.',
+  alerts: 'Portal listings may have expired. Check the vacancy and India eligibility on the original site.',
+  employer: 'Official job board feeds and employer listings. Check the last seen date before applying.',
+  history: 'All tracked roles, including older entries outside the current search.'
+};
+let view = 'matches';
+const scoped = () => jobs.filter(j => j.in_scope === true);
+const cityOptions = j => view === 'history' ? [j.location] : j.cities || [];
+function updateLocation(){
+  const selected=$('city').value;
+  const cities=[...new Set(jobs.flatMap(cityOptions).filter(Boolean))].sort();
+  $('city').replaceChildren(new Option('All locations',''),...cities.map(c=>new Option(c,c)));
+  $('city').value=cities.includes(selected)?selected:'';
+}
+function setView(name){
+  view=Object.hasOwn(views,name) ? name : 'matches';
+  if(view!=='alerts') $('portal').value='';
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(view===b.dataset.view)));
+  $('portal').hidden=view==='employer'||view==='history';
+  $('viewInfo').textContent=views[view];
+  updateLocation();
+  render();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+  history.replaceState(null,'','#'+b.dataset.view);
+  setView(b.dataset.view);
+});
+function updateSources(){
+  const rows=scoped();
+  const options=[new Option('All portals','')];
+  for(const a of document.querySelectorAll('.sourceLinks a')){
+    const name=a.dataset.name || a.textContent;
+    a.dataset.name=name;
+    const count=rows.filter(j=>j.portals?.includes(name)).length;
+    a.textContent=name+' · '+count+' ↗';
+    options.push(new Option(name+' ('+count+')',name));
+  }
+  $('portal').replaceChildren(...options);
+}
+function visible(j){
+  if(view==='history')return true;
+  if(!j.in_scope)return false;
+  if(view==='employer')return ['Verified employer listing','Official ATS feed'].includes(j.origin);
+  if(view==='alerts'&&!j.portals?.length)return false;
+  return !$('portal').value || j.portals?.includes($('portal').value);
+}
 function istDate(value=new Date()){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(value);return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');}
 function addedDate(j){let v=j.first_seen||'';if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;let d=new Date(v);return Number.isNaN(d.getTime())?'':istDate(d);}
 function dateMatches(j,filter,today=istDate()){if(!filter)return true;let day=addedDate(j);if(!day)return false;let diff=(Date.parse(today)-Date.parse(day))/86400000;return filter==='today'?diff===0:filter==='yesterday'?diff===1:diff>=0&&diff<Number(filter);}
-function render(){let q=$('search').value.trim().toLowerCase(),cat=$('category').value,city=$('city').value;let filtered=jobs.filter(j=>(!q||[j.title,j.company,j.location,j.job_id,j.role_focus].join(' ').toLowerCase().includes(q))&&(!cat||j.category===cat)&&(!city||j.location===city)&&dateMatches(j,$('dateFilter').value)&&(!$('savedOnly').checked||state(j,'saved')));let sort=$('sort').value;filtered.sort((a,b)=>sort==='company'?a.company.localeCompare(b.company):sort==='new'?(b.first_seen||'').localeCompare(a.first_seen||''):b.fit-a.fit);$('total').textContent=jobs.length;$('priority').textContent=jobs.filter(j=>j.category==='Apply First').length;let discovered=jobs.filter(j=>j.origin!=='CSV baseline');$('new').textContent=discovered.filter(j=>dateMatches(j,'today')).length;$('newCaption').textContent='Added '+istDate()+' (India time)';$('allNew').textContent=discovered.length;$('scanNew').textContent=scanNew??'—';$('feedCoverage').textContent=feedCoverage;$('saved').textContent=jobs.filter(j=>state(j,'saved')).length;$('showing').textContent='('+filtered.length+')';$('empty').hidden=filtered.length>0;
-$('cards').innerHTML=filtered.map(j=>{let k=encodeURIComponent(key(j)),url=safeLink(j.apply_url),status=j.origin==='CSV baseline'?'Baseline · needs recheck':(j.origin==='Official ATS feed'?'Official ATS feed':j.origin)+' · last seen '+(j.last_seen||j.first_seen||'');let steps=['Not started','Applied','Interview','Offer','Rejected'];return '<article class="card"><div class="cardtop"><div><div class="company">'+escapeHTML(j.company)+'</div><h3>'+escapeHTML(j.title)+'</h3></div><div class="fit"><b>'+escapeHTML(j.fit)+'</b><small>FIT / 100</small></div></div><div class="badges"><span class="badge '+(j.category==='Apply First'?'good':'')+'">'+escapeHTML(j.category)+'</span><span class="badge '+(j.origin!=='CSV baseline'?'good':'warn')+'">'+escapeHTML(status)+'</span></div><div class="meta">⌖ '+escapeHTML(j.location||'India')+'　•　'+escapeHTML(j.experience||'Experience not specified')+'</div><div class="id"><b>Job ID:</b> '+escapeHTML(j.job_id||'Not published')+'</div><div class="meta">Added on: '+escapeHTML(addedDate(j)||'Unknown')+'</div><p class="description">'+escapeHTML(j.summary||'See the original job posting for requirements.')+'</p><button class="expand" data-key="'+k+'">Show match analysis + gaps ▾</button><div class="details" id="details-'+k+'" hidden><b>Why it matches:</b><br>'+escapeHTML(j.match||'The fit score uses public role keywords. Check the full requirements.')+'<br><br><b>Gaps / limitations:</b><br>'+escapeHTML(j.gaps||'Not individually assessed. Review experience and required technologies.')+'</div>'+(j.source_url?'<div class="meta">Source: <a href="'+escapeHTML(safeLink(j.source_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(j.origin)+'</a></div>':'')+'<div class="cardfoot"><div><button class="save" data-save="'+k+'">'+(state(j,'saved')?'♥ Saved':'♡ Save')+'</button> <select class="track" data-track="'+k+'">'+steps.map(x=>'<option '+(state(j,'progress')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+(url?'<a class="apply" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">Apply ↗</a>':'<span class="badge warn">No verified link</span>')+'</div></article>';}).join('');
+function render(){let q=$('search').value.trim().toLowerCase(),cat=$('category').value,city=$('city').value;let filtered=jobs.filter(j=>visible(j)&&(!q||[j.title,j.company,j.location,j.job_id,j.role_focus].join(' ').toLowerCase().includes(q))&&(!cat||j.category===cat)&&(!city||cityOptions(j).includes(city))&&dateMatches(j,$('dateFilter').value)&&(!$('savedOnly').checked||state(j,'saved')));let sort=$('sort').value;filtered.sort((a,b)=>sort==='company'?a.company.localeCompare(b.company):sort==='new'?(b.first_seen||'').localeCompare(a.first_seen||''):b.fit-a.fit);const pool=view==='history'?jobs:scoped();$('total').textContent=pool.length;$('priority').textContent=pool.filter(j=>j.category==='Apply First').length;let discovered=pool.filter(j=>j.origin!=='CSV baseline');$('new').textContent=discovered.filter(j=>dateMatches(j,'today')).length;$('newCaption').textContent='Added '+istDate()+' (India time)';$('allNew').textContent=pool.filter(j=>j.portals?.length).length;$('scanNew').textContent=scanNew??'—';$('feedCoverage').textContent=feedCoverage;$('saved').textContent=pool.filter(j=>state(j,'saved')).length;$('showing').textContent='('+filtered.length+')';$('empty').hidden=filtered.length>0;
+$('cards').innerHTML=filtered.map(j=>{let k=encodeURIComponent(key(j)),url=safeLink(j.apply_url),status=j.origin==='CSV baseline'?'Baseline · needs recheck':(j.origin==='Official ATS feed'?'Official ATS feed':j.origin)+' · last seen '+(j.last_seen||j.first_seen||'');let steps=['Not started','Applied','Interview','Offer','Rejected'];return '<article class="card"><div class="cardtop"><div><div class="company">'+escapeHTML(j.company)+'</div><h3>'+escapeHTML(j.title)+'</h3></div><div class="fit"><b>'+escapeHTML(j.fit)+'</b><small>FIT / 100</small></div></div><div class="badges"><span class="badge '+(j.category==='Apply First'?'good':'')+'">'+escapeHTML(j.category)+'</span><span class="badge '+(!j.alert&&j.origin!=='CSV baseline'?'good':'warn')+'">'+escapeHTML(status)+'</span></div><div class="meta">⌖ '+escapeHTML(j.location||'India')+'　•　'+escapeHTML(j.experience||'Experience not specified')+'</div><div class="id"><b>Job ID:</b> '+escapeHTML(j.job_id||'Not published')+'</div><div class="meta">Added on: '+escapeHTML(addedDate(j)||'Unknown')+'</div><p class="description">'+escapeHTML(j.summary||(j.alert?'Portal alert · Check availability and eligibility on the listing.':'See the original job posting for requirements.'))+'</p><button class="expand" data-key="'+k+'">Show match analysis + gaps ▾</button><div class="details" id="details-'+k+'" hidden><b>Why it matches:</b><br>'+escapeHTML(j.match||'The fit score uses public role keywords. Check the full requirements.')+'<br><br><b>Gaps / limitations:</b><br>'+escapeHTML(j.gaps||'Not individually assessed. Review experience and required technologies.')+'</div>'+Object.entries(j.portal_links||{}).map(([name,link])=>'<div class="meta"><a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(safeLink(link))+'">'+escapeHTML(name)+' listing ↗</a></div>').join('')+(j.source_url?'<div class="meta">Source: <a href="'+escapeHTML(safeLink(j.source_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(j.origin)+'</a></div>':'')+'<div class="cardfoot"><div><button class="save" data-save="'+k+'">'+(state(j,'saved')?'♥ Saved':'♡ Save')+'</button> <select class="track" data-track="'+k+'">'+steps.map(x=>'<option '+(state(j,'progress')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+(url?'<a class="apply" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+(j.alert?'View listing':'Apply')+' ↗</a>':'<span class="badge warn">No verified link</span>')+'</div></article>';}).join('');
 document.querySelectorAll('[data-save]').forEach(el=>el.addEventListener('click',()=>{let j=jobs.find(j=>key(j)===decodeURIComponent(el.dataset.save));if(j)change(j,'saved',!state(j,'saved'))}));document.querySelectorAll('[data-track]').forEach(el=>el.addEventListener('change',()=>{let j=jobs.find(j=>key(j)===decodeURIComponent(el.dataset.track));if(j)change(j,'progress',el.value)}));document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('click',()=>{let id='details-'+el.dataset.key;let box=document.getElementById(id);if(box)box.hidden=!box.hidden;}));}
 function toCSV(rows){let hdr=['Rank','Title','Company','Employer Job ID','Location','Experience','Summary','Apply link','Fit /100','Why I match','Missing requirements','Category','Role focus','Checked date','Verification','Progress','Saved'];let vals=rows.map((j,i)=>[i+1,j.title,j.company,j.job_id,j.location,j.experience,j.summary,j.apply_url,j.fit,j.match,j.gaps,j.category,j.role_focus,j.first_seen,j.status,state(j,'progress'),state(j,'saved')?'Yes':'No']);return [hdr,...vals].map(row=>row.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');}
 $('export').onclick=()=>{let blob=new Blob(['\ufeff'+toCSV(jobs)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Career_Radar_Backup_'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href)};
-$('import').onchange=async e=>{let f=e.target.files[0];if(!f)return;let r=parseCSV(await f.text());if(!r.length){alert('No jobs found in file');return;}jobs=baseline(r);scanNew=null;feedCoverage='Imported CSV; no automatic scan metadata';imported=true;lastSync='Imported CSV locally · not uploaded to GitHub';$('notice').textContent=lastSync;updateLocation();render();};
-['search','category','city','sort','savedOnly','dateFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+$('import').onchange=async e=>{let f=e.target.files[0];if(!f)return;let r=parseCSV(await f.text());if(!r.length){alert('No jobs found in file');return;}jobs=baseline(r);scanNew=null;feedCoverage='Imported CSV; no automatic scan metadata';imported=true;lastSync='Imported CSV locally · not uploaded to GitHub';$('notice').textContent=lastSync;updateSources();setView('history');};
+['portal','search','category','city','sort','savedOnly','dateFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 async function init() {
   const response = await fetch('./data/jobs.json', {cache: 'no-store'});
   if (!response.ok) throw Error('Unable to load the published job feed');
@@ -27,11 +73,13 @@ async function init() {
   const failed = feed.sources_failed || [];
   feedCoverage = (feed.sources_ok ?? 0) + ' / ' + (feed.sources_total ?? '?') + ' automatic feeds checked. ' +
     (failed.length ? 'Failed: ' + failed.join('; ') : 'No reported feed failures.');
-  lastSync = 'Last automatic feed scan: ' + (feed.updated_at || 'unknown') +
+  const stamp = feed.updated_at ? new Date(feed.updated_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' IST' : 'unknown';
+  lastSync = 'Automatic feeds · ' + stamp +
     ' · ' + (feed.sources_ok ?? 0) + ' feeds loaded';
   $('notice').textContent = lastSync + ' · Employer links may change';
   $('sync').textContent = lastSync;
-  updateLocation();
-  render();
+  if(feed.portal_scan) $('notice').textContent='Portal scan · '+feed.portal_scan+' IST  /  '+lastSync;
+  updateSources();
+  setView(location.hash.slice(1));
 }
 init().catch(e=>{$('notice').textContent='Unable to load job data: '+e.message;});
