@@ -37,6 +37,23 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(locations("Chennai or Bangalore"), ["Bengaluru","Chennai"])
         self.assertLess(fit_score("Senior Python Engineer", "FastAPI, Azure, RAG"), 70)
 
+    def test_verified_facts_and_closed_history(self):
+        row = dict(company="Example", title="Data Scientist", location="Bengaluru",
+                   job_id="R1", experience="1–3 years",
+                   apply_url="https://jobs.lever.co/example/abc",
+                   first_seen="2026-12-16", verified_on="2026-12-17",
+                   posted_on="2026-12-15", summary="Python and machine learning")
+        closure = dict(company="Example", job_id="R1", closed_on="2026-12-17")
+        job, = merge_jobs({}, {}, {"jobs": [row], "closed_jobs": [closure]})
+        self.assertEqual(job["summary"], "Python and machine learning")
+        self.assertEqual(job["ats"], "Lever")
+        self.assertEqual(job["posted_on"], "2026-12-15")
+        self.assertTrue(job["in_scope"])
+        self.assertTrue(job["closed"])
+        row["verified_on"] = "2026-12-18"
+        job, = merge_jobs({}, {}, {"jobs": [row], "closed_jobs": [closure]})
+        self.assertFalse(job.get("closed"))
+
     def test_private_links(self):
         direct = self.row["apply_url"]
         self.assertEqual(public_url(direct+"&utm_campaign=x"), direct)
