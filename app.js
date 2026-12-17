@@ -87,7 +87,9 @@ async function init() {
   const feed = await response.json();
   jobs = feed.jobs || [];
   scoutSuggestions();
-  scanNew = feed.new_jobs ?? null;
+  scanNew = feed.ats_scan
+    ? jobs.filter(j=>freshEmployer(j)&&roleState(j)==='match'&&addedDate(j)===feed.ats_scan).length
+    : feed.new_jobs ?? null;
   const failed = feed.sources_failed || [];
   feedCoverage = (feed.sources_ok ?? 0) + ' / ' + (feed.sources_total ?? '?') + ' published feeds checked. ' +
     (failed.length ? 'Failed: ' + failed.join('; ') : 'No reported feed failures.');
