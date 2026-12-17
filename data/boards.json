@@ -1,55 +1,5 @@
 [
   {
-    "ats": "ashby",
-    "slug": "sarvam",
-    "company": "Sarvam AI"
-  },
-  {
-    "ats": "ashby",
-    "slug": "bolna",
-    "company": "Bolna AI"
-  },
-  {
-    "ats": "ashby",
-    "slug": "sycamore",
-    "company": "Sycamore"
-  },
-  {
-    "ats": "ashby",
-    "slug": "trailhq",
-    "company": "Trail"
-  },
-  {
-    "ats": "ashby",
-    "slug": "handshake",
-    "company": "Handshake"
-  },
-  {
-    "ats": "ashby",
-    "slug": "openai",
-    "company": "OpenAI"
-  },
-  {
-    "ats": "lever",
-    "slug": "brillio-2",
-    "company": "Brillio"
-  },
-  {
-    "ats": "greenhouse",
-    "slug": "rubrik",
-    "company": "Rubrik"
-  },
-  {
-    "ats": "greenhouse",
-    "slug": "okta",
-    "company": "Okta"
-  },
-  {
-    "ats": "greenhouse",
-    "slug": "databricks",
-    "company": "Databricks"
-  },
-  {
     "ats": "remotive",
     "slug": "all",
     "company": "Remotive"
@@ -63,35 +13,5 @@
     "ats": "jobicy",
     "slug": "remote-engineering",
     "company": "Jobicy"
-  },
-  {
-    "ats": "lever",
-    "slug": "aeratechnology",
-    "company": "Aera Technology"
-  },
-  {
-    "ats": "lever",
-    "slug": "mindtickle",
-    "company": "Mindtickle"
-  },
-  {
-    "ats": "lever",
-    "slug": "safe",
-    "company": "Safe Security"
-  },
-  {
-    "ats": "lever",
-    "slug": "100ms",
-    "company": "100ms"
-  },
-  {
-    "ats": "greenhouse",
-    "slug": "lynxanalytics",
-    "company": "Lynx Analytics"
-  },
-  {
-    "ats": "ashby",
-    "slug": "uptimeai",
-    "company": "UptimeAI"
   }
 ]
