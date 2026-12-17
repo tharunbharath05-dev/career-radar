@@ -8,15 +8,20 @@ function overrides(){try{return JSON.parse(localStorage.getItem('career-radar-tr
 function change(j,field,value){let all=overrides(),k=key(j);all[k]={...(all[k]||{}),[field]:value};localStorage.setItem('career-radar-tracker-v1',JSON.stringify(all));render();}
 function state(j,field){return overrides()[key(j)]?.[field]??j[field]}
 const views = {
+ saved:'Saved jobs not yet applied for.', applied:'Your submitted applications.', interview:'Your interviews.', offer:'Your offers.', rejected:'Your rejected applications.',
   review: 'Recent employer openings with unclear experience requirements. Confirm eligibility on the original page.',
   scan: 'Matches from the last search in this browser. Check the source date and availability before applying.',
-  matches: 'Recent employer-verified AI, data science and Python roles accepting candidates with 0–2 years of experience. Wider ranges are included when the minimum fits.',
+  matches: 'Recent job portal openings matching your experience. Check availability before applying.',
   alerts: 'Portal listings may have expired. Check the vacancy and India eligibility on the original site.',
   employer: 'Official job board feeds and employer listings. Check the last seen date before applying.',
   history: 'All tracked roles, including older entries outside the current search.'
 };
+let portalCoverage={};
 let view = 'matches', latestKeys=new Set();
-const scoped = () => jobs.filter(j => freshEmployer(j) && roleState(j)==='match');
+const scoped = () => jobs.filter(j => portalJob(j) && !j.closed && recentlySeen(j) && roleState(j)==='match' && !tracked(j));
+function tracked(j){return ['Applied','Interview','Offer','Rejected'].includes(state(j,'progress'))}
+function portalJob(j){return !!(j.portals?.length || /^(Himalayas|Jobicy|Remotive) feed$/.test(j.origin||''))}
+function portalLink(j){return Object.values(j.portal_links||{}).find(safeLink)||j.apply_url}
 const cityOptions = j => view === 'history' ? [j.location] : j.cities || [];
 function updateLocation(){
   const selected=$('city').value;
@@ -38,7 +43,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   setView(b.dataset.view);
 });
 function updateSources(){
-  const rows=jobs.filter(j=>recentlySeen(j)&&!j.closed&&roleState(j)==='match');
+  const rows=jobs.filter(j=>portalJob(j)&&recentlySeen(j)&&!j.closed&&roleState(j)==='match');
   const options=[new Option('All portals','')];
   for(const a of document.querySelectorAll('.sourceLinks a')){
     const name=a.dataset.name || a.textContent;
@@ -48,15 +53,20 @@ function updateSources(){
     options.push(new Option(name+' ('+count+')',name));
   }
   $('portal').replaceChildren(...options);
+  const monitor=$('portalMonitor'); if(monitor){monitor.replaceChildren(...options.slice(1).map(o=>{const p=document.createElement('p');const found=jobs.filter(j=>j.portals?.includes(o.value));const dates=found.map(j=>j.last_seen||j.first_seen||'').sort();p.textContent=o.text+' | Latest listing seen: '+(dates.at(-1)||'Unknown')+' | Live fetch status: '+(portalCoverage[o.value]?JSON.stringify(portalCoverage[o.value]):'Not reported');return p;}));}
 }
 function visible(j){
-  if(view==='history')return true;
-  if(j.closed)return false;
-  if(view==='review')return freshEmployer(j)&&roleState(j)==='review';
-  if(roleState(j)!=='match')return false;
-  if(view==='scan')return latestKeys.has(key(j))&&recentlySeen(j)&&(!$('portal').value||j.portals?.includes($('portal').value));
-  if(view==='alerts')return recentlySeen(j)&&j.portals?.length&&(!$('portal').value||j.portals.includes($('portal').value));
-  return freshEmployer(j)&&(!$('portal').value||j.portals?.includes($('portal').value));
+ const stages={applied:'Applied',interview:'Interview',offer:'Offer',rejected:'Rejected'};
+ if(stages[view])return state(j,'progress')===stages[view];
+ if(tracked(j))return false;
+ if(!portalJob(j))return false;
+ if(view==='saved')return !!state(j,'saved');
+ if(view==='history')return j.closed||!recentlySeen(j);
+ if(j.closed||!recentlySeen(j))return false;
+ if($('portal').value&&!j.portals?.includes($('portal').value))return false;
+ if(view==='review')return roleState(j)==='review';
+ if(roleState(j)!=='match')return false;
+ return view!=='scan'||latestKeys.has(key(j));
 }
 function istDate(value=new Date()){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(value);return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');}
 function recentlySeen(j){
@@ -75,7 +85,7 @@ function freshEmployer(j){
 function addedDate(j){let v=j.first_seen||'';if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;let d=new Date(v);return Number.isNaN(d.getTime())?'':istDate(d);}
 function dateMatches(j,filter,today=istDate()){if(!filter)return true;let day=addedDate(j);if(!day)return false;let diff=(Date.parse(today)-Date.parse(day))/86400000;return filter==='today'?diff===0:filter==='yesterday'?diff===1:diff>=0&&diff<Number(filter);}
 function render(){let q=$('search').value.trim().toLowerCase(),cat=$('category').value,city=$('city').value;let filtered=jobs.filter(j=>visible(j)&&(!q||[j.title,j.company,j.location,j.job_id,j.role_focus].join(' ').toLowerCase().includes(q))&&(!cat||priorityCategory(j)===cat)&&(!city||cityOptions(j).includes(city))&&dateMatches(j,$('dateFilter').value)&&(!$('savedOnly').checked||state(j,'saved')));let sort=$('sort').value;filtered.sort((a,b)=>sort==='company'?a.company.localeCompare(b.company):sort==='new'?(b.first_seen||'').localeCompare(a.first_seen||''):(['Apply First','Good Match','Stretch'].indexOf(priorityCategory(a))-['Apply First','Good Match','Stretch'].indexOf(priorityCategory(b))||b.fit-a.fit));const pool=view==='history'?jobs:scoped();$('total').textContent=pool.length;$('priority').textContent=pool.filter(j=>priorityCategory(j)==='Apply First').length;let discovered=pool.filter(j=>j.origin!=='CSV baseline');$('new').textContent=discovered.filter(j=>dateMatches(j,'today')).length;$('newCaption').textContent='Added '+istDate()+' (India time)';$('allNew').textContent=jobs.filter(j=>!j.closed&&recentlySeen(j)&&roleState(j)==='match'&&j.portals?.length).length;$('scanNew').textContent=scanNew??'—';$('feedCoverage').textContent=feedCoverage;$('saved').textContent=pool.filter(j=>state(j,'saved')).length;$('showing').textContent='('+filtered.length+')';$('empty').hidden=filtered.length>0;
-$('cards').innerHTML=filtered.map(j=>{let k=encodeURIComponent(key(j)),url=safeLink(j.apply_url),status=j.closed?'Closed · '+(j.closed_on||''):j.origin==='CSV baseline'?'Baseline · needs recheck':(j.ats||j.origin)+' · last seen '+(j.last_seen||j.first_seen||'');let steps=['Not started','Applied','Interview','Offer','Rejected'];return '<article class="card"><div class="cardtop"><div><div class="company">'+escapeHTML(j.company)+'</div><h3>'+escapeHTML(j.title)+'</h3></div><div class="fit"><b>'+escapeHTML(j.fit)+'</b><small>FIT / 100</small></div></div><div class="badges"><span class="badge '+(priorityCategory(j)==='Apply First'?'good':'')+'">'+escapeHTML(priorityCategory(j))+'</span><span class="badge '+(!j.closed&&!j.alert&&j.origin!=='CSV baseline'?'good':'warn')+'">'+escapeHTML(status)+'</span></div><div class="meta">⌖ '+escapeHTML(j.location||'India')+'　•　'+escapeHTML(j.experience||'Experience not specified')+'</div><div class="id"><b>Job ID:</b> '+escapeHTML(j.job_id||'Not published')+'</div><div class="meta">Posted: '+escapeHTML(j.posted_on||'Unknown')+' · Added: '+escapeHTML(addedDate(j)||'Unknown')+'</div><p class="description">'+escapeHTML(j.summary||(j.alert?'Portal alert · Check availability and eligibility on the listing.':'See the original job posting for requirements.'))+'</p><button class="expand" data-key="'+k+'">Show match analysis + gaps ▾</button><div class="details" id="details-'+k+'" hidden><b>Why it matches:</b><br>'+escapeHTML(j.match||'The fit score uses public role keywords. Check the full requirements.')+'<br><br><b>Gaps / limitations:</b><br>'+escapeHTML(j.gaps||'Not individually assessed. Review experience and required technologies.')+'</div>'+Object.entries(j.portal_links||{}).map(([name,link])=>'<div class="meta"><a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(safeLink(link))+'">'+escapeHTML(name)+' listing ↗</a></div>').join('')+(j.source_url?'<div class="meta">Source: <a href="'+escapeHTML(safeLink(j.source_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(j.origin)+'</a></div>':'')+'<div class="cardfoot"><div><button class="save" data-save="'+k+'">'+(state(j,'saved')?'♥ Saved':'♡ Save')+'</button> <select class="track" data-track="'+k+'">'+steps.map(x=>'<option '+(state(j,'progress')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+(url&&!j.closed?'<a class="apply" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+(j.alert?'View listing':'Apply')+' ↗</a>':'<span class="badge warn">No verified link</span>')+'</div></article>';}).join('');
+$('cards').innerHTML=filtered.map(j=>{let k=encodeURIComponent(key(j)),url=safeLink(portalJob(j)?portalLink(j):j.apply_url),status=j.closed?'Closed · '+(j.closed_on||''):j.origin==='CSV baseline'?'Baseline · needs recheck':(j.portals?.join(', ')||j.origin)+' · last seen '+(j.last_seen||j.first_seen||'');let steps=['Not started','Applied','Interview','Offer','Rejected'];return '<article class="card"><div class="cardtop"><div><div class="company">'+escapeHTML(j.company)+'</div><h3>'+escapeHTML(j.title)+'</h3></div><div class="fit"><b>'+escapeHTML(j.fit)+'</b><small>FIT / 100</small></div></div><div class="badges"><span class="badge '+(priorityCategory(j)==='Apply First'?'good':'')+'">'+escapeHTML(priorityCategory(j))+'</span><span class="badge '+(!j.closed&&!j.alert&&j.origin!=='CSV baseline'?'good':'warn')+'">'+escapeHTML(status)+'</span></div><div class="meta">⌖ '+escapeHTML(j.location||'India')+'　•　'+escapeHTML(j.experience||'Experience not specified')+'</div><div class="id"><b>Job ID:</b> '+escapeHTML(j.job_id||'Not published')+'</div><div class="meta">Posted: '+escapeHTML(j.posted_on||'Unknown')+' · Added: '+escapeHTML(addedDate(j)||'Unknown')+'</div><p class="description">'+escapeHTML(j.summary||(j.alert?'Portal alert · Check availability and eligibility on the listing.':'See the original job posting for requirements.'))+'</p><button class="expand" data-key="'+k+'">Show match analysis + gaps ▾</button><div class="details" id="details-'+k+'" hidden><b>Why it matches:</b><br>'+escapeHTML(j.match||'The fit score uses public role keywords. Check the full requirements.')+'<br><br><b>Gaps / limitations:</b><br>'+escapeHTML(j.gaps||'Not individually assessed. Review experience and required technologies.')+'</div>'+Object.entries(j.portal_links||{}).map(([name,link])=>'<div class="meta"><a target="_blank" rel="noopener noreferrer" href="'+escapeHTML(safeLink(link))+'">'+escapeHTML(name)+' listing ↗</a></div>').join('')+(j.source_url?'<div class="meta">Source: <a href="'+escapeHTML(safeLink(j.source_url))+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(j.origin)+'</a></div>':'')+'<div class="cardfoot"><div><button class="save" data-save="'+k+'">'+(state(j,'saved')?'♥ Saved':'♡ Save')+'</button> <select class="track" data-track="'+k+'">'+steps.map(x=>'<option '+(state(j,'progress')===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'+(url&&!j.closed?'<a class="apply" href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+(j.alert?'View listing':'Apply')+' ↗</a>':'<span class="badge warn">No verified link</span>')+'</div></article>';}).join('');
 document.querySelectorAll('[data-save]').forEach(el=>el.addEventListener('click',()=>{let j=jobs.find(j=>key(j)===decodeURIComponent(el.dataset.save));if(j)change(j,'saved',!state(j,'saved'))}));document.querySelectorAll('[data-track]').forEach(el=>el.addEventListener('change',()=>{let j=jobs.find(j=>key(j)===decodeURIComponent(el.dataset.track));if(j)change(j,'progress',el.value)}));document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('click',()=>{let id='details-'+el.dataset.key;let box=document.getElementById(id);if(box)box.hidden=!box.hidden;}));}
 function toCSV(rows){let hdr=['Rank','Title','Company','Employer Job ID','Location','Experience','Summary','Apply link','Fit /100','Why I match','Missing requirements','Category','Role focus','Checked date','Verification','Progress','Saved'];let vals=rows.map((j,i)=>[i+1,j.title,j.company,j.job_id,j.location,j.experience,j.summary,j.apply_url,j.fit,j.match,j.gaps,j.category,j.role_focus,j.first_seen,j.status,state(j,'progress'),state(j,'saved')?'Yes':'No']);return [hdr,...vals].map(row=>row.map(x=>'"'+String(x??'').replace(/^(?=[=+@\-\t\r])/,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');}
 $('export').onclick=()=>{let blob=new Blob(['\ufeff'+toCSV(jobs)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Career_Radar_Backup_'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(a.href)};
@@ -99,11 +109,11 @@ async function init() {
   $('notice').textContent = lastSync + ' · Employer links may change';
   $('sync').textContent = lastSync;
   if(feed.portal_scan) $('notice').textContent='Portal scan · '+feed.portal_scan+' IST  /  '+lastSync;
-  if(feed.ats_scan) $('notice').textContent='Employer scan · '+feed.ats_scan+' IST  /  '+lastSync;
-  const coverage=feed.ats_coverage||{};
+  
+  const coverage=portalCoverage=feed.portal_coverage||{};
   $('atsCoverage').textContent=Object.keys(coverage).length
     ? Object.entries(coverage).map(([name,result])=>name+': '+result).join(' · ')
-    : 'Employer source coverage will appear after the next daily scan.';
+    : 'Per-portal fetch status is not yet published. Counts below are stored matches, not proof of live access.';
   restoreScan();
   updateSources();
   setView(location.hash.slice(1));
@@ -399,7 +409,7 @@ scoutSuggestions();
 
 // Keep company names in the fragment, which is not sent to the static host.
 feedReady.then(()=>{
-  if(scoutRun||!location.hash.startsWith('#company='))return;
+  return;
   let name;
   try{name=decodeURIComponent(location.hash.slice(9)).trim()}catch{return}
   if(!name||name.length>90||!employerId(name))return;
@@ -612,15 +622,15 @@ async function searchLinked(){
     const labels=['Sarvam AI','Bolna AI','Sycamore','Trail','Handshake','OpenAI','Brillio','Rubrik','Okta','Databricks',
       'Aera Technology','Mindtickle','Safe Security','100ms','Lynx Analytics','UptimeAI'];
     const employers=[...new Set([...labels,...Object.values(siteIndexes),'Accenture'])];
-    const tasks=[...remoteNames,...employers],report=[],matches=[];
-    const cached=j=>!j.closed&&recentlySeen(j)&&roleState(j)!=="excluded"&&safeLink(j.apply_url);
+    const tasks=[...remoteNames],report=[],matches=[];
+    const cached=j=>portalJob(j)&&!j.closed&&recentlySeen(j)&&roleState(j)!=="excluded"&&safeLink(j.apply_url);
     const previousRoles=archive.filter(cached);
     for(const name of names.filter(n=>!remoteNames.includes(n))){
       const rows=previousRoles.filter(j=>j.portals?.includes(name));
       report.push([name,rows.length?(feed?'Published alerts':'Local records'):'No records',rows.filter(j=>roleState(j)==='match').length]);
       matches.push(...rows);
     }
-    matches.push(...previousRoles.filter(j=>j.origin==='Verified employer listing'&&!employers.some(n=>employerId(n)===employerId(j.company))));
+    
     progress.max=tasks.length;progress.value=0;progress.hidden=false;
     let cursor=0;
     async function worker(){
