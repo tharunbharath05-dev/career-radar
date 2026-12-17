@@ -19,7 +19,7 @@ INDIA = re.compile(r"\bindia\b", re.I)
 TARGET = re.compile(
     r"\b(ai|a\.i|gen[ -]?ai|artificial intelligence|machine[ -]learning|ml|mlops|"
     r"llms?|large language models?|nlp|deep learning|computer vision|agentic|"
-    r"rag|retrieval[ -]augmented|python(?:[23])?|fastapi|django|flask|pytorch)\b", re.I
+    r"rag|retrieval[ -]augmented|python(?:[23])?|fastapi|django|flask|pytorch|data scien(?:ce|tist)|data analy(?:st|tics))\b", re.I
 )
 ENGINEERING = re.compile(r"\b(engineer|developer|programmer|scientist|backend|software)\b", re.I)
 CORE_SKILL = re.compile(r"\b(python|fastapi|django|pytorch|genai|llms?|machine learning)\b", re.I)
