@@ -92,6 +92,20 @@ def posting_keys(job):
     yield ("role", company, title, location)
 
 
+def ats_name(url):
+    host = (urlsplit(url).hostname or "").lower()
+    domains = {
+        "greenhouse.io": "Greenhouse", "lever.co": "Lever", "ashbyhq.com": "Ashby",
+        "myworkdayjobs.com": "Workday", "workable.com": "Workable",
+        "smartrecruiters.com": "SmartRecruiters", "icims.com": "iCIMS",
+        "jobvite.com": "Jobvite", "recruitee.com": "Recruitee", "applytojob.com": "JazzHR",
+    }
+    for domain, name in domains.items():
+        if host == domain or host.endswith("." + domain):
+            return name
+    return ""
+
+
 def public_job(job, *, verified=False):
     url = public_url(job.get("apply_url"))
     origin = "Verified employer listing" if verified else feed_origin(job)
@@ -102,7 +116,7 @@ def public_job(job, *, verified=False):
 
     # The legacy shortlist can contain private assessments. Use public job fields
     # for display and recompute the score using the same keyword rubric as the collector.
-    summary = "" if verified or origin == "CSV baseline" else (job.get("summary") or "")
+    summary = "" if origin == "CSV baseline" else (job.get("summary") or "")[:620]
     score = fit_score(job["title"], summary)
     key = job.get("key")
     if verified:
@@ -121,6 +135,8 @@ def public_job(job, *, verified=False):
         "first_seen": job.get("first_seen") or "",
         "last_seen": job.get("verified_on" if verified else "last_seen") or job.get("first_seen") or "",
         "origin": origin,
+        "posted_on": job.get("posted_on") or "",
+        "ats": job.get("ats") or ats_name(url),
         "fit": score,
         "category": "Apply First" if score >= 85 else "Good Match" if score >= 70 else "Stretch",
         "role_focus": "AI / Python Engineering",
@@ -170,6 +186,15 @@ def merge_jobs(legacy, collector, verified):
         job.update(in_scope=True, cities=locations(job["location"]))
         by_key[job["key"]] = job
         by_posting.update((posting, job["key"]) for posting in postings)
+    for closure in verified.get("closed_jobs", []):
+        closed_on = date.fromisoformat(closure["closed_on"]).isoformat()
+        company = closure["company"].casefold().strip()
+        job_id = closure.get("job_id", "").casefold()
+        for job in by_key.values():
+            same_id = job_id and job_id != "not published" and job["company"].casefold().strip() == company and job["job_id"].casefold() == job_id
+            same_url = closure.get("apply_url") and public_url(closure["apply_url"]) == job["apply_url"]
+            if (same_id or same_url) and (job["last_seen"] or "") <= closed_on:
+                job.update(closed=True, closed_on=closed_on)
     return list(by_key.values())
 
 
@@ -258,6 +283,9 @@ def main():
     metadata["sources_failed"] = [source.partition(":")[0] for source in scan.get("sources_failed", [])]
     if verified.get("portal_scan"):
         metadata["portal_scan"] = date.fromisoformat(verified["portal_scan"]).isoformat()
+    if verified.get("ats_scan"):
+        metadata["ats_scan"] = date.fromisoformat(verified["ats_scan"]).isoformat()
+        metadata["ats_coverage"] = verified.get("ats_coverage", {})
     metadata["jobs"] = merge_jobs(legacy, collector, verified)
     output = ROOT / "_site"
     (output / "data").mkdir(parents=True, exist_ok=True)
