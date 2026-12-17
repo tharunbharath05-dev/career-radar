@@ -60,7 +60,7 @@ def get_json(url):
 def fit_score(title, description):
     t = (title+" "+description[:3000]).lower()
     score = 58
-    for pattern, points in [(r"\bpython\b",10),(r"\bfastapi\b",10),(r"\b(rag|retrieval.augmented)\b",9),(r"\b(mcp|agentic|agents)\b",9),(r"\b(azure|cosmos db)\b",6),(r"\b(llm|genai|generative ai)\b",8),(r"\b(api|backend)\b",5)]:
+    for pattern, points in [(r"\bpython\b",10),(r"\bfastapi\b",10),(r"\b(rag|retrieval.augmented)\b",9),(r"\b(mcp|agentic|agents?)\b",9),(r"\b(azure|cosmos db)\b",6),(r"\b(llms?|large language models?|genai|generative ai)\b",8),(r"\b(machine learning|ml|data science|data scientist)\b",6),(r"\b(api|backend)\b",5)]:
         if re.search(pattern,t): score+=points
     if re.search(r"\b(senior|sr|staff|principal|manager|architect|director|lead|head)\b", title, re.I):
         return min(69,score)
