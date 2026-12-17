@@ -29,6 +29,71 @@
       "apply_url": "https://www.newstreettech.com/careers/software-engineer-backend",
       "first_seen": "2026-12-16",
       "verified_on": "2026-12-16"
+    },
+    {
+      "company": "Amazon",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "job_id": "10627624",
+      "location": "Bengaluru",
+      "experience": "1+ years software development or technical support",
+      "apply_url": "https://www.amazon.jobs/en/jobs/10627624/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "posted_on": "2026-12-14",
+      "ats": "Official career page",
+      "summary": "Experience with LLMs and NLP; operate and maintain agent workflows for compliance document validation, troubleshoot OCR and document extraction, tune configurations and automate recurring support processes.",
+      "first_seen": "2026-12-17",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "company": "Digital Green",
+      "title": "Associate AI Engineer",
+      "job_id": "Not published",
+      "location": "Bengaluru",
+      "experience": "1–4 years relevant experience",
+      "apply_url": "https://digitalgreen.applytojob.com/apply/Wtd9i7fv2k/Associate-AI-Engineer",
+      "posted_on": "2026-11-03",
+      "ats": "JazzHR",
+      "summary": "Develop Python and LLM applications for FarmerChat, use MCP and agentic workflows, maintain embeddings and vector stores, and evaluate model outputs.",
+      "first_seen": "2026-12-17",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "company": "GoTymeX",
+      "title": "Credit Data Scientist (Credit Analytics) - Bengaluru",
+      "job_id": "Not published",
+      "location": "Bengaluru (Hybrid)",
+      "experience": "2–4 years credit analytics / lending data science",
+      "apply_url": "https://jobs.workable.com/view/ijMFDaaPeJiTcqEbc3rMLF/hybrid-credit-data-scientist-(credit-analytics)---bengaluru-in-bengaluru-at-gotymex",
+      "posted_on": "2026-12-15",
+      "ats": "Workable",
+      "summary": "Feature engineering, statistical modelling, predictive model evaluation and credit analytics. Requires Python or SQL and experience in lending or credit risk.",
+      "first_seen": "2026-12-17",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "company": "Nielsen",
+      "title": "AI / ML Data Scientist I",
+      "job_id": "Not published",
+      "location": "Bengaluru",
+      "experience": "1–2 years professional data science or quantitative role experience",
+      "apply_url": "https://jobs.smartrecruiters.com/TheNielsenCompany/3743990017299276-ai-ml-data-scientist-i",
+      "posted_on": "2026-12-08",
+      "ats": "SmartRecruiters",
+      "summary": "Data science and applied machine learning engineering. Requires professional quantitative experience and technical ML skills.",
+      "first_seen": "2026-12-17",
+      "verified_on": "2026-12-17"
+    },
+    {
+      "company": "100ms",
+      "title": "AI Engineer – AI Agents (Healthcare)",
+      "job_id": "Not published",
+      "location": "Bengaluru (On-site)",
+      "experience": "2–5 years software engineering; 1–2 years AI-backed products",
+      "apply_url": "https://jobs.lever.co/100ms/4c9f19c7-4432-4394-ba93-167319c68adc",
+      "posted_on": "2025-11-20",
+      "ats": "Lever",
+      "summary": "Build and evaluate LLM-powered agents, improve retrieval and prompting, measure regressions, and develop automated monitoring and model tooling in Python or JavaScript.",
+      "first_seen": "2026-12-17",
+      "verified_on": "2026-12-17"
     }
   ],
   "portal_jobs": [
@@ -173,5 +238,28 @@
       "last_seen": "2026-12-16"
     }
   ],
-  "portal_scan": "2026-12-16"
+  "portal_scan": "2026-12-16",
+  "closed_jobs": [
+    {
+      "company": "Ecolab",
+      "job_id": "R00308714",
+      "closed_on": "2026-12-17",
+      "apply_url": "https://jobs.ecolab.com/global/en/job/R00308714/Associate-AI-Engineer"
+    }
+  ],
+  "ats_scan": "2026-12-17",
+  "ats_coverage": {
+    "Greenhouse": "Checked Capco; senior lead responsibilities excluded",
+    "Lever": "100ms confirmed open; 2+ years stretch",
+    "Ashby": "UptimeAI rechecked open; Metaforms requires 4+ years",
+    "Workday": "KLA and BMS checked; experience above target",
+    "Workable": "GoTymeX confirmed open; 2+ years stretch",
+    "SmartRecruiters": "Nielsen confirmed open",
+    "iCIMS": "Independent daily scan pending",
+    "Jobvite": "Independent daily scan pending",
+    "Recruitee": "Independent daily scan pending",
+    "JazzHR": "Digital Green confirmed open",
+    "OpeningsFirst": "Discovery searched; several original URLs withheld",
+    "Firecrawl": "Employer listing checks completed for selected candidates"
+  }
 }
