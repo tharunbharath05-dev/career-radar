@@ -1,7 +1,7 @@
 {
   "new_jobs": 0,
   "refreshed_jobs": 61,
-  "updated_at": "2026-12-26T07:23:46.002858+00:00",
+  "updated_at": "2026-12-26T07:41:08.384135+00:00",
   "returned_jobs": 61,
   "jobs": [
     {
@@ -1744,21 +1744,6 @@
       "detail": "Bounded keyword scan; no completeness guarantee",
       "new": 0
     },
-    "Freehire": {
-      "state": "Checked",
-      "count": 35,
-      "returned": 80,
-      "queries": 4,
-      "rejections": {
-        "role mismatch": 7,
-        "senior": 15,
-        "experience exceeds 3 years": 20,
-        "remote": 1,
-        "non-India/unknown location": 1
-      },
-      "detail": "Bounded keyword scan; no completeness guarantee",
-      "new": 0
-    },
     "Cutshort": {
       "state": "Checked",
       "count": 1,
@@ -1781,6 +1766,21 @@
       "queries": 4,
       "rejections": {
         "role mismatch": 3
+      },
+      "detail": "Bounded keyword scan; no completeness guarantee",
+      "new": 0
+    },
+    "Freehire": {
+      "state": "Checked",
+      "count": 35,
+      "returned": 80,
+      "queries": 4,
+      "rejections": {
+        "role mismatch": 7,
+        "senior": 15,
+        "experience exceeds 3 years": 20,
+        "remote": 1,
+        "non-India/unknown location": 1
       },
       "detail": "Bounded keyword scan; no completeness guarantee",
       "new": 0
@@ -1833,25 +1833,14 @@
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
-    "Greenhouse · Lynx Analytics": {
+    "Lever · Mindtickle": {
       "state": "Checked",
-      "count": 1,
-      "returned": 9,
+      "count": 0,
+      "returned": 17,
       "rejections": {
-        "senior": 1,
         "experience exceeds 3 years": 1,
-        "role mismatch": 1,
-        "non-India/unknown location": 5
-      },
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Ashby · UptimeAI": {
-      "state": "Checked",
-      "count": 1,
-      "returned": 29,
-      "rejections": {
-        "remote": 28
+        "role mismatch": 15,
+        "remote": 1
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
@@ -1864,6 +1853,16 @@
         "role mismatch": 41,
         "experience exceeds 3 years": 1,
         "remote": 1
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Ashby · UptimeAI": {
+      "state": "Checked",
+      "count": 1,
+      "returned": 29,
+      "rejections": {
+        "remote": 28
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
@@ -1901,6 +1900,19 @@
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
+    "Greenhouse · Lynx Analytics": {
+      "state": "Checked",
+      "count": 1,
+      "returned": 9,
+      "rejections": {
+        "senior": 1,
+        "experience exceeds 3 years": 1,
+        "role mismatch": 1,
+        "non-India/unknown location": 5
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
     "Ashby · Handshake": {
       "state": "Checked",
       "count": 0,
@@ -1910,18 +1922,6 @@
         "remote": 19,
         "role mismatch": 6,
         "senior": 1
-      },
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Lever · Mindtickle": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 17,
-      "rejections": {
-        "experience exceeds 3 years": 1,
-        "role mismatch": 15,
-        "remote": 1
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
