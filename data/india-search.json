@@ -1,8 +1,8 @@
 {
-  "new_jobs": 53,
-  "refreshed_jobs": 13,
-  "updated_at": "2026-12-26T07:19:05.168476+00:00",
-  "returned_jobs": 66,
+  "new_jobs": 0,
+  "refreshed_jobs": 23,
+  "updated_at": "2026-12-26T07:21:14.702377+00:00",
+  "returned_jobs": 23,
   "jobs": [
     {
       "key": "india:7629083ebf6f4ec5b0ae",
@@ -165,91 +165,11 @@
       "status": "Returned by portal; verify vacancy and requirements"
     },
     {
-      "key": "india:afc3addb1db37a4cb999",
-      "title": "AI Project Field Engineer",
-      "company": "TRAKR by Hacklab Solutions Private Limited",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/AI-Project-Field-Engineer-Bengaluru-Bangalore-TRAKR-by-Hacklab-Solutions-Private-Limited-gf3Gpn0c",
-      "job_id": "gf3Gpn0c",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-05-21",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:e346b90183ccc6b17f7a",
-      "title": "Software Development Engineer III - AI Platform",
-      "company": "Safe Security",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Software-Development-Engineer-III-AI-Platform-Bengaluru-Bangalore-Delhi-Gurugram-Noida-Ghaziabad-Faridabad-Safe-Security-6wfKg0YL",
-      "job_id": "6wfKg0YL",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-12-03",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:356cc3bcbb76230fc418",
-      "title": "Generative AI/GEN AI",
-      "company": "Einfochips",
-      "location": "Indore",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Generative-AI-GEN-AI-Indore-Pune-Ahmedabad-Einfochips-QG09KX2n",
-      "job_id": "QG09KX2n",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-09-07",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:fc0345f4d89c530860b5",
-      "title": "AIML Engineer_Generative AI",
-      "company": "Virtue Software Technologies Pvt Ltd",
-      "location": "Hyderabad",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/AIML-Engineer-Generative-AI-Hyderabad-Virtue-Software-Technologies-Pvt-Ltd-g0I1DKTB",
-      "job_id": "g0I1DKTB",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-02-23",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
       "key": "india:7073984b8dbedc13b0df",
       "title": "AI/ML Engineer – Generative AI & LLM",
       "company": "Nasugroupcom",
       "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
+      "experience": "3–5 years",
       "work_mode": "Not stated",
       "apply_url": "https://cutshort.io/job/AI-ML-Engineer-Generative-AI-LLM-Bengaluru-Bangalore-Chennai-Nasugroupcom-U0xCMF40",
       "job_id": "U0xCMF40",
@@ -265,712 +185,12 @@
       "status": "Returned by portal; verify vacancy and requirements"
     },
     {
-      "key": "india:3df7bba53f761e672bc0",
-      "title": "SEO & Generative AI Visibility Specialist",
-      "company": "Innostax Software Labs",
-      "location": "Gurugram",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/SEO-Generative-AI-Visibility-Specialist-Gurugram-Innostax-Software-Labs-nP6urEKP",
-      "job_id": "nP6urEKP",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-03-09",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:a150879a2703a2cb4fed",
-      "title": "Generative AI Engineer",
-      "company": "ANLAGE INFOTECH",
-      "location": "Hyderabad",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Generative-AI-Engineer-Hyderabad-Bengaluru-Bangalore-Gurugram-ANLAGE-INFOTECH-7pjUU5g6",
-      "job_id": "7pjUU5g6",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-06-17",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:04c87f707d4cb61e9829",
-      "title": "Generative AI / Agentic AI Engineer (Remote)",
-      "company": "VerticalSenseAI",
-      "location": "Jaipur",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Generative-AI-Agentic-AI-Engineer-Jaipur-VerticalSenseAI-frtbLbWe",
-      "job_id": "frtbLbWe",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-12-01",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:28bd89148160881c2b86",
-      "title": "Generative AI with MernStack and Deep Learning Mentors",
-      "company": "PurpleLane",
-      "location": "Visakhapatnam",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Generative-AI-with-MernStack-and-Deep-Learning-Mentors-Visakhapatnam-PurpleLane-KUhWcaOd",
-      "job_id": "KUhWcaOd",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-11-23",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:faec83ce754d6dcf69fe",
-      "title": "Generative AI Platform & Infrastructure Engineer",
-      "company": "Cargill Business Services",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Generative-AI-Platform-Infrastructure-Engineer-Bengaluru-Bangalore-Cargill-Business-Services-kt8gHw5t",
-      "job_id": "kt8gHw5t",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-08-14",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:d46ccb186889dcb4c596",
-      "title": "AI Developer (Generative AI, LangChain, LlamaIndex, Python, FastAPI)",
-      "company": "appscrip",
-      "location": "Surat",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/AI-Developer-Generative-AI-LangChain-LlamaIndex-Python-FastAPI-Surat-Bengaluru-Bangalore-appscrip-YgPh4lyb",
-      "job_id": "YgPh4lyb",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-11-06",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:f2731eaac483b0b591a9",
-      "title": "Python Developer",
-      "company": "Esthenos Technologies",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Bengaluru-Bangalore-Esthenos-Technologies-ocKOCfz1",
-      "job_id": "ocKOCfz1",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2017-06-22",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:a36e34b6f24b62c11761",
-      "title": "Python Developer",
-      "company": "Confidenthire",
-      "location": "Mumbai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Mumbai-Confidenthire-gC7BRx4O",
-      "job_id": "gC7BRx4O",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2021-03-24",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:e5b897db6d0faa1d0579",
-      "title": "Python fullstack Developer",
-      "company": "Taliun",
-      "location": "Pune",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-fullstack-Developer-Pune-Taliun-mJM9btPW",
-      "job_id": "mJM9btPW",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2020-05-09",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:fd57af01f6aad5a0fa2f",
-      "title": "Python Fullstack Developer",
-      "company": "SenecaGlobal",
-      "location": "Hyderabad",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Fullstack-Developer-Hyderabad-SenecaGlobal-uqF0lw5q",
-      "job_id": "uqF0lw5q",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2022-04-27",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:0579931d98e82aa8b194",
-      "title": "Python Developer",
-      "company": "Jobdost",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Bengaluru-Bangalore-Mumbai-Jobdost-H4jUWwaf",
-      "job_id": "H4jUWwaf",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2021-09-21",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:ea9af9736308a60ddbe0",
-      "title": "Python Developer",
-      "company": "Multi Recruit",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Bengaluru-Bangalore-Multi-Recruit-1AgsMMMO",
-      "job_id": "1AgsMMMO",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2021-08-27",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:9961ae111e8a45233250",
-      "title": "Python Developer",
-      "company": "aha3D innovations pvt ltd",
-      "location": "Jaipur",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Jaipur-Aha-3D-Innovations-Pvt-Ltd-xEmsAngO",
-      "job_id": "xEmsAngO",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2019-02-24",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:b05f8898718dd1071bb4",
-      "title": "Python Developer",
-      "company": "Agiletech Info Solutions pvt ltd",
-      "location": "Chennai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Chennai-Agiletech-Info-Solutions-pvt-ltd-WHHWpAQD",
-      "job_id": "WHHWpAQD",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2022-11-15",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:34b04f86cb3cb0db1db9",
-      "title": "Python Developer",
-      "company": "Gipfel & Schnell Consultings Pvt Ltd",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Bengaluru-Bangalore-Gipfel-Schnell-Consultings-Pvt-Ltd-Gfw8XhoA",
-      "job_id": "Gfw8XhoA",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-06-25",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:3e57ff2841908e8b62ff",
-      "title": "Python Developer",
-      "company": "Gyaan AI Private Limited",
-      "location": "Pune",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Pune-Gyaan-AI-Private-Limited-WXzbJsgc",
-      "job_id": "WXzbJsgc",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-11-05",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:4e45699b39b1ce77942d",
-      "title": "Python Developer",
-      "company": "appscrip",
-      "location": "Surat",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Surat-appscrip-6q89JxRH",
-      "job_id": "6q89JxRH",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-11-07",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:3b378888f4a793054ec0",
-      "title": "Big Data Python Developer",
-      "company": "Impetus",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Big-Data-Python-Developer-Bengaluru-Bangalore-Noida-Gurugram-Impetus-Technologies-jXCTR0CZ",
-      "job_id": "jXCTR0CZ",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2021-12-21",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:85600c000d250a254cfc",
-      "title": "Python Developer",
-      "company": "Analogyx BI Private Limited",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Bengaluru-Bangalore-Analogyx-BI-Private-Limited-9Af0niMg",
-      "job_id": "9Af0niMg",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2022-04-04",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:facdb4a367bd42af55fe",
-      "title": "Python Developer",
-      "company": "appscrip",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Bengaluru-Bangalore-appscrip-5xtIms9N",
-      "job_id": "5xtIms9N",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-03-16",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:03aad666986c9fb5f0f8",
-      "title": "Python Djando Developer",
-      "company": "appscrip",
-      "location": "Surat",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Djando-Developer-Surat-appscrip-bQZReahr",
-      "job_id": "bQZReahr",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-12-20",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:66c9ed7b2f02448ae2fd",
-      "title": "Python Developer",
-      "company": "Meyrahkee Advisors",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Python-Developer-Bengaluru-Bangalore-Meyrahkee-Advisors-IwnQnPzR",
-      "job_id": "IwnQnPzR",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2025-02-13",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:8ddc27437a920fdebc5f",
-      "title": "Backend Developer(Python, Distributed systems)",
-      "company": "Intellicar Telematics Pvt Ltd",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Backend-Developer-Python-Distributed-systems-Bengaluru-Bangalore-Intellicar-Telematics-Pvt-Ltd-pMWa0ocf",
-      "job_id": "pMWa0ocf",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2019-02-14",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:67d27dc7d1716489e0e2",
-      "title": "Data Scientist - Precily AI",
-      "company": "Precily Private Limited",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Precily-AI-Bengaluru-Bangalore-NCR-Delhi-Gurgaon-Noida-Precily-Private-Limited-6k4AJ3UY",
-      "job_id": "6k4AJ3UY",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2018-11-12",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:67f67755ff34af013f24",
-      "title": "Data Scientist",
-      "company": "Petras solutions",
-      "location": "Chennai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Chennai-Bengaluru-Bangalore-Petras-solutions-ASNQ9Cun",
-      "job_id": "ASNQ9Cun",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-04-02",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:0dc9409a27f667570786",
-      "title": "Data Scientist",
-      "company": "Smartan.ai",
-      "location": "Chennai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Chennai-Smartan-ai-9JsxeSK0",
-      "job_id": "9JsxeSK0",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-10-01",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:2c8cd14e9a380cbfba66",
-      "title": "Data Scientist - Graph & Analystics",
-      "company": "Wissen Technology",
-      "location": "Pune",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Graph-Analystics-Pune-Wissen-Technology-eY3SuwLZ",
-      "job_id": "eY3SuwLZ",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-05-21",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:cf40bb69873a0112647c",
-      "title": "Data Scientist",
-      "company": "CRMnext",
-      "location": "Mumbai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Mumbai-CRMNEXT-sRTsJaAx",
-      "job_id": "sRTsJaAx",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2020-08-18",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:a77e2f3f15e3c3c6b2e6",
-      "title": "Data Scientist",
-      "company": "UpSolve Solutions LLP",
-      "location": "Mumbai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Mumbai-UpSolve-Solutions-LLP-KIBBYRTj",
-      "job_id": "KIBBYRTj",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2024-07-31",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:38da9f0188aa906b69ae",
-      "title": "Jr. Data Scientist",
-      "company": "Vital",
-      "location": "Delhi",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Jr-Data-Scientist-Delhi-Vital-hoa809jm",
-      "job_id": "hoa809jm",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2021-10-14",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:601cd1f56144d19edafc",
-      "title": "Data Scientist (Product Company",
-      "company": "Talent Pro",
-      "location": "Mumbai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Product-Company-Mumbai-Talent-Pro--ZIjB5ySl",
-      "job_id": "ZIjB5ySl",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2026-01-16",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:bdde125dd37efa051a24",
-      "title": "Data Scientist",
-      "company": "Hashone careers",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Bengaluru-Bangalore-Hashone-careers-M0NUySd0",
-      "job_id": "M0NUySd0",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2025-09-15",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:f6323c3cd5be91c4bc2b",
-      "title": "Data Scientist",
-      "company": "Angel One",
-      "location": "Mumbai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Mumbai-Angel-One-3nyPd08t",
-      "job_id": "3nyPd08t",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2022-04-25",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:974a71425e80ef8c3be7",
-      "title": "Data Scientist (Product company, Mumbai)",
-      "company": "Peak Hire Solutions",
-      "location": "Mumbai",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Product-company-Mumbai-Mumbai-Peak-Hire-Solutions-6SGGqxpx",
-      "job_id": "6SGGqxpx",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2025-12-14",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
-      "key": "india:7308e48e4cd774be81bd",
-      "title": "Data Scientist (Banking Domain Mandatory)",
-      "company": "Fragma Data Systems",
-      "location": "Bengaluru (Bangalore)",
-      "experience": "Not specified",
-      "work_mode": "Not stated",
-      "apply_url": "https://cutshort.io/job/Data-Scientist-Banking-Domain-Mandatory-Bengaluru-Bangalore-Fragma-Data-Systems-fOBsJ6AB",
-      "job_id": "fOBsJ6AB",
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "posted_on": "2020-09-08",
-      "origin": "Cutshort search",
-      "portals": [
-        "Cutshort"
-      ],
-      "alert": true,
-      "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
-    },
-    {
       "key": "india:d87b9d81a502d2e03b1d",
       "title": "AI Engineer – AI Agents (Healthcare)",
       "company": "100ms",
       "location": "Bengaluru",
       "experience": "2–5 years · 1–2 years",
-      "work_mode": "Not stated",
+      "work_mode": "onsite",
       "apply_url": "https://jobs.lever.co/100ms/4c9f19c7-4432-4394-ba93-167319c68adc",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
@@ -990,7 +210,7 @@
       "company": "Aera Technology",
       "location": "Pune, India",
       "experience": "1–3 years",
-      "work_mode": "Not stated",
+      "work_mode": "hybrid",
       "apply_url": "https://jobs.lever.co/aeratechnology/82c617f3-333b-4e91-b45c-f7990a2a8530",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
@@ -1010,7 +230,7 @@
       "company": "Safe Security",
       "location": "Bengaluru",
       "experience": "Not specified in available text",
-      "work_mode": "Not stated",
+      "work_mode": "onsite",
       "apply_url": "https://jobs.lever.co/safe/fb78afcd-5711-44d4-8533-56a6349dd528",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
@@ -1055,7 +275,7 @@
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-11-23",
       "origin": "Ashby · UptimeAI search",
       "portals": [
         "Ashby · UptimeAI"
@@ -1090,12 +310,12 @@
       "company": "Sarvam AI",
       "location": "Delhi",
       "experience": "at least 2 years",
-      "work_mode": "Not stated",
+      "work_mode": "OnSite",
       "apply_url": "https://jobs.ashbyhq.com/sarvam/7c42207a-bb56-413c-839f-9ad692df840e",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-04-17",
       "origin": "Ashby · Sarvam AI search",
       "portals": [
         "Ashby · Sarvam AI"
@@ -1110,12 +330,12 @@
       "company": "Sarvam AI",
       "location": "Delhi",
       "experience": "Not specified in available text",
-      "work_mode": "Not stated",
+      "work_mode": "OnSite",
       "apply_url": "https://jobs.ashbyhq.com/sarvam/dc047f4f-97be-4bb3-a9f1-cebbfc4de3e6",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-04-17",
       "origin": "Ashby · Sarvam AI search",
       "portals": [
         "Ashby · Sarvam AI"
@@ -1130,12 +350,12 @@
       "company": "Sarvam AI",
       "location": "Delhi",
       "experience": "Not specified in available text",
-      "work_mode": "Not stated",
+      "work_mode": "OnSite",
       "apply_url": "https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-04-17",
       "origin": "Ashby · Sarvam AI search",
       "portals": [
         "Ashby · Sarvam AI"
@@ -1150,12 +370,12 @@
       "company": "Sarvam AI",
       "location": "Bengaluru",
       "experience": "3–6 years",
-      "work_mode": "Not stated",
+      "work_mode": "OnSite",
       "apply_url": "https://jobs.ashbyhq.com/sarvam/327d0c5d-b58f-4ed3-8df7-555b7ee39a91",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-12-02",
       "origin": "Ashby · Sarvam AI search",
       "portals": [
         "Ashby · Sarvam AI"
@@ -1170,12 +390,12 @@
       "company": "Bolna AI",
       "location": "Bengaluru, Delhi",
       "experience": "Not specified in available text",
-      "work_mode": "Not stated",
+      "work_mode": "OnSite",
       "apply_url": "https://jobs.ashbyhq.com/bolna/131e206f-3fd9-4905-9f4c-c3fdc4c32cc9",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-07-03",
       "origin": "Ashby · Bolna AI search",
       "portals": [
         "Ashby · Bolna AI"
@@ -1190,12 +410,12 @@
       "company": "Bolna AI",
       "location": "Bengaluru",
       "experience": "Not specified in available text",
-      "work_mode": "Not stated",
+      "work_mode": "OnSite",
       "apply_url": "https://jobs.ashbyhq.com/bolna/5224acad-a878-41ae-88da-b2be6678b3d0",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-12-09",
       "origin": "Ashby · Bolna AI search",
       "portals": [
         "Ashby · Bolna AI"
@@ -1210,12 +430,12 @@
       "company": "Bolna AI",
       "location": "Bengaluru",
       "experience": "2-3 years",
-      "work_mode": "Not stated",
+      "work_mode": "OnSite",
       "apply_url": "https://jobs.ashbyhq.com/bolna/dae9d4f0-fcef-478d-a774-86e80eb437ac",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-11-27",
       "origin": "Ashby · Bolna AI search",
       "portals": [
         "Ashby · Bolna AI"
@@ -1230,12 +450,12 @@
       "company": "Bolna AI",
       "location": "Bengaluru",
       "experience": "3–6 years",
-      "work_mode": "Not stated",
+      "work_mode": "OnSite",
       "apply_url": "https://jobs.ashbyhq.com/bolna/9bb3cd78-9f8d-4fd9-bd83-22bbcf9c3ba6",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "posted_on": "",
+      "posted_on": "2026-12-16",
       "origin": "Ashby · Bolna AI search",
       "portals": [
         "Ashby · Bolna AI"
@@ -1250,7 +470,7 @@
       "company": "Brillio",
       "location": "Bangalore, Karnataka, India",
       "experience": "Not specified in available text",
-      "work_mode": "Not stated",
+      "work_mode": "hybrid",
       "apply_url": "https://jobs.lever.co/brillio-2/e899238d-c1f9-4196-8595-16d64cb1aff7",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
@@ -1270,7 +490,7 @@
       "company": "Brillio",
       "location": "Chennai, Tamil Nadu, India",
       "experience": "Not specified in available text",
-      "work_mode": "Not stated",
+      "work_mode": "hybrid",
       "apply_url": "https://jobs.lever.co/brillio-2/04883aa8-c6d4-4fd0-8862-5c371f8991b1",
       "job_id": "Not published",
       "first_seen": "2026-12-26",
@@ -1331,7 +551,21 @@
       "count": 0,
       "returned": 0,
       "queries": 4,
+      "rejections": {},
       "detail": "Found no results for bounded keyword scan",
+      "new": 0
+    },
+    "ProtocolJobs": {
+      "state": "Checked",
+      "count": 0,
+      "returned": 80,
+      "queries": 4,
+      "rejections": {
+        "role mismatch": 77,
+        "senior": 2,
+        "invalid/missing link": 1
+      },
+      "detail": "Bounded keyword scan; no completeness guarantee",
       "new": 0
     },
     "Hirist": {
@@ -1339,14 +573,13 @@
       "count": 5,
       "returned": 80,
       "queries": 4,
-      "detail": "Bounded keyword scan; no completeness guarantee",
-      "new": 5
-    },
-    "ProtocolJobs": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 80,
-      "queries": 4,
+      "rejections": {
+        "experience exceeds 3 years": 23,
+        "senior": 42,
+        "non-India/unknown location": 4,
+        "remote": 5,
+        "role mismatch": 1
+      },
       "detail": "Bounded keyword scan; no completeness guarantee",
       "new": 0
     },
@@ -1355,121 +588,73 @@
       "count": 0,
       "returned": 80,
       "queries": 4,
+      "rejections": {
+        "invalid/missing link": 59,
+        "role mismatch": 3,
+        "senior": 16,
+        "remote": 1,
+        "non-India/unknown location": 1
+      },
+      "detail": "Bounded keyword scan; no completeness guarantee",
+      "new": 0
+    },
+    "IIMJobs": {
+      "state": "Partial",
+      "count": 0,
+      "returned": 8,
+      "queries": 3,
+      "rejections": {
+        "senior": 8
+      },
+      "detail": "Network connection failed; manual link remains available",
+      "new": 0
+    },
+    "Cutshort": {
+      "state": "Checked",
+      "count": 1,
+      "returned": 80,
+      "queries": 4,
+      "rejections": {
+        "remote": 15,
+        "role mismatch": 14,
+        "posted over 14 days ago": 36,
+        "senior": 12,
+        "non-India/unknown location": 2
+      },
       "detail": "Bounded keyword scan; no completeness guarantee",
       "new": 0
     },
     "Randstad India": {
       "state": "Checked",
       "count": 0,
-      "returned": 10,
+      "returned": 3,
       "queries": 4,
+      "rejections": {
+        "role mismatch": 3
+      },
       "detail": "Bounded keyword scan; no completeness guarantee",
-      "new": 0
-    },
-    "IIMJobs": {
-      "state": "Checked",
-      "count": 3,
-      "returned": 13,
-      "queries": 4,
-      "detail": "Bounded keyword scan; no completeness guarantee",
-      "new": 3
-    },
-    "Cutshort": {
-      "state": "Checked",
-      "count": 40,
-      "returned": 80,
-      "queries": 4,
-      "detail": "Bounded keyword scan; no completeness guarantee",
-      "new": 40
-    },
-    "Lever · 100ms": {
-      "state": "Checked",
-      "count": 1,
-      "returned": 11,
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Lever · Aera Technology": {
-      "state": "Checked",
-      "count": 1,
-      "returned": 19,
-      "detail": "Official public employer board; bounded list",
       "new": 0
     },
     "Lever · Safe Security": {
       "state": "Checked",
       "count": 1,
       "returned": 16,
+      "rejections": {
+        "remote": 2,
+        "role mismatch": 12,
+        "experience exceeds 3 years": 1
+      },
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
-    "Greenhouse · Lynx Analytics": {
+    "Lever · 100ms": {
       "state": "Checked",
       "count": 1,
-      "returned": 9,
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Ashby · UptimeAI": {
-      "state": "Checked",
-      "count": 2,
-      "returned": 29,
-      "detail": "Official public employer board; bounded list",
-      "new": 1
-    },
-    "Ashby · Sarvam AI": {
-      "state": "Checked",
-      "count": 4,
-      "returned": 47,
-      "detail": "Official public employer board; bounded list",
-      "new": 3
-    },
-    "Ashby · Trail": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 21,
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Ashby · Bolna AI": {
-      "state": "Checked",
-      "count": 4,
       "returned": 11,
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Ashby · Sycamore": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 7,
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Ashby · Handshake": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 81,
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Greenhouse · Rubrik": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 234,
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Lever · Brillio": {
-      "state": "Checked",
-      "count": 2,
-      "returned": 194,
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Greenhouse · Okta": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 314,
+      "rejections": {
+        "role mismatch": 6,
+        "senior": 4
+      },
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
@@ -1477,6 +662,130 @@
       "state": "Checked",
       "count": 0,
       "returned": 17,
+      "rejections": {
+        "experience exceeds 3 years": 1,
+        "role mismatch": 15,
+        "remote": 1
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Lever · Aera Technology": {
+      "state": "Checked",
+      "count": 1,
+      "returned": 19,
+      "rejections": {
+        "role mismatch": 4,
+        "remote": 5,
+        "non-India/unknown location": 8,
+        "senior": 1
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Ashby · Sarvam AI": {
+      "state": "Checked",
+      "count": 4,
+      "returned": 47,
+      "rejections": {
+        "role mismatch": 41,
+        "experience exceeds 3 years": 1,
+        "remote": 1
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Ashby · Bolna AI": {
+      "state": "Checked",
+      "count": 4,
+      "returned": 11,
+      "rejections": {
+        "role mismatch": 7
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Ashby · UptimeAI": {
+      "state": "Checked",
+      "count": 1,
+      "returned": 29,
+      "rejections": {
+        "remote": 28
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Ashby · Sycamore": {
+      "state": "Checked",
+      "count": 0,
+      "returned": 7,
+      "rejections": {
+        "remote": 3,
+        "non-India/unknown location": 4
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Greenhouse · Lynx Analytics": {
+      "state": "Checked",
+      "count": 1,
+      "returned": 9,
+      "rejections": {
+        "senior": 1,
+        "experience exceeds 3 years": 1,
+        "role mismatch": 1,
+        "non-India/unknown location": 5
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Ashby · Handshake": {
+      "state": "Checked",
+      "count": 0,
+      "returned": 81,
+      "rejections": {
+        "non-India/unknown location": 55,
+        "remote": 19,
+        "role mismatch": 6,
+        "senior": 1
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Ashby · Trail": {
+      "state": "Checked",
+      "count": 0,
+      "returned": 21,
+      "rejections": {
+        "remote": 16,
+        "role mismatch": 4,
+        "non-India/unknown location": 1
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Greenhouse · Rubrik": {
+      "state": "Checked",
+      "count": 0,
+      "returned": 234,
+      "rejections": {
+        "non-India/unknown location": 169,
+        "remote": 25,
+        "role mismatch": 33,
+        "senior": 7
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Greenhouse · Okta": {
+      "state": "Checked",
+      "count": 0,
+      "returned": 314,
+      "rejections": {
+        "non-India/unknown location": 206,
+        "role mismatch": 89,
+        "remote": 19
+      },
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
@@ -1484,8 +793,28 @@
       "state": "Checked",
       "count": 2,
       "returned": 719,
+      "rejections": {
+        "non-India/unknown location": 605,
+        "role mismatch": 34,
+        "remote": 71,
+        "senior": 7
+      },
       "detail": "Official public employer board; bounded list",
-      "new": 1
+      "new": 0
+    },
+    "Lever · Brillio": {
+      "state": "Checked",
+      "count": 2,
+      "returned": 194,
+      "rejections": {
+        "role mismatch": 115,
+        "remote": 16,
+        "non-India/unknown location": 33,
+        "senior": 25,
+        "experience exceeds 3 years": 3
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
     },
     "LinkedIn Jobs": {
       "state": "Manual",
