@@ -19,6 +19,7 @@ CITIES = re.compile(r"\b(?:india|bengaluru|bangalore|chennai|hyderabad|coimbator
 REMOTE = re.compile(r"\b(?:remote|work from home|wfh|work from anywhere)\b", re.I)
 HYBRID = re.compile(r"\b(?:hybrid|on[- ]?site|on[- ]?premise|office[- ]based|work from office)\b", re.I)
 ROLE = re.compile(r"\b(?:gen[ -]?ai|generative ai|agentic|llms?|rag|artificial intelligence|ai|machine learning|ml|data scientist|data science|data analyst|python|fastapi|langchain|langgraph|mcp)\b", re.I)
+NONTECH = re.compile(r"\b(?:sales|recruiter|marketing|annotation|annotator|trainer|rater|labeling|labelling|writer|designer|legal|finance|auditor|human resources|data entry|business development|benefit verification)\b", re.I)
 SENIOR = re.compile(r"\b(?:senior|sr\.?|staff|principal|lead|architect|manager|director|head)\b", re.I)
 SOURCES = {
  "Instahyre": "instahyre", "Cutshort": "cutshort", "Hirist": "hirist",
@@ -46,7 +47,7 @@ def experience_state(experience):
 def normalize(source, r):
     title, company, location=(compact(r.get(k)) for k in ("title","company","location"))
     mode=compact(r.get("work_mode") or r.get("workplaceType"))
-    if not title or not company or not CITIES.search(location) or not ROLE.search(title) or SENIOR.search(title): return None
+    if not title or not company or not CITIES.search(location) or not ROLE.search(title) or SENIOR.search(title) or NONTECH.search(title): return None
     if REMOTE.search(mode) or REMOTE.search(location): return None
     if re.search(r"\b(?:usa|united states|united kingdom|canada|australia|europe)\b",location,re.I) and not re.search(r"\bindia\b",location,re.I): return None
     url=safe_url(r.get("url"))

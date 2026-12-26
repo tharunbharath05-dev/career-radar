@@ -8,6 +8,8 @@ assert.equal(eligibility({...base,experience:'4 years'}),'excluded');
 assert.equal(eligibility({...base,location:'Pune hybrid',experience:'1-3 years'}),'match');
 assert.equal(eligibility({...base,experience:'Unknown'}),'review');
 assert.equal(eligibility({...base,origin:'Himalayas feed'}),'excluded');
+assert.equal(eligibility({...base,title:'Enterprise Sales Specialist, AI'}),'excluded');
+assert.equal(canon('https://jobs.ashbyhq.com/test/abc/application'),canon('https://jobs.ashbyhq.com/test/abc'));
 let merged=mergeJobs([base],[{...base,key:'other',apply_url:base.apply_url+'?utm_source=x',first_seen:'2026-12-25'}]);
 assert.equal(merged.length,1);assert.equal(merged[0].key,'old');assert.equal(merged[0].first_seen,'2026-12-10');
 assert.equal(canon('javascript:bad()'),'');
