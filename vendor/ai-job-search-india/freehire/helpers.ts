@@ -126,6 +126,7 @@ export interface JobResult {
   work_mode: string | null
   regions: string[]
   countries: string[]
+  cities: string[]
   skills: string[]
 }
 
@@ -152,6 +153,7 @@ export function toResult(j: FreehireJob): JobResult {
     work_mode: j.work_mode || null,
     regions: j.regions,
     countries: j.countries,
+    cities: j.cities,
     skills: j.skills,
   }
 }

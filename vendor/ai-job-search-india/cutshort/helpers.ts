@@ -59,6 +59,9 @@ export interface JobCard {
   location: string | null
   date: string | null
   url: string
+  validThrough?: string | null
+  description?: string | null
+  work_mode?: string | null
 }
 
 export interface JobDetail extends JobCard {
@@ -217,6 +220,7 @@ export function parseJobDetail(html: string, id: string, url: string): JobDetail
     url,
     employmentType: formatEmploymentType(jp.employmentType),
     validThrough: asString(jp.validThrough),
+    work_mode: asString(jp.jobLocationType) === "TELECOMMUTE" ? "Remote" : null,
     salary: formatSalary(jp.baseSalary),
     skills: asString(jp.skills),
     description: rawDesc ? htmlToText(rawDesc) : null,
@@ -242,7 +246,7 @@ export function matchesTokens(haystack: string, query: string): boolean {
 
 /** Narrow a full JobDetail down to the shared JobCard shape. */
 export function cardFromDetail(d: JobDetail): JobCard {
-  return { id: d.id, title: d.title, company: d.company, location: d.location, date: d.date, url: d.url }
+  return { id: d.id, title: d.title, company: d.company, location: d.location, date: d.date, url: d.url, validThrough: d.validThrough, description: d.description, work_mode: d.work_mode }
 }
 
 /** Run `fn` over `items` with a bounded concurrency pool, preserving order. */

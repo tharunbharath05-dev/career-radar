@@ -46,3 +46,5 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
+
+# One-time validation rerun after stricter eligibility checks.

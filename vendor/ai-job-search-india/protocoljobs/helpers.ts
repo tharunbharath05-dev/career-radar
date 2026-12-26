@@ -176,7 +176,7 @@ function formatLocation(
       return country ? `${city}, ${country}` : city
     })
   let base = parts.join("; ")
-  if (!base) base = wp === "remote" ? "Remote" : ""
+  if (!base) base = wp === "remote" ? "Remote" : (locations ?? []).filter(l => l.countryCode).map(l => COUNTRY_LABELS[l.countryCode!] ?? l.countryCode).join(", ")
   if (wp && wp !== "office" && base && base.toLowerCase() !== wp) base = `${base} (${wp})`
   return base || null
 }

@@ -133,7 +133,8 @@ export function toCard(job: ApiJob): JobCard {
 
 /** Parse the search API response into cards. Bad objects are skipped, not fatal. */
 export function parseSearch(data: ApiSearchResponse): JobCard[] {
-  if (!data || !Array.isArray(data.objects)) return []
+  if (!data) return []
+  if (!Array.isArray(data.objects)) throw new Error("Unexpected JSON response format")
   const cards: JobCard[] = []
   for (const job of data.objects) {
     try {

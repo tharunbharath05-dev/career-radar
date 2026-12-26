@@ -11,6 +11,12 @@ class IndiaTests(unittest.TestCase):
         self.assertIsNone(normalize("Test",dict(self.job,work_mode="remote")))
         self.assertIsNone(normalize("Test",dict(self.job,experience="4 years")))
         self.assertIsNone(normalize("Test",dict(self.job,title="Senior AI Engineer")))
+    def test_freshness_and_remote(self):
+        self.assertIsNone(normalize("Cutshort",dict(self.job,title="AI Engineer (Remote)")))
+        self.assertIsNone(normalize("Cutshort",dict(self.job,date="2017-02-01")))
+        self.assertIsNone(normalize("Cutshort",dict(self.job,validThrough="2017-02-01")))
+        self.assertIsNone(normalize("Test",dict(self.job,isRemote=True)))
+        self.assertIsNotNone(normalize("Test",dict(self.job,date="2017-02-01"),portal=False))
     def test_privacy(self):
         self.assertEqual(safe_url(self.job["url"]),"https://example.com/jobs/12")
         self.assertEqual(safe_url("javascript:alert(1)"),"")

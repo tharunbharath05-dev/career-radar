@@ -89,12 +89,12 @@ def collect(board):
         items=data.get("jobs",[])
         for j in items:
             if j.get("isListed") is False: continue
-            yield dict(title=j.get("title",""),location=", ".join(dict.fromkeys(filter(None, [j.get("location")] + [x.get("location") for x in j.get("secondaryLocations") or []]))),description=clean(j.get("descriptionPlain") or j.get("descriptionHtml")),url=j.get("jobUrl") or j.get("applyUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company)
+            yield dict(title=j.get("title",""),location=", ".join(dict.fromkeys(filter(None, [j.get("location")] + [x.get("location") for x in j.get("secondaryLocations") or []]))),description=clean(j.get("descriptionPlain") or j.get("descriptionHtml")),url=j.get("jobUrl") or j.get("applyUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company,work_mode=j.get("workplaceType"),isRemote=j.get("isRemote"),date=j.get("publishedAt"))
     elif ats=="lever":
         items=get_json("https://api.lever.co/v0/postings/"+slug+"?mode=json")
         for j in items:
             cat=j.get("categories") or {}
-            yield dict(title=j.get("text",""),location=", ".join(cat.get("allLocations") or [cat.get("location","")]),description=clean(j.get("descriptionPlain") or j.get("description"))+" "+" ".join(clean(item.get("content")) for item in j.get("lists") or []),url=j.get("hostedUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company)
+            yield dict(title=j.get("text",""),location=", ".join(cat.get("allLocations") or [cat.get("location","")]),description=clean(j.get("descriptionPlain") or j.get("description"))+" "+" ".join(clean(item.get("content")) for item in j.get("lists") or []),url=j.get("hostedUrl",""),job_id="Not published",platform_id=j.get("id",""),company=company,work_mode=j.get("workplaceType"),isRemote=j.get("isRemote"),date=j.get("publishedAt"))
     elif ats=="greenhouse":
         data=get_json("https://boards-api.greenhouse.io/v1/boards/"+slug+"/jobs?content=true")
         for j in data.get("jobs",[]):

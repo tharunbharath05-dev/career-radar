@@ -2,6 +2,7 @@
 No LLM, credentials, personal data, login automation or remote feeds.
 """
 import concurrent.futures as cf
+from collections import Counter
 import datetime as dt
 import hashlib
 import json
@@ -20,7 +21,7 @@ CITIES = re.compile(r"\b(?:india|bengaluru|bangalore|chennai|hyderabad|coimbator
 REMOTE = re.compile(r"\b(?:remote|work from home|wfh|work from anywhere)\b", re.I)
 HYBRID = re.compile(r"\b(?:hybrid|on[- ]?site|on[- ]?premise|office[- ]based|work from office)\b", re.I)
 ROLE = re.compile(r"\b(?:gen[ -]?ai|generative ai|agentic|llms?|rag|artificial intelligence|ai|machine learning|ml|data scientist|data science|data analyst|python|fastapi|langchain|langgraph|mcp)\b", re.I)
-NONTECH = re.compile(r"\b(?:sales|recruiter|marketing|annotation|annotator|trainer|rater|labeling|labelling|writer|designer|legal|finance|auditor|human resources|data entry|business development|benefit verification)\b", re.I)
+NONTECH = re.compile(r"\b(?:sales|recruiter|marketing|annotation|annotator|trainer|rater|labeling|labelling|writer|designer|legal|finance|auditor|human resources|data entry|business development|benefit verification|seo|mentor|instructor|teacher|tutor|content|field engineer)\b", re.I)
 SENIOR = re.compile(r"\b(?:senior|sr\.?|staff|principal|lead|architect|manager|director|head)\b", re.I)
 SOURCES = {
  "Instahyre": "instahyre", "Cutshort": "cutshort", "Hirist": "hirist",
@@ -72,23 +73,48 @@ def experience_state(experience):
     vals=[float(x) / (12 if unit.lower().startswith("m") else 1) for x, unit in re.findall(r"(\d+(?:\.\d+)?)\s*\+?\s*(?:[-–—]|to)?\s*(?:\d+(?:\.\d+)?\s*\+?\s*)?(years?|yrs?|months?|mos?)",s,re.I)]
     if vals: return "excluded" if max(vals)>3 else "stretch" if max(vals)>=2 else "match"
     return "match" if re.search(r"fresher|no experience|entry.level|graduate",s,re.I) else "review"
-def normalize(source, r):
+def known_date(value):
+    try: return dt.date.fromisoformat(compact(value,40)[:10])
+    except ValueError: return None
+def is_stale(value):
+    d=known_date(value)
+    return bool(d and (dt.date.fromisoformat(date_ist())-d).days>14)
+def normalize(source, r, rejects=None, portal=True):
+    def reject(reason):
+        if rejects is not None: rejects[reason]+=1
+        return None
     title, company, location=(compact(r.get(k)) for k in ("title","company","location"))
     mode=compact(r.get("work_mode") or r.get("workplaceType"))
-    if not title or not company or not CITIES.search(location) or not ROLE.search(title) or SENIOR.search(title) or NONTECH.search(title): return None
-    if REMOTE.search(mode) or REMOTE.search(location): return None
-    if re.search(r"\b(?:usa|united states|united kingdom|canada|australia|europe)\b",location,re.I) and not re.search(r"\bindia\b",location,re.I): return None
+    if mode.lower()=="office": mode="Onsite"
+    if source=="Randstad India" and not company: company="Randstad India (client not disclosed)"
+    if not location and source=="Freehire" and any(str(country).lower() in ("in","india") for country in (r.get("countries") or [])):
+        location=", ".join(compact(x) for x in (r.get("cities") or []) if compact(x)) or "India (city not specified)"
+    if not title or not company: return reject("missing title/company")
+    if REMOTE.search(mode) or REMOTE.search(location) or REMOTE.search(title) or r.get("isRemote") is True: return reject("remote")
+    if re.search(r"\b(?:fully remote|100% remote|work from anywhere)\b",compact(r.get("description"),10000),re.I): return reject("remote")
+    if not CITIES.search(location): return reject("non-India/unknown location")
+    if not ROLE.search(title) or NONTECH.search(title): return reject("role mismatch")
+    if SENIOR.search(title): return reject("senior")
+    if re.search(r"\b(?:usa|united states|united kingdom|canada|australia|europe)\b",location,re.I) and not re.search(r"\bindia\b",location,re.I): return reject("non-India location")
+    if portal and is_stale(r.get("date")): return reject("posted over 14 days ago")
+    expiry=known_date(r.get("validThrough"))
+    if expiry and expiry < dt.date.fromisoformat(date_ist()): return reject("expired")
     url=safe_url(r.get("url"))
-    if not url: return None
+    if not url: return reject("invalid/missing link")
     exp=r.get("experience")
     if isinstance(exp,dict):
         exp=f'{exp.get("minValue")}–{exp.get("maxValue")} years' if exp.get("minValue") is not None and exp.get("maxValue") is not None else f'{exp["minValue"]}+ years' if exp.get("minValue") is not None else ""
     elif r.get("minExp") is not None:
         exp=f'{r["minExp"]}–{r["maxExp"]} years' if r.get("maxExp") is not None else f'{r["minExp"]}+ years'
+    if not exp and r.get("description"):
+        from update_jobs import experience_text
+        exp=experience_text(r["description"])
     exp=compact(exp)
-    if experience_state(exp)=="excluded": return None
+    if experience_state(exp)=="excluded": return reject("experience exceeds 3 years")
     key="india:"+hashlib.sha256(canonical_identity(url).encode()).hexdigest()[:20]
-    skills=[compact(s,60) for s in (r.get("skills") or r.get("keywords") or r.get("tags") or []) if isinstance(s,str)][:20]
+    raw_skills=r.get("skills") or r.get("keywords") or r.get("tags") or []
+    if isinstance(raw_skills,str): raw_skills=raw_skills.split(",")
+    skills=[compact(s,60) for s in raw_skills if isinstance(s,str)][:20]
     # Only public vacancy fields. No descriptions, emails, private/contact or tracking data in publishing.
     if any("@" in x for x in [title,company,location,exp]): return None
     posted=compact(r.get("date"),40)
@@ -101,11 +127,15 @@ def scan_source(source, slug):
     # Small bounded personal-use search; never retry blocks externally.
     node=shutil.which("node")
     if not node: return [], {"state":"Unavailable","detail":"Node.js 24+ not installed","count":0}
-    rows={}; attempted=0; failures=[]; received=0
-    for query in QUERIES:
+    rows={}; attempted=0; failures=[]; received=0; rejects=Counter()
+    queries=[["--query",q] for q in QUERIES]
+    if slug=="freehire": queries=[["--query",q,"--country","IN","--remote",mode] for q in ("AI","Python") for mode in ("onsite","hybrid")]
+    if slug=="protocoljobs": queries=[["--domain","ml/ai","--location",city] for city in ("Bengaluru","Pune","Hyderabad","Delhi NCR")]
+    if slug=="instahyre": queries=[["--query","Python"],["--query","Machine Learning"],["--location","Bangalore"],["--location","Hyderabad"]]
+    if slug=="randstad-india": queries=[["--query",q,"--location",city] for q,city in (("Python","Bengaluru"),("AI","Hyderabad"),("data scientist","Pune"),("machine learning","Chennai"))]
+    for query in queries:
         attempted+=1
-        args=[node,str(VENDOR/slug/"cli.ts"),"search","--query",query,"--jobage","14","--limit","20","--format","json"]
-        if slug=="freehire": args += ["--country","IN"]
+        args=[node,str(VENDOR/slug/"cli.ts"),"search",*query,"--jobage","14","--limit","20","--format","json"]
         if slug=="iimjobs": args += ["--maxexp","3"]
         try:
             p=subprocess.run(args,capture_output=True,text=True,timeout=45,check=True,env=safe_env(),cwd=ROOT)
@@ -115,18 +145,22 @@ def scan_source(source, slug):
             received+=len(results)
             for r in results:
                 if not isinstance(r,dict): continue
-                job=normalize(source,r)
+                job=normalize(source,r,rejects)
                 if job: rows[job["key"]]=job
         except (subprocess.SubprocessError,ValueError,OSError,TypeError) as exc:
             failures.append(source_failure(exc))
             # On a blocked/failed source stop; do not repeatedly hit it.
             break
     state="Partial" if failures and attempted>1 else "Unavailable" if failures else "Checked"
-    return list(rows.values()), {"state":state,"count":len(rows),"returned":received,"queries":attempted,"detail":("Found no results for bounded keyword scan" if not received else "Bounded keyword scan; no completeness guarantee") if not failures else failures[0]+"; manual link remains available"}
+    return list(rows.values()), {"state":state,"count":len(rows),"returned":received,"queries":attempted,"rejections":dict(rejects),"detail":("Found no results for bounded keyword scan" if not received else "Bounded keyword scan; no completeness guarantee") if not failures else failures[0]+"; manual link remains available"}
 def run_scan():
     previous={}
     if OUT.exists():
-        try: previous={x["key"]:x for x in json.loads(OUT.read_text()).get("jobs",[])}
+        try:
+            for x in json.loads(OUT.read_text()).get("jobs",[]):
+                portal=x.get("origin","").removesuffix(" search") in SOURCES
+                if normalize(x.get("origin",""),dict(x,url=x.get("apply_url"),date=x.get("posted_on")),portal=portal):
+                    previous[x["key"]]=x
         except (ValueError,KeyError): pass
     coverage={}; current=[]
     prior_links=set()
@@ -144,12 +178,12 @@ def run_scan():
     def employer_scan(board):
         from update_jobs import collect, experience_text
         ats,slug,company=board
-        rows=[]; raw_count=0
+        rows=[]; raw_count=0; rejects=Counter()
         for r in collect({"ats":ats,"slug":slug,"company":company}):
             raw_count+=1
-            row=normalize(ats.title()+" · "+company, {"title":r.get("title"),"company":company,"location":r.get("location"),"url":r.get("url"),"id":r.get("job_id") or r.get("platform_id"),"experience":experience_text(r.get("description",""))})
+            row=normalize(ats.title()+" · "+company, {"title":r.get("title"),"company":company,"location":r.get("location"),"url":r.get("url"),"id":r.get("job_id") or r.get("platform_id"),"experience":experience_text(r.get("description","")),"description":r.get("description",""),"work_mode":r.get("work_mode"),"isRemote":r.get("isRemote"),"date":r.get("date")},rejects,portal=False)
             if row: rows.append(row)
-        return rows,{"state":"Checked","count":len(rows),"returned":raw_count,"detail":"Official public employer board; bounded list"}
+        return rows,{"state":"Checked","count":len(rows),"returned":raw_count,"rejections":dict(rejects),"detail":"Official public employer board; bounded list"}
     def add_rows(rows):
         for row in rows:
             if row["key"] in previous: row["first_seen"]=previous[row["key"]]["first_seen"]
