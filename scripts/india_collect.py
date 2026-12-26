@@ -21,7 +21,7 @@ CITIES = re.compile(r"\b(?:india|bengaluru|bangalore|chennai|hyderabad|coimbator
 REMOTE = re.compile(r"\b(?:remote|work from home|wfh|work from anywhere)\b", re.I)
 HYBRID = re.compile(r"\b(?:hybrid|on[- ]?site|on[- ]?premise|office[- ]based|work from office)\b", re.I)
 ROLE = re.compile(r"\b(?:gen[ -]?ai|generative ai|agentic|llms?|rag|artificial intelligence|ai|machine learning|ml|data scientist|data science|data analyst|python|fastapi|langchain|langgraph|mcp)\b", re.I)
-NONTECH = re.compile(r"\b(?:sales|recruiter|marketing|annotation|annotator|trainer|rater|labeling|labelling|writer|designer|legal|finance|auditor|human resources|data entry|business development|benefit verification|seo|mentor|instructor|teacher|tutor|content|field engineer)\b", re.I)
+NONTECH = re.compile(r"\b(?:sales|recruiter|marketing|annotation|annotator|trainer|rater|labeling|labelling|writer|designer|legal|finance|auditor|human resources|data entry|business development|benefit verification|seo|mentor|instructor|teacher|tutor|content|field engineer|social media|social growth|vice president|product manager)\b", re.I)
 SENIOR = re.compile(r"\b(?:senior|sr\.?|staff|principal|lead|architect|manager|director|head)\b", re.I)
 SOURCES = {
  "Instahyre": "instahyre", "Cutshort": "cutshort", "Hirist": "hirist",
@@ -94,7 +94,7 @@ def normalize(source, r, rejects=None, portal=True):
     if re.search(r"\b(?:fully remote|100% remote|work from anywhere)\b",compact(r.get("description"),10000),re.I): return reject("remote")
     if not CITIES.search(location): return reject("non-India/unknown location")
     if not ROLE.search(title) or NONTECH.search(title): return reject("role mismatch")
-    if SENIOR.search(title): return reject("senior")
+    if SENIOR.search(title) or re.search(r"\b(?:senior|staff|principal|lead|executive|director|manager)\b",compact(r.get("seniority")),re.I): return reject("senior")
     if re.search(r"\b(?:usa|united states|united kingdom|canada|australia|europe)\b",location,re.I) and not re.search(r"\bindia\b",location,re.I): return reject("non-India location")
     if portal and is_stale(r.get("date")): return reject("posted over 14 days ago")
     expiry=known_date(r.get("validThrough"))
@@ -108,9 +108,13 @@ def normalize(source, r, rejects=None, portal=True):
         exp=f'{exp.get("minValue")}–{exp.get("maxValue")} years' if exp.get("minValue") is not None and exp.get("maxValue") is not None else f'{exp["minValue"]}+ years' if exp.get("minValue") is not None else ""
     elif r.get("minExp") is not None:
         exp=f'{r["minExp"]}–{r["maxExp"]} years' if r.get("maxExp") is not None else f'{r["minExp"]}+ years'
+    title_exp=re.search(r"\b\d{1,2}(?:\.\d)?\+?(?:\s*[-–—]\s*\d{1,2}\+?)?\s*(?:years?|yrs?|months?)\b",title,re.I)
     if not exp and r.get("description"):
         from update_jobs import experience_text
         exp=experience_text(r["description"])
+    if title_exp:
+        if experience_state(title_exp.group())=="excluded": return reject("experience exceeds 3 years")
+        if not exp or "not specified" in exp.lower(): exp=title_exp.group()
     exp=compact(exp)
     if experience_state(exp)=="excluded": return reject("experience exceeds 3 years")
     key="india:"+hashlib.sha256(canonical_identity(url).encode()).hexdigest()[:20]

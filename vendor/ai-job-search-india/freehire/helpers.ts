@@ -128,6 +128,8 @@ export interface JobResult {
   countries: string[]
   cities: string[]
   skills: string[]
+  seniority?: string | null
+  description?: string | null
 }
 
 /** A job detail: the search result plus the cleaned description and enrichment. */
@@ -154,6 +156,8 @@ export function toResult(j: FreehireJob): JobResult {
     regions: j.regions,
     countries: j.countries,
     cities: j.cities,
+    seniority: j.enrichment?.seniority ?? null,
+    description: cleanHtml(j.description),
     skills: j.skills,
   }
 }

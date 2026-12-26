@@ -2,7 +2,7 @@
 const CITY=/\b(?:india|bengaluru|bangalore|chennai|hyderabad|coimbatore|pune|mumbai|delhi|ncr|gurugram|gurgaon|noida|kolkata|ahmedabad|kochi|cochin|trivandrum|thiruvananthapuram|mysuru|mysore|indore|jaipur|chandigarh|bhubaneswar|vadodara|surat|nagpur|lucknow|visakhapatnam|vizag|vijayawada|mangalore|mangaluru|trichy|tiruchirappalli|madurai|goa|guwahati|patna|rajkot|ranchi|dehradun|salem|tirupati|tamil nadu|karnataka|telangana|maharashtra|kerala|gujarat|uttar pradesh)\b/i;
 const REMOTE=/\b(?:remote|work from home|wfh|work from anywhere)\b/i, HYBRID=/\b(?:hybrid|on[- ]?site|office[- ]based|work from office)\b/i;
 const ROLE=/\b(?:ai|a\.i|gen[ -]?ai|generative ai|agentic|llms?|rag|artificial intelligence|machine learning|ml|data scientist|data science|data analyst|python|fastapi|langchain|langgraph|mcp)\b/i;
-const NONTECH=/\b(?:sales|recruiter|marketing|annotation|annotator|trainer|rater|labeling|labelling|writer|designer|legal|finance|auditor|human resources|data entry|business development|benefit verification)\b/i;
+const NONTECH=/\b(?:sales|recruiter|marketing|annotation|annotator|trainer|rater|labeling|labelling|writer|designer|legal|finance|auditor|human resources|data entry|business development|benefit verification|seo|mentor|instructor|teacher|tutor|content|field engineer|social media|social growth|vice president|product manager)\b/i;
 const SENIOR=/\b(?:senior|sr\.?|staff|principal|lead|architect|manager|director|head)\b/i;
 const STORE={tracker:'career-radar-tracker-v1',profile:'career-radar-profile-v2',posts:'career-radar-posts-v2',manual:'career-radar-manual-v2',drafts:'career-radar-drafts-v2'};
 const clean=x=>String(x??'').replace(/\s+/g,' ').trim();

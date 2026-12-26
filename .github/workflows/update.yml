@@ -50,3 +50,5 @@ jobs:
 # One-time validation rerun after stricter eligibility checks.
 
 # One-time validation of portal fallback and freshness.
+
+# Final validation of experience metadata.

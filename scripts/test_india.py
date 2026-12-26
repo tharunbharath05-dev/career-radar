@@ -17,6 +17,11 @@ class IndiaTests(unittest.TestCase):
         self.assertIsNone(normalize("Cutshort",dict(self.job,validThrough="2017-02-01")))
         self.assertIsNone(normalize("Test",dict(self.job,isRemote=True)))
         self.assertIsNotNone(normalize("Test",dict(self.job,date="2017-02-01"),portal=False))
+    def test_title_and_seniority(self):
+        self.assertIsNone(normalize("Freehire",dict(self.job,title="AI Engineer - 6 yrs",experience="")))
+        self.assertIsNone(normalize("Freehire",dict(self.job,title="AI Social Media Analyst")))
+        self.assertIsNone(normalize("Freehire",dict(self.job,seniority="senior")))
+        self.assertEqual(normalize("Freehire",dict(self.job,title="Python SE (1-3 years)",experience=""))["experience"],"1-3 years")
     def test_freehire_link(self):
         j=normalize("Freehire",dict(self.job,url="",id="example-ai-engineer"))
         self.assertEqual(j["apply_url"],"https://freehire.dev/jobs/example-ai-engineer")
