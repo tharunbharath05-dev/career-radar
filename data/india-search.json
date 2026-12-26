@@ -1,8 +1,8 @@
 {
-  "new_jobs": 0,
-  "refreshed_jobs": 23,
-  "updated_at": "2026-12-26T07:21:14.702377+00:00",
-  "returned_jobs": 23,
+  "new_jobs": 58,
+  "refreshed_jobs": 26,
+  "updated_at": "2026-12-26T07:22:36.945930+00:00",
+  "returned_jobs": 84,
   "jobs": [
     {
       "key": "india:7629083ebf6f4ec5b0ae",
@@ -22,7 +22,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:fb58bf1272550b94adeb",
@@ -42,7 +43,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:0400c49cfc1a7227ed14",
@@ -62,7 +64,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:67bb613d8a2d48840dd9",
@@ -82,7 +85,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:9370546ca38925113c2b",
@@ -102,7 +106,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:266f25d9f1d1570f566c",
@@ -122,7 +127,8 @@
       ],
       "alert": true,
       "summary": "Data Science, Data Analytics, Analytics, Python, SQL, Statistics, Machine Learning, Predictive Modeling, Data Modeling",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:751fcf149ccf6f946309",
@@ -142,7 +148,8 @@
       ],
       "alert": true,
       "summary": "Data Science, Data Analytics, Machine Learning, Analytics, Python, Statistics, Data Modeling, Data Scientist, Data Management",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:604f8e0baf32727cabfa",
@@ -162,7 +169,8 @@
       ],
       "alert": true,
       "summary": "Data Science, Risk Analytics, Credit Risk, Analytics, Data Analytics, Python, Statistics, Data Modeling, Machine Learning",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:7073984b8dbedc13b0df",
@@ -182,7 +190,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:d87b9d81a502d2e03b1d",
@@ -202,7 +211,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:0844729e660df8a618c8",
@@ -222,7 +232,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:0d2b97014d3fd82bdf12",
@@ -242,7 +253,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:7f73813a05091e57773c",
@@ -262,7 +274,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:dd34928db8320130c885",
@@ -282,7 +295,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:174f5b4f87697abb9a34",
@@ -302,7 +316,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Not returned by latest scan; recheck vacancy before applying",
+      "scan_status": "not re-observed"
     },
     {
       "key": "india:a527a793585cec3d8233",
@@ -322,7 +337,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:887a535c6270720f6382",
@@ -342,7 +358,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:f0e8315cb4322b246798",
@@ -362,7 +379,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:23363d2ed4b7fc346be0",
@@ -382,7 +400,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:e200d12098174cf4d2fb",
@@ -402,7 +421,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:694adc288650106ccb61",
@@ -422,7 +442,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:a48ba5a91ed6616311e9",
@@ -442,7 +463,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:0990dfc8117380d33b1e",
@@ -462,7 +484,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:2bd2c6eb3eff08a946a8",
@@ -482,7 +505,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:e2696118365fbd06f723",
@@ -502,7 +526,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:8227cf9861da3a366149",
@@ -522,7 +547,8 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     },
     {
       "key": "india:abef4ccf63c3f0c528f5",
@@ -542,17 +568,1236 @@
       ],
       "alert": true,
       "summary": "",
-      "status": "Returned by portal; verify vacancy and requirements"
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:9a2187143e2726519100",
+      "title": "AI Social Growth Strategist",
+      "company": "Brews Digital",
+      "location": "Pune Division, Maharashtra, India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-social-growth-strategist-brews-digital-hlfprqoz",
+      "job_id": "ai-social-growth-strategist-brews-digital-hlfprqoz",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, automation, crm, event-driven-architecture, lead-generation",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:f766dcfd593ae5427976",
+      "title": "Ai Ml Engineer",
+      "company": "Infosys",
+      "location": "Pune",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-ml-engineer-infosys-367ldhp6",
+      "job_id": "ai-ml-engineer-infosys-367ldhp6",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, data-analytics, data-visualization, feature-engineering, machine-learning, matplotlib, model-evaluation, numpy, pandas, predictive-analytics, python, random-forest, scikit-learn, seaborn, sql, xgboost",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:2a9a27c782340a4ad7a2",
+      "title": "AI Social Media Analyst",
+      "company": "Brews Digital",
+      "location": "Pune City, Maharashtra, India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-social-media-analyst-brews-digital-vrh7iexi",
+      "job_id": "ai-social-media-analyst-brews-digital-vrh7iexi",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, data-analytics, excel, google-sheets, networking",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:ac16a2bb1d4c73521771",
+      "title": "AI innovation engineer",
+      "company": "PeopleSense AI",
+      "location": "Hyderabad, Telangana, India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-innovation-engineer-peoplesense-ai-aqfvk5eu",
+      "job_id": "ai-innovation-engineer-peoplesense-ai-aqfvk5eu",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, cloud, computer-vision, data-science, iot, machine-learning, opencv, prototyping, pytorch, tensorflow",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:15ecb0ea5382f1df1db1",
+      "title": "Ai Ml Engineer",
+      "company": "Movate Technologies",
+      "location": "Hyderabad; Chennai; Bengaluru",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-ml-engineer-movate-technologies-e5mhqxgj",
+      "job_id": "ai-ml-engineer-movate-technologies-e5mhqxgj",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, api, automation, aws, azure, data-engineering, deep-learning, devops, fastapi, fine-tuning, flask, gcp, generative-ai, huggingface, langchain, langgraph, llm, machine-learning, mlops",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:cffddd98a492cd5bceb1",
+      "title": "AI Engineer",
+      "company": "Codemind Staffing Solutions",
+      "location": "Coimbatore",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-codemind-staffing-solutions-eetbixlz",
+      "job_id": "ai-engineer-codemind-staffing-solutions-eetbixlz",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, deep-learning, docker, fine-tuning, generative-ai, gpu, huggingface, llm, mistral, mlops, predictive-modeling, python, pytorch, rag, scikit-learn, sql, tensorflow, vector-databases, xgboost",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:0f7f73c9fff9477ecc23",
+      "title": "AI-APM Intern",
+      "company": "BiteSpeed",
+      "location": "Bengaluru, Karnataka, India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-apm-intern-bitespeed-qhng2jd3",
+      "job_id": "ai-apm-intern-bitespeed-qhng2jd3",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, api, automation, ecommerce, llm, saas, user-stories",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:8b473e17bf104c2326cc",
+      "title": "AI Development Engineer",
+      "company": "Pragma Edge Software Services",
+      "location": "Hyderabad",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-development-engineer-pragma-edge-software-services-c3m6ajbv",
+      "job_id": "ai-development-engineer-pragma-edge-software-services-c3m6ajbv",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, ai-enablement, analytics, api, api-design, automation, azure, ci-cd, cloud, computer-vision, docker, fastapi, flask, generative-ai, java, kubernetes, langchain, langgraph, llm",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:849bfe44c0895ec4caaa",
+      "title": "AI Engineer/ Data Scientist -Azure Data Factory",
+      "company": "Impronics Technologies",
+      "location": "Gurugram",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-data-scientist-azure-data-factory-impronics-technologies-3btemgt7",
+      "job_id": "ai-engineer-data-scientist-azure-data-factory-impronics-technologies-3btemgt7",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, azure, azure-data-factory, data-engineering, data-pipelines, data-quality, data-science, sql, stakeholder-management",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:92afe0d9e342814aaddc",
+      "title": "AI / ML Engineer",
+      "company": "Squash Apps",
+      "location": "Coimbatore",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-ml-engineer-squash-apps-xzifiwki",
+      "job_id": "ai-ml-engineer-squash-apps-xzifiwki",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, data-pipelines, machine-learning",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:31ff1e17959f92e5f6e4",
+      "title": "AI Solutions Associate",
+      "company": "KISWOK",
+      "location": "Kolkata",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-solutions-associate-kiswok-pzrpbqqa",
+      "job_id": "ai-solutions-associate-kiswok-pzrpbqqa",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:c92c0b780798e6ba37f1",
+      "title": "AI Developer Cyber Security",
+      "company": "Coforge",
+      "location": "Greater Noida",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-developer-cyber-security-coforge-7lwdxz73",
+      "job_id": "ai-developer-cyber-security-coforge-7lwdxz73",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, ansible, automation, cloud, cloud-native, cybersecurity, generative-ai, kubernetes, langchain, langgraph, llm, microsoft-defender, microsoft-sentinel, owasp, prompt-engineering, python, qualys, servicenow, terraform",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:ff2e15ad6577e4a601a1",
+      "title": "AI Engineer (Data Scientist)",
+      "company": "Ford Business Solutions",
+      "location": "Chennai",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-data-scientist-ford-business-solutions-irst6osu",
+      "job_id": "ai-engineer-data-scientist-ford-business-solutions-irst6osu",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, automation, bigquery, cloud, deep-learning, distributed-computing, fine-tuning, gcp, generative-ai, huggingface, langchain, llamaindex, llm, machine-learning, mlops, model-deployment, model-evaluation, prompt-engineering, python",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:90c0497aea8a0c7ed562",
+      "title": "AI Security and pentesting",
+      "company": "eSec Forte® Technologies",
+      "location": "Gurugram, Haryana, India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/ai-security-and-pentesting-esec-forte-r-technologies-3rf2hd2g",
+      "job_id": "ai-security-and-pentesting-esec-forte-r-technologies-3rf2hd2g",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, api, api-security, burp-suite, llm, mcp, nessus, owasp, penetration-testing",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:b14bfd4b25b1a98cefb6",
+      "title": "AI Engineer",
+      "company": "Allot",
+      "location": "Mumbai, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-allot-gxbbzqg5",
+      "job_id": "ai-engineer-allot-gxbbzqg5",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, anthropic, api, ci-cd, claude, claude-code, confluence, crm, docker, embeddings, faiss, fastapi, fine-tuning, flask, git, gitops, gpu, huggingface, jira",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:ed05fea906b89a7c6a38",
+      "title": "AI Validation Engineer – GenAI/LLM",
+      "company": "Teamware Solutions",
+      "location": "Bengaluru, Karnataka, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-validation-engineer-genai-llm-teamware-solutions-y2j5vf5p",
+      "job_id": "ai-validation-engineer-genai-llm-teamware-solutions-y2j5vf5p",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "acceptance-criteria, accessibility, ai, api, contract-testing, generative-ai, llm, playwright, postman, pytest, rag, risk-assessment",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:921478abea0adc6c9c0f",
+      "title": "AI Agent Engineer",
+      "company": "Teamware Solutions",
+      "location": "Bengaluru, Karnataka, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-agent-engineer-teamware-solutions-ro4t4buj",
+      "job_id": "ai-agent-engineer-teamware-solutions-ro4t4buj",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agent-evaluation, agentic-ai, ai, anthropic, api, azure, ci-cd, cloud, embeddings, fastapi, fine-tuning, git, kubernetes, langchain, langfuse, langgraph, langsmith, llm, mcp, observability",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:6a1858a56dddef1df16e",
+      "title": "AI Analyst",
+      "company": "Persistent Systems",
+      "location": "Hyderabad - Secunderabad, Telangana",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-analyst-persistent-systems-ruajig3q",
+      "job_id": "ai-analyst-persistent-systems-ruajig3q",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "acceptance-criteria, accessibility, agentic-ai, agile, ai, analytics, api, azure, azure-devops, bigquery, business-analysis, change-management, data-analytics, data-quality, devops, embeddings, facilitation, gcp, generative-ai, jira",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:6ea95609ce847f4b400d",
+      "title": "AI Engineer",
+      "company": "pozent corporation",
+      "location": "Chennai",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-pozent-corporation-7dyu3rk4",
+      "job_id": "ai-engineer-pozent-corporation-7dyu3rk4",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, agile, ai, api, automation, bigquery, ci-cd, cloud, data-engineering, design-patterns, embeddings, generative-ai, git, google-adk, llm, llmops, prompt-engineering, python, rag, rbac",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:4352422ab0dee57adafd",
+      "title": "AI Engineer – Infrastructure & DevOps",
+      "company": "SAPITBusinessSysteme",
+      "location": "Bangalore, Karnataka, in",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-infrastructure-devops-sapitbusinesssysteme-62cfnepo",
+      "job_id": "ai-engineer-infrastructure-devops-sapitbusinesssysteme-62cfnepo",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "accessibility, agentic-ai, agile, ai, ansible, api, automation, aws, bash, ci-cd, cloud, cloud-security, devops, distributed-systems, docker, gcp, git, github, groovy, iam",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:f11f274f3d0ecdd6e2b4",
+      "title": "Ai ML Engineer",
+      "company": "Symphoni Hr",
+      "location": "Bengaluru",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-ml-engineer-symphoni-hr-6y52opmz",
+      "job_id": "ai-ml-engineer-symphoni-hr-6y52opmz",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, api, automation, aws, ci-cd, cloud, computer-vision, containerization, conversational-ai, cpp, data-science, deep-learning, distributed-training, docker, ec2, ecs, eks, gpu, java",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:85820fabc5d19a015074",
+      "title": "AI Engineer",
+      "company": "Astra Security",
+      "location": "Bengaluru, Karnataka, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-astra-security-kndrdc4r",
+      "job_id": "ai-engineer-astra-security-kndrdc4r",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, anthropic, api, api-security, aws, chromadb, ci-cd, cloud, crewai, cybersecurity, dast, distributed-systems, docker, faiss, gcp, generative-ai, git, langgraph, llm",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:bd0c1ee452048c7d5aee",
+      "title": "AI Engineer",
+      "company": "Huron",
+      "location": "Bangalore India - Outer Ring Road",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-huron-w3iitz6j",
+      "job_id": "ai-engineer-huron-w3iitz6j",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, api, automation, csharp, css, dotnet, generative-ai, github, github-copilot, html, javascript, llm, llm-evaluation, machine-learning, microsoft-copilot, prototyping, rag, servicenow",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:c7e6a64b4831b5b9a53b",
+      "title": "AI and Data Test Analyst",
+      "company": "Cognizant Softvision",
+      "location": "Chennai",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-and-data-test-analyst-cognizant-softvision-hy54mlhf",
+      "job_id": "ai-and-data-test-analyst-cognizant-softvision-hy54mlhf",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "acceptance-criteria, ai, integration-testing, oracle, revenue-recognition, system-integration",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:aee3064140bf3721ad1c",
+      "title": "AI Engineer - 6 yrs Gurgaon",
+      "company": "orbion infotech",
+      "location": "Gurugram",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-6-yrs-gurgaon-orbion-infotech-qtf2w4io",
+      "job_id": "ai-engineer-6-yrs-gurgaon-orbion-infotech-qtf2w4io",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ab-testing, ai, api, automation, aws, azure, ci-cd, cloud, cloud-native, computer-vision, devops, docker, ecs, fastapi, feature-engineering, git, gpu, grafana, huggingface, kubernetes",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:2661c0a61476a636efa9",
+      "title": "AI ENGINEER -MCP Gateway",
+      "company": "ApTask",
+      "location": "Pune",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/ai-engineer-mcp-gateway-aptask-nwrbple3",
+      "job_id": "ai-engineer-mcp-gateway-aptask-nwrbple3",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, api, aws, azure, chromadb, ci-cd, docker, embeddings, faiss, fastapi, gcp, generative-ai, git, kubernetes, langchain, langgraph, llm, mcp, milvus",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:bb67aaef62a806e6aa9c",
+      "title": "Python AI Developer",
+      "company": "HackerKernel",
+      "location": "Bhopal, Madhya Pradesh, India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-ai-developer-hackerkernel-hd4ur3s3",
+      "job_id": "python-ai-developer-hackerkernel-hd4ur3s3",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, api, automation, aws, azure, cloud, cursor, django, docker, fastapi, flask, gcp, generative-ai, git, github, github-copilot, langchain, llamaindex, llm",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:cc7d63ac7c0217c99341",
+      "title": "Python Developer",
+      "company": "tussle digital",
+      "location": "Gurugram",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-developer-tussle-digital-k5biojpu",
+      "job_id": "python-developer-tussle-digital-k5biojpu",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-25",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agile, api, django, ecommerce, flask, git, google-ads, oop, postgresql, python, shopify, version-control",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:ffa9f94202f09b2b0b2b",
+      "title": "Python Developer",
+      "company": "Tech Prescient",
+      "location": "Mumbai",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-developer-tech-prescient-hqzwwztr",
+      "job_id": "python-developer-tech-prescient-hqzwwztr",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "api, api-testing, authentication, aws, azure, cloud, crm, django, erp, fastapi, flask, gcp, iam, jwt, ldap, oauth, postman, python, rest, saas",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:889a6ee33ee07723d699",
+      "title": "Python Full Stack Developer (Django, Angular)",
+      "company": "Jobaaj.com",
+      "location": "Hyderabad, Telangana, India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-full-stack-developer-django-angular-jobaaj-com-zpcz26uc",
+      "job_id": "python-full-stack-developer-django-angular-jobaaj-com-zpcz26uc",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "angular, datadog, django, docker, kubernetes, mysql, python, root-cause-analysis",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:f56ce23f2c6944f80131",
+      "title": "Python AI & Data Science Engineer",
+      "company": "Teckvalley India",
+      "location": "Kolkata",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-ai-data-science-engineer-teckvalley-india-7x4rloyf",
+      "job_id": "python-ai-data-science-engineer-teckvalley-india-7x4rloyf",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, automation, cloud, data-engineering, etl, llm, machine-learning, predictive-modeling, python, rag, workflow-automation",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:ed361c9108ef25fb2ed3",
+      "title": "Python Software Developer",
+      "company": "Mobitrail",
+      "location": "Mumbai (All Areas)",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-software-developer-mobitrail-6cv7u44c",
+      "job_id": "python-software-developer-mobitrail-6cv7u44c",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "api, bootstrap, css, django, flask, html, javascript, mongodb, mysql, postgresql, python, rest",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:23e6247459f31489a6ed",
+      "title": "Python Automation Orchestration Engineer",
+      "company": "Brillio",
+      "location": "Hyderabad - Secunderabad, Telangana",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-automation-orchestration-engineer-brillio-kljhrbmk",
+      "job_id": "python-automation-orchestration-engineer-brillio-kljhrbmk",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "airflow, ansible, api, arista, automation, cisco, django, docker, flask, python, react, rest, workflow-orchestration",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:c3a910ba273b2783f911",
+      "title": "Python Automation & Orchestration Engineer",
+      "company": "Brillio",
+      "location": "Hyderabad, Telangana, India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-automation-orchestration-engineer-brillio-cx5ym3va",
+      "job_id": "python-automation-orchestration-engineer-brillio-cx5ym3va",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-22",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "airflow, ansible, api, arista, automation, cisco, django, docker, flask, python, react, rest, workflow-orchestration",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:7b905a3a9759a86f47a7",
+      "title": "Python Software Developer",
+      "company": "Aliqan Services",
+      "location": "India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-software-developer-aliqan-services-pljieyuu",
+      "job_id": "python-software-developer-aliqan-services-pljieyuu",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-22",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, api, cloud, django, flask, generative-ai, llm, machine-learning, python, rest",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:4a9cd51eda976827f12d",
+      "title": "Python with AI/ML",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "location": "Bengaluru (Bangalore)",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-with-ai-ml-vy-systems-private-limited-xzzymc3q",
+      "job_id": "python-with-ai-ml-vy-systems-private-limited-xzzymc3q",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-22",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, api, ci-cd, fastapi, generative-ai, llm, machine-learning, python, rest, sql",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:64c6675f8bafb99663ad",
+      "title": "Python Automation & Orchestration Engineer",
+      "company": "Brillio Technologies",
+      "location": "Hyderabad",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-automation-orchestration-engineer-brillio-technologies-zm5jzbze",
+      "job_id": "python-automation-orchestration-engineer-brillio-technologies-zm5jzbze",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-22",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "airflow, ansible, api, arista, automation, cisco, django, docker, flask, python, react, rest, workflow-orchestration",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:9854bf7fe92367cf44d1",
+      "title": "Python Developer OpenStack",
+      "company": "Aliqan Services",
+      "location": "Noida; Ghaziabad; Faridabad; Gurugram; India; Delhi / NCR",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-developer-openstack-aliqan-services-ufb4vfeh",
+      "job_id": "python-developer-openstack-aliqan-services-ufb4vfeh",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-22",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ceph, helm, kubernetes, openstack, python",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:92d017c9b459b4c7d9b8",
+      "title": "Python Django Developer",
+      "company": "BridgeFix Technology indore",
+      "location": "Indore, Madhya Pradesh",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-django-developer-bridgefix-technology-indore-aodtablt",
+      "job_id": "python-django-developer-bridgefix-technology-indore-aodtablt",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-20",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "api, aws, celery, django, docker, fastapi, flask, git, mysql, postgresql, python, rdbms, redis, rest, version-control",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:95e5f72da67a7270ca25",
+      "title": "Python Software Developer",
+      "company": "Aliqan Services",
+      "location": "India",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-software-developer-aliqan-services-u23hvp2e",
+      "job_id": "python-software-developer-aliqan-services-u23hvp2e",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-19",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "api, cloud, django, fastapi, flask, postgresql, python, rest, sql",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:f384c09d363a16297160",
+      "title": "Python Full Stack Developer",
+      "company": "Symphoni Hr",
+      "location": "Pune; Chennai; Bengaluru",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-full-stack-developer-symphoni-hr-axhsd2ke",
+      "job_id": "python-full-stack-developer-symphoni-hr-axhsd2ke",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-19",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, anthropic, api, aws, ci-cd, cloud, fastapi, figma, gcp, generative-ai, graphql, java, javascript, llm, openai, python, react, spring, tailwind, typescript",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:819e7ca341eab5aa4f92",
+      "title": "Python Fullstack Developer",
+      "company": "Cognizant",
+      "location": "Hyderabad",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-fullstack-developer-cognizant-2jhsnzmu",
+      "job_id": "python-fullstack-developer-cognizant-2jhsnzmu",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-18",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "angular, bash, corrective-action, cpp, css, html, javascript, linux, nosql, oop, python, react, sdlc, sql, typescript",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:392d8246ac6e5efe3c80",
+      "title": "Python L3 Support",
+      "company": "Coforge",
+      "location": "Bangalore Rural; Bengaluru",
+      "experience": "Not specified",
+      "work_mode": "onsite",
+      "apply_url": "https://freehire.dev/jobs/python-l3-support-coforge-cvdsuvpn",
+      "job_id": "python-l3-support-coforge-cvdsuvpn",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-18",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "java, linux, python, sql, unix",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:98b457968652604f0db5",
+      "title": "Python",
+      "company": "Persistent Systems",
+      "location": "Pune",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-persistent-systems-liyi6fr2",
+      "job_id": "python-persistent-systems-liyi6fr2",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "accessibility, ai, analytics, angular, api, ci-cd, cisco, css, git, html, llm, postgresql, python, react, rxjs, sqlite",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:f3ba36b54f168302d981",
+      "title": "Python AI-ML Engineer",
+      "company": "Persistent Systems",
+      "location": "Pune",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-ai-ml-engineer-persistent-systems-ijpuivfd",
+      "job_id": "python-ai-ml-engineer-persistent-systems-ijpuivfd",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-23",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "accessibility, ai, api, api-security, automation, ci-cd, cloud, docker, fastapi, firestore, gcp, generative-ai, github, github-actions, gitlab, gitlab-ci, jenkins, kubernetes, langchain, llm",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:0f4f93325dc99d86f37a",
+      "title": "Python AI Engineer (AWS + GenAI)",
+      "company": "LTM",
+      "location": "Kolkata; Chennai; Bengaluru",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-ai-engineer-aws-genai-ltm-bgghnyg7",
+      "job_id": "python-ai-engineer-aws-genai-ltm-bgghnyg7",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-22",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, api, autogen, aws, aws-bedrock, azure, ci-cd, cloud, devops, docker, embeddings, faiss, fastapi, flask, generative-ai, git, lambda, langchain, langgraph",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:675f4ac8932930316499",
+      "title": "Python GenAI Developer / AI Engineer",
+      "company": "Capgemini",
+      "location": "Bengaluru",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-genai-developer-ai-engineer-capgemini-j2pvfbgd",
+      "job_id": "python-genai-developer-ai-engineer-capgemini-j2pvfbgd",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-22",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, aws, azure, developer-experience, etl, gcp, generative-ai, langchain, langgraph, llm, llmops, mlops, model-deployment, python, rag, semantic-search, sql, vector-databases",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:9295e9692599359908cd",
+      "title": "Python Gen AI Backend Developer",
+      "company": "Talenta Manpower Services",
+      "location": "Bengaluru",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-gen-ai-backend-developer-talenta-manpower-services-23bs7aky",
+      "job_id": "python-gen-ai-backend-developer-talenta-manpower-services-23bs7aky",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-21",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, api, asyncio, docker, fastapi, generative-ai, kafka, kubernetes, mysql, python, redis, rest",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:b073229f256b0d458963",
+      "title": "Python Developer",
+      "company": "Citigroup",
+      "location": "Chennai, Tamil Nadu, IND",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-developer-citigroup-fopdw4sa",
+      "job_id": "python-developer-citigroup-fopdw4sa",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-21",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "accessibility, agile, api, aws, azure, bash, celery, ci-cd, cloud, cloud-native, data-engineering, data-pipelines, data-warehousing, devops, dimensional-modeling, django, docker, etl, event-driven-architecture, fastapi",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:a3029125b8c0942a1955",
+      "title": "Python / ML Engineer",
+      "company": "Ramaussys Technologies",
+      "location": "Kovilpatti, Tamil Nadu",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-ml-engineer-ramaussys-technologies-mefpip3z",
+      "job_id": "python-ml-engineer-ramaussys-technologies-mefpip3z",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-19",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "ai, analytics, api, computer-vision, huggingface, llm, machine-learning, mlops, model-deployment, nlp, openai, predictive-analytics, python, pytorch, tensorflow",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:647a0d9e1b457028a69b",
+      "title": "Python Fullstack Developer",
+      "company": "Tekskills",
+      "location": "Hyderabad; Chennai; Bengaluru",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-fullstack-developer-tekskills-eqlcmrqr",
+      "job_id": "python-fullstack-developer-tekskills-eqlcmrqr",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-18",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "angular, azure, cosmos-db, django, flask, html, java, javascript, python, react, sql",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:37ce713f199465e7e8c6",
+      "title": "Python Developer with Data Engineering",
+      "company": "Kiya.ai",
+      "location": "Chennai",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-developer-with-data-engineering-kiya-ai-fehvwtut",
+      "job_id": "python-developer-with-data-engineering-kiya-ai-fehvwtut",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-16",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agentic-ai, ai, automation, data-engineering, data-pipelines, data-science, etl, langchain, langgraph, llm, mcp, numpy, observability, ollama, oracle, pandas, parquet, prompt-engineering, pytest, python",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:81a41620683ada0b59a3",
+      "title": "Python Kubernetes",
+      "company": "PeopleLogic",
+      "location": "Bengaluru, KA, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-kubernetes-peoplelogic-pro46nlh",
+      "job_id": "python-kubernetes-peoplelogic-pro46nlh",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-15",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "api, embeddings, git, kubernetes, llm, postgresql, python, rag, rest, semantic-search, sql, tool-calling",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:68304aa5ad145c47bfd2",
+      "title": "Python Robot",
+      "company": "PeopleLogic",
+      "location": "Kolkata, WB,Bengaluru, KA,Hyderabad, TS, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-robot-peoplelogic-5mzwivip",
+      "job_id": "python-robot-peoplelogic-5mzwivip",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-14",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agile, ai, api, api-testing, authentication, automation, aws, ci-cd, cisco, dns, docker, grafana, kubernetes, linux, networking, pytest, python, rest, robot-framework, selenium",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:b472c7d23a1f7e0e1dbe",
+      "title": "Python/C",
+      "company": "PeopleLogic",
+      "location": "Bengaluru, KA,Hyderabad, TS,Kolkata, WB, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-c-peoplelogic-6qfqi64z",
+      "job_id": "python-c-peoplelogic-6qfqi64z",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-14",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agile, ai, api, authentication, aws, ci-cd, cisco, cloud, distributed-systems, dns, docker, firewall, grafana, kubernetes, linux, networking, observability, python, root-cause-analysis, smtp",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:90348aa0f5d6e2752b1d",
+      "title": "Python SE (Software Engineer, 1-3 years)",
+      "company": "V2STech Solutions",
+      "location": "Mumbai, Maharashtra",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-se-software-engineer-1-3-years-v2stech-solutions-5537k57d",
+      "job_id": "python-se-software-engineer-1-3-years-v2stech-solutions-5537k57d",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-14",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "agile, ai, api, aws, ci-cd, css, django, fastapi, flask, html, javascript, kubernetes, machine-learning, mysql, nodejs, oop, postgresql, python, rdbms, react",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:e51fc982c0201c767262",
+      "title": "Python Solutions Engineer - Assistant Vice President",
+      "company": "Citi",
+      "location": "Chennai, Tamil Nādu, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/python-solutions-engineer-assistant-vice-president-citi-xxt5uwv7",
+      "job_id": "python-solutions-engineer-assistant-vice-president-citi-xxt5uwv7",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-14",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "accessibility, agentic-ai, ai, angular, api, contract-testing, csharp, design-patterns, distributed-systems, docker, domain-driven-design, elk, event-driven-architecture, grafana, java, kubernetes, loki, mcp, microservices, observability",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
+    },
+    {
+      "key": "india:823f6def0f3f4e3d3112",
+      "title": "Java + Python Developer",
+      "company": "Ampstek",
+      "location": "Gurugram, Haryana, India",
+      "experience": "Not specified",
+      "work_mode": "hybrid",
+      "apply_url": "https://freehire.dev/jobs/java-python-developer-ampstek-sd5vxcou",
+      "job_id": "java-python-developer-ampstek-sd5vxcou",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "posted_on": "2026-12-24",
+      "origin": "Freehire search",
+      "portals": [
+        "Freehire"
+      ],
+      "alert": true,
+      "summary": "api, ci-cd, git, gradle, java, junit, maven, microservices, mysql, oop, oracle, postgresql, pytest, python, rest, spring, sql, unit-testing",
+      "status": "Returned by portal; verify vacancy and requirements",
+      "scan_status": "returned"
     }
   ],
   "coverage": {
     "Instahyre": {
-      "state": "Checked",
+      "state": "Unavailable",
       "count": 0,
       "returned": 0,
-      "queries": 4,
+      "queries": 1,
       "rejections": {},
-      "detail": "Found no results for bounded keyword scan",
+      "detail": "HTTP 404; manual link remains available",
       "new": 0
     },
     "ProtocolJobs": {
@@ -585,29 +1830,17 @@
     },
     "Freehire": {
       "state": "Checked",
-      "count": 0,
+      "count": 58,
       "returned": 80,
       "queries": 4,
       "rejections": {
-        "invalid/missing link": 59,
         "role mismatch": 3,
         "senior": 16,
         "remote": 1,
         "non-India/unknown location": 1
       },
       "detail": "Bounded keyword scan; no completeness guarantee",
-      "new": 0
-    },
-    "IIMJobs": {
-      "state": "Partial",
-      "count": 0,
-      "returned": 8,
-      "queries": 3,
-      "rejections": {
-        "senior": 8
-      },
-      "detail": "Network connection failed; manual link remains available",
-      "new": 0
+      "new": 58
     },
     "Cutshort": {
       "state": "Checked",
@@ -624,6 +1857,18 @@
       "detail": "Bounded keyword scan; no completeness guarantee",
       "new": 0
     },
+    "IIMJobs": {
+      "state": "Checked",
+      "count": 3,
+      "returned": 13,
+      "queries": 4,
+      "rejections": {
+        "senior": 8,
+        "role mismatch": 2
+      },
+      "detail": "Bounded keyword scan; no completeness guarantee",
+      "new": 0
+    },
     "Randstad India": {
       "state": "Checked",
       "count": 0,
@@ -635,18 +1880,6 @@
       "detail": "Bounded keyword scan; no completeness guarantee",
       "new": 0
     },
-    "Lever · Safe Security": {
-      "state": "Checked",
-      "count": 1,
-      "returned": 16,
-      "rejections": {
-        "remote": 2,
-        "role mismatch": 12,
-        "experience exceeds 3 years": 1
-      },
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
     "Lever · 100ms": {
       "state": "Checked",
       "count": 1,
@@ -654,18 +1887,6 @@
       "rejections": {
         "role mismatch": 6,
         "senior": 4
-      },
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Lever · Mindtickle": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 17,
-      "rejections": {
-        "experience exceeds 3 years": 1,
-        "role mismatch": 15,
-        "remote": 1
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
@@ -683,14 +1904,27 @@
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
-    "Ashby · Sarvam AI": {
+    "Lever · Mindtickle": {
       "state": "Checked",
-      "count": 4,
-      "returned": 47,
+      "count": 0,
+      "returned": 17,
       "rejections": {
-        "role mismatch": 41,
         "experience exceeds 3 years": 1,
+        "role mismatch": 15,
         "remote": 1
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Greenhouse · Lynx Analytics": {
+      "state": "Checked",
+      "count": 1,
+      "returned": 9,
+      "rejections": {
+        "senior": 1,
+        "experience exceeds 3 years": 1,
+        "role mismatch": 1,
+        "non-India/unknown location": 5
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
@@ -701,6 +1935,18 @@
       "returned": 11,
       "rejections": {
         "role mismatch": 7
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Ashby · Sarvam AI": {
+      "state": "Checked",
+      "count": 4,
+      "returned": 47,
+      "rejections": {
+        "role mismatch": 41,
+        "experience exceeds 3 years": 1,
+        "remote": 1
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
@@ -726,15 +1972,14 @@
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
-    "Greenhouse · Lynx Analytics": {
+    "Ashby · Trail": {
       "state": "Checked",
-      "count": 1,
-      "returned": 9,
+      "count": 0,
+      "returned": 21,
       "rejections": {
-        "senior": 1,
-        "experience exceeds 3 years": 1,
-        "role mismatch": 1,
-        "non-India/unknown location": 5
+        "remote": 16,
+        "role mismatch": 4,
+        "non-India/unknown location": 1
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
@@ -752,31 +1997,6 @@
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
-    "Ashby · Trail": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 21,
-      "rejections": {
-        "remote": 16,
-        "role mismatch": 4,
-        "non-India/unknown location": 1
-      },
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
-    "Greenhouse · Rubrik": {
-      "state": "Checked",
-      "count": 0,
-      "returned": 234,
-      "rejections": {
-        "non-India/unknown location": 169,
-        "remote": 25,
-        "role mismatch": 33,
-        "senior": 7
-      },
-      "detail": "Official public employer board; bounded list",
-      "new": 0
-    },
     "Greenhouse · Okta": {
       "state": "Checked",
       "count": 0,
@@ -785,6 +2005,32 @@
         "non-India/unknown location": 206,
         "role mismatch": 89,
         "remote": 19
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Lever · Safe Security": {
+      "state": "Checked",
+      "count": 1,
+      "returned": 16,
+      "rejections": {
+        "remote": 2,
+        "role mismatch": 12,
+        "experience exceeds 3 years": 1
+      },
+      "detail": "Official public employer board; bounded list",
+      "new": 0
+    },
+    "Lever · Brillio": {
+      "state": "Checked",
+      "count": 2,
+      "returned": 194,
+      "rejections": {
+        "role mismatch": 115,
+        "remote": 16,
+        "non-India/unknown location": 33,
+        "senior": 25,
+        "experience exceeds 3 years": 3
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
@@ -802,16 +2048,15 @@
       "detail": "Official public employer board; bounded list",
       "new": 0
     },
-    "Lever · Brillio": {
+    "Greenhouse · Rubrik": {
       "state": "Checked",
-      "count": 2,
-      "returned": 194,
+      "count": 0,
+      "returned": 234,
       "rejections": {
-        "role mismatch": 115,
-        "remote": 16,
-        "non-India/unknown location": 33,
-        "senior": 25,
-        "experience exceeds 3 years": 3
+        "non-India/unknown location": 169,
+        "remote": 25,
+        "role mismatch": 33,
+        "senior": 7
       },
       "detail": "Official public employer board; bounded list",
       "new": 0
