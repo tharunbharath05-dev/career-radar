@@ -48,3 +48,5 @@ jobs:
     uses: ./.github/workflows/deploy.yml
 
 # One-time validation rerun after stricter eligibility checks.
+
+# One-time validation of portal fallback and freshness.

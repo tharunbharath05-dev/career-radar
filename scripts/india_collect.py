@@ -100,6 +100,8 @@ def normalize(source, r, rejects=None, portal=True):
     expiry=known_date(r.get("validThrough"))
     if expiry and expiry < dt.date.fromisoformat(date_ist()): return reject("expired")
     url=safe_url(r.get("url"))
+    if not url and source=="Freehire" and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]{0,250}",compact(r.get("id"),251)):
+        url="https://freehire.dev/jobs/"+r["id"]
     if not url: return reject("invalid/missing link")
     exp=r.get("experience")
     if isinstance(exp,dict):
@@ -212,6 +214,12 @@ def run_scan():
     for n in MANUAL: coverage[n]={"state":"Manual","count":0,"detail":"Public search or authenticated alerts; not crawled"}
     current_links={canonical_identity(row["apply_url"]) for row in current}
     current_links.discard("")
+    for row in previous.values():
+        if canonical_identity(row.get("apply_url")) not in current_links:
+            row["scan_status"]="not re-observed"
+            row["status"]="Not returned by latest scan; recheck vacancy before applying"
+        else:
+            row["scan_status"]="returned"
     result={"new_jobs":len(current_links-prior_links),"refreshed_jobs":len(current_links & prior_links),"updated_at":dt.datetime.now(dt.timezone.utc).isoformat(),"returned_jobs":len(current_links),"jobs":list(previous.values()),"coverage":coverage}
     tmp=OUT.with_suffix(".tmp");tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8");tmp.replace(OUT)
     return result

@@ -48,7 +48,8 @@ function renderTable(cards: JobCard[]): string {
 export async function runSearch(opts: SearchOpts): Promise<number> {
   try {
     const data = await jsonFetch<ApiSearchResponse>(buildUrl(opts))
-    let cards = data ? parseSearch(data) : []
+    if (!data) throw new Error("HTTP 404: search endpoint unavailable")
+    let cards = parseSearch(data)
     if (opts.limit && opts.limit > 0) cards = cards.slice(0, opts.limit)
 
     if (opts.format === "table") {
