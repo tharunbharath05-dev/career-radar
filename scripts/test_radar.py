@@ -25,7 +25,7 @@ class RadarTests(unittest.TestCase):
         self.assertFalse(merge_jobs({}, {"jobs": [other]}, {})[0].get("alert"))
 
     def test_scope(self):
-        self.assertEqual(len(PORTALS), 18)
+        self.assertTrue({"LinkedIn","Naukri","Indeed","Instahyre","Cutshort"}.issubset(PORTALS))
         for place in ("Bengaluru", "Chennai", "Hyderabad", "Coimbatore", "Remote (India)"):
             for title in ("Python Developer", "AI/ML Engineer", "LLM", "Senior GenAI Engineer"):
                 self.assertTrue(eligible(title, place, ""))

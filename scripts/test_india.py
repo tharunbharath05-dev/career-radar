@@ -1,0 +1,21 @@
+import unittest
+from india_collect import normalize,experience_state,safe_url
+class IndiaTests(unittest.TestCase):
+    def setUp(self):
+        self.job={"title":"Generative AI Engineer","company":"Example","location":"Bengaluru","url":"https://example.com/jobs/12?utm_source=other","experience":"3–5 years","id":"12"}
+    def test_eligibility(self):
+        self.assertIsNotNone(normalize("Test",self.job))
+        for loc in ["India Remote","Remote Bengaluru","USA","London"]:
+            self.assertIsNone(normalize("Test",dict(self.job,location=loc)))
+        self.assertIsNotNone(normalize("Test",dict(self.job,location="Pune hybrid")))
+        self.assertIsNone(normalize("Test",dict(self.job,work_mode="remote")))
+        self.assertIsNone(normalize("Test",dict(self.job,experience="4 years")))
+        self.assertIsNone(normalize("Test",dict(self.job,title="Senior AI Engineer")))
+    def test_privacy(self):
+        self.assertEqual(safe_url(self.job["url"]),"https://example.com/jobs/12")
+        self.assertEqual(safe_url("javascript:alert(1)"),"")
+        self.assertIsNone(normalize("Test",dict(self.job,company="test@example.com")))
+    def test_experience(self):
+        for value,expected in [("0–3 years","match"),("3–5 years","stretch"),("36 months","stretch"),("48 months","excluded"),("Not specified","review")]:
+            self.assertEqual(experience_state(value),expected)
+if __name__=="__main__":unittest.main()

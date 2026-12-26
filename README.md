@@ -1,19 +1,28 @@
-# Career Radar
+# Career Radar — India
+[Open Career Radar](https://tharunbharath05-dev.github.io/career-radar/) · [Run manual GitHub workflow](https://github.com/tharunbharath05-dev/career-radar/actions/workflows/update.yml)
 
-[Open Career Radar](https://tharunbharath05-dev.github.io/career-radar/) · [Portal alerts](https://tharunbharath05-dev.github.io/career-radar/#alerts)
+## Use the manual search
+- **Public Pages:** click Search jobs. It reloads published job snapshots, tries the public Freehire API in the browser (subject to CORS), and opens GitHub Actions. In GitHub, choose **Run workflow** on main. Once its pipeline deploys, refresh the dashboard. A public static site cannot securely dispatch an authenticated GitHub workflow without credentials.
+- **Private localhost (one-click full search):** install Node.js 24+ and Python 3.12+, clone this repository and double-click `Start_Career_Radar.cmd` on Windows, or run `python scripts/local_radar.py`. The server binds to 127.0.0.1:8765 only. Click Search jobs to run the same collector immediately. No Claude, Bun, paid API, or LaTeX dependency for discovery.
+- No scheduled collection. No AI tokens for the connector collector, filtering, deduplication, tracking or form/address extraction. GitHub Actions usage is subject to account limits.
+- Search is bounded: 4 role queries per portal, up to 20 results each, stops after source failure; source availability and limits are reported. Unknown experience and work mode are visible with explicit verification warnings. 0–3 year minimum accepted; 2–3 year minimum labeled stretch; senior roles and remote postings excluded. Older records remain in archive.
 
-Verified matches covers recent employer-verified AI, data science and Python roles in Bengaluru, Chennai, Hyderabad, Coimbatore and remote roles available in India. Candidates with 0–2 years of experience can qualify; ranges starting at 1 or 2 years may also appear. Senior roles and unclear experience are excluded from the default view. The score estimates keyword overlap. Always check eligibility and whether the opening is still active. Full history retains older jobs, including roles outside these filters. Progress stays in the browser. Export CSV to keep a backup.
+## Sources
+Actual MIT-licensed search adapters from [AI Job Search India](https://github.com/ashutoshgh/ai-job-search-india): Instahyre, Cutshort, Hirist, ProtocolJobs, Freehire, Randstad India, IIMJobs. Includes selected pre-existing public Greenhouse, Lever and Ashby employer boards. Other portal links and source coverage are provided, but no claim of complete or guaranteed live access. LinkedIn and Indeed automated access is restricted; use their native search or alerts. Foundit search is blocked; open listings manually. No bypasses or remote-only feeds. See vendor attribution.
 
-## Company Scout
+## Workspace
+- Discover: filter, score by keywords, preserve source links, save and track jobs, manually add public vacancies.
+- Hiring posts: open LinkedIn native search, paste a public post and extract explicit CV-email instructions and potential form URLs. Verify recipient/link and work mode; Gmail compose opens a draft only, does not send or attach. No automated access to personal LinkedIn session or complete posts coverage.
+- Applications: preserve existing local tracker key, status and saved jobs, import prior CSV or JSON backups, export private JSON backup. Profile and pasting CV/application data is browser-local, never uploaded to GitHub.
+- Prepare application: choose a job, paste full job description if necessary, copy the specific prompt into ChatGPT. On-demand instructions include tailored CV, cover letter, review/revision, editable DOCX/PDF and ATS text extraction, interview preparation, follow-up, skill-gap analysis, public profile expansion, Gmail status review and application reporting. These are **ChatGPT handoffs**, not an embedded Claude/OpenAI API. Review all AI outputs before submission. Never send email or apply automatically. Template instructions are saved locally. For Gmail sync, ChatGPT's connected Gmail can propose status updates; update the tracker manually. No claims of full Gmail automation.
 
-Enter a company name to see AI and Python roles for the four selected cities and remote India, across all experience levels. The same title, skill and location checks apply to all Company Scout results. The Accenture India index is enriched in batches. Wipro, Capgemini, EY and Deloitte use public career indexes. Other companies may have no accessible official feed. It checks Greenhouse, mapped Ashby and Lever boards, and matching SmartRecruiters companies. For known boards a dated snapshot is available when live requests fail. Other employers may have only previously verified links. Experience text is extracted from the posting and may include preferred or alternative qualifications.
+## Privacy
+The repository and Pages are public. Only public vacancy facts go into the published data. Never commit CVs, personal emails, attachments, browser backups or job-alert email bodies. The local server accepts same-origin search POSTs only, serves only the packaged _site, and does not provide arbitrary URL fetching or command execution. Use a trusted personal browser and keep exported backups private.
 
-## On-demand updates
-
-* Search jobs starts a browser scan of public job feeds and reads the latest published snapshots and portal records. Local results are stored separately from tracking preferences. Source status distinguishes live, published, and unavailable data. The browser does not have access to private mail.
-* The shared collector runs only through the signed-in GitHub Actions **Update AI jobs** workflow using **Run workflow** on main. It reads the boards in data/boards.json, including Himalayas, Jobicy and Remotive. It updates data/collector-jobs.json and deploys Pages.
-* The daily private task checks OpeningsFirst, Firecrawl and the 10 official ATS platforms (Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, iCIMS, Jobvite, Recruitee and JazzHR), plus available public results and job alerts from the 18 sources in data/portals.json. It writes public vacancy facts to data/verified-jobs.json. This step depends on task and connector availability. The public website has no access to accounts. A source count measures matching listings in the dashboard, regardless of age. It does not guarantee a subscription or a complete scan.
-* The jobs array holds employer-verified records, including public summaries and posting dates where known. The closed_jobs array records confirmed closures without deleting history. The ats_scan and ats_coverage fields record daily source-specific coverage. The portal_jobs array holds unverified portal records with portal, company, title, location, experience, apply_url, first_seen and last_seen. Use clean, direct HTTPS vacancy URLs only. The portal_scan field is the latest scan date in India. Check for personal details and redirects before committing. The repository itself is public.
-* scripts/package_pages.py merges these records with data/jobs.json (legacy history), preserves existing tracker keys and writes the public site under _site. Portal listings can also appear under employer listings when the same job has an official posting. Dates measure discovery, not publication by an employer.
-
-Run python3 scripts/test_radar.py and python3 scripts/package_pages.py before deploying. Pages uses GitHub Actions and the collector requires repository contents write access.
+## Validation
+```sh
+python -m unittest discover -s scripts -p test_india.py
+node scripts/test_workspace.cjs
+python scripts/package_pages.py
+```
+The original historical data and tracker keys are retained. Source APIs change; a successful offline test is not evidence of live source access.

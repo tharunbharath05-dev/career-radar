@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const {eligibility,mergeJobs,extractPost,promptFor,canon}=require('../app.js');
+const base={key:'old',title:'AI Engineer',company:'Example',location:'Bengaluru onsite',experience:'3-5 years',apply_url:'https://example.org/jobs/1',first_seen:'2026-12-10'};
+assert.equal(eligibility(base),'stretch');
+assert.equal(eligibility({...base,location:'Bengaluru remote'}),'excluded');
+assert.equal(eligibility({...base,location:'India',work_mode:'remote'}),'excluded');
+assert.equal(eligibility({...base,experience:'4 years'}),'excluded');
+assert.equal(eligibility({...base,location:'Pune hybrid',experience:'1-3 years'}),'match');
+assert.equal(eligibility({...base,experience:'Unknown'}),'review');
+assert.equal(eligibility({...base,origin:'Himalayas feed'}),'excluded');
+let merged=mergeJobs([base],[{...base,key:'other',apply_url:base.apply_url+'?utm_source=x',first_seen:'2026-12-25'}]);
+assert.equal(merged.length,1);assert.equal(merged[0].key,'old');assert.equal(merged[0].first_seen,'2026-12-10');
+assert.equal(canon('javascript:bad()'),'');
+const post=extractPost('Bengaluru hiring: send your CV to hr@example.com. Fill https://forms.gle/abc','https://www.linkedin.com/posts/123');assert.deepEqual(post.emails,['hr@example.com']);assert.deepEqual(post.forms,['https://forms.gle/abc']);assert.equal(extractPost('Our contact is hr@example.com','').emails.length,0);assert.equal(extractPost('Remote India hiring','').remote,true);
+assert(promptFor('apply',base,{},'JD').includes('Never invent'));
+console.log('Workspace tests passed');

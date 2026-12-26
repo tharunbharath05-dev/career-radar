@@ -14,29 +14,27 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch official ATS job boards
-        run: python scripts/update_jobs.py
-      - name: Refresh Accenture India job details
-        continue-on-error: true
-        run: python scripts/accenture.py
-      - name: Commit data changes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check India discovery and UI logic
+        run: |
+          python -m unittest discover -s scripts -p test_india.py
+          node scripts/test_workspace.cjs
+      - name: Fetch bounded India portal searches (no AI)
+        run: python scripts/india_collect.py
+      - name: Commit public vacancy metadata only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/collector-jobs.json data/accenture.json
+          git add data/india-search.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh Career Radar jobs"
-            if ! git push; then
-              git pull --rebase
-              git push
-            fi
+            git commit -m "chore: manual India job search"
+            git push
           fi
-
   deploy:
     needs: collect
     permissions:

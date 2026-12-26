@@ -172,7 +172,10 @@ def merge_jobs(legacy, collector, verified):
         job["in_scope"] = eligible(job["title"], job["location"], job["summary"])
         job["cities"] = locations(job["location"])
     for row in verified.get("portal_jobs", []):
-        job = portal_job(row)
+        try:
+            job = portal_job(row)
+        except ValueError:
+            continue
         postings = list(posting_keys(job))
         previous = next((by_key[by_posting[p]] for p in postings if p in by_posting), None)
         if previous:
@@ -300,12 +303,11 @@ def main():
     (output / "index.html").write_text(page, encoding="utf-8")
     (output / "release.json").write_text(json.dumps({"release":release}), encoding="utf-8")
     (output / "data/jobs.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    package_boards(output)
-    himalayas_snapshot(output)
-    import company_indexes
-    company_indexes.package(output / "data/boards")
-    import accenture
-    accenture.package(output / "data/boards/accenture.json")
+    india = ROOT / "data/india-search.json"
+    if india.exists():
+        shutil.copyfile(india, output / "data/india-search.json")
+    else:
+        (output / "data/india-search.json").write_text('{"jobs":[],"coverage":{}}', encoding="utf-8")
     print(f"Packaged {len(metadata['jobs'])} public job listings")
 
 
